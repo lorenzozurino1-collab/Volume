@@ -138,6 +138,69 @@ svg text{font-family:inherit}
 .lvt .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lvt em{font-style:normal;color:var(--muted);font-size:13.5px}.lvt b{color:var(--accent);font-weight:700;font-size:17px}
 .tile .lvbar{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px}.tile .lvbar .bar{flex:1;margin:0;height:5px}
+.island{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:6px 0 12px}
+.island .ic{width:38px;height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;color:var(--accent);flex:none}.island .ic svg{width:19px;height:19px}
+.island .tx{flex:1;min-width:0;display:flex;flex-direction:column}.island .tx b{font-size:16px;font-weight:600}.island .tx span{font-size:13px;color:var(--muted);margin-top:1px}
+.island .chev2{color:var(--faint);display:flex;transition:transform .3s var(--ease)}.island.open .chev2{transform:rotate(90deg)}
+.island.open{border-bottom-left-radius:14px;border-bottom-right-radius:14px}
+.islandbody{animation:rise .35s var(--ease) both;margin-top:-4px}
+.rules .rl{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line2)}.rules .rl:first-child{border-top:0}
+.rules .rl i{font-style:normal;width:24px;height:24px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:700;color:#8FB4FF;flex:none}
+.rules .rl b{display:block;font-size:14.5px;font-weight:600}.rules .rl span{font-size:13.5px;color:var(--muted);line-height:1.4}
+.secsum{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.secsum .chips{flex:1;display:flex;flex-wrap:wrap;gap:6px}.secsum .chips i{font-style:normal;font-size:13px;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}.secsum .chips em{font-style:normal;color:var(--muted);font-size:14px}
+.secsum>b{color:var(--accent);font-size:14px;font-weight:600}
+.secdone{margin-top:8px;color:var(--accent);font-weight:600;font-size:14.5px;padding:6px 2px}
+.runcard{padding:16px 18px 16px}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.rc-name{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;letter-spacing:-.2px}.rc-name span{width:10px;height:10px;border-radius:5px}
+.rc-big{margin-top:8px;font-size:15px;color:var(--muted)}.rc-big>b{font-size:40px;font-weight:700;letter-spacing:-1.5px;color:var(--text);line-height:1}.rc-big span{display:block;margin-top:2px}.rc-big span b{color:var(--text);font-weight:600}
+.rc-ch{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}.rc-ch>span{font-size:11px;color:var(--muted)}
+.chance{position:relative}.chance svg{position:absolute;inset:0}.chance b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;letter-spacing:-.5px}.chance b small{font-size:10px;font-weight:600;margin-left:1px}
+.runcard .ringfg{animation:ring 1.1s .15s var(--ease) both}
+.ladder{display:flex;align-items:center;gap:8px;margin-top:14px;background:var(--card2);border-radius:16px;padding:10px 12px}
+.ladder .st{flex:1;display:flex;flex-direction:column;font-size:12px;color:var(--muted);font-weight:500}.ladder .st b{font-size:16px;color:var(--text);font-weight:650;margin-top:1px}
+.ladder .st.on b{color:var(--text)}.ladder .st:last-child{text-align:right}
+.ladder .arr{display:flex;flex-direction:column;align-items:center;color:var(--faint);font-size:15px}.ladder .arr em{font-style:normal;font-size:11.5px;color:var(--accent);font-weight:600}
+.ladder .lab{font-size:13.5px;color:var(--muted)}
+.pj-wrap{margin:0 -16px}
+.pj{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 16px}
+.pj::-webkit-scrollbar{display:none}
+.pjc{flex:0 0 84%;scroll-snap-align:start;border-radius:28px;padding:18px 18px 16px;min-height:232px;display:flex;flex-direction:column;position:relative;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:transform .2s var(--ease)}
+.pjc:active{transform:scale(.98)}
+.pjc::before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(closest-side,var(--g),transparent);pointer-events:none}
+.pjc.bb{--pc:#D4FF3A;--g:rgba(212,255,58,.16);background:#121410}
+.pjc.rn{--pc:#8FB4FF;--g:rgba(143,180,255,.18);background:#10121A}
+.pjc.cl{--pc:#A98BFF;--g:rgba(169,139,255,.16);background:#13111A}
+.pj-head{display:flex;align-items:center;gap:8px}
+.pj-ic{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--pc)}.pj-ic svg{width:18px;height:18px}
+.pj-k{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pj-t{font-size:26px;font-weight:700;letter-spacing:-.8px;margin-top:10px}
+.pj-big{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:14px}.pj-big b{font-size:36px;font-weight:700;letter-spacing:-1.4px;line-height:1}.pj-big span{color:var(--muted);font-size:14px}
+.pjc .bar{margin-top:10px;height:5px}.pjc .bar>i{background:var(--pc)}
+.pjc .dots3{margin-top:12px}
+.pj-foot{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pj-chip{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted)}
+.pj-chip svg{width:14px;height:14px;color:var(--pc)}.pj-chip b{color:var(--text);font-weight:700}
+button.pj-chip{color:var(--text)}button.pj-chip:active{background:rgba(255,255,255,.12)}
+.pj-chip.warn{color:var(--warn);background:var(--warn-soft)}
+.pj-row{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);width:100%}.pj-row b{color:var(--text);font-weight:600}.pj-row .dot{width:8px;height:8px;border-radius:4px;flex:none}.pj-row em{font-style:normal;font-weight:700;margin-left:auto}
+.pj-dots{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}.pj-dots i{width:6px;height:6px;border-radius:3px;background:#2E2E33;transition:width .3s var(--ease),background .3s}.pj-dots i.on{width:18px;background:var(--text)}
+.wk-nav{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px}
+.wk-nav>div{text-align:center;display:flex;flex-direction:column}.wk-nav b{font-size:16px;font-weight:600}.wk-nav span{font-size:12.5px;color:var(--muted)}
+.wk-nav button{width:40px;height:40px;border-radius:20px;background:var(--card);border:1px solid var(--line);font-size:20px;color:var(--text)}.wk-nav button:disabled{opacity:.3}
+.wk-hero{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+.wk-ring{position:relative;width:112px;height:112px;flex:none}.wk-ring .c{position:absolute;inset:0;display:grid;place-items:center}.wk-ring .c b{font-size:30px;font-weight:700;letter-spacing:-1px}.wk-ring .c small{font-size:15px;color:var(--muted);font-weight:600}
+.wk-ring .ringfg{animation:ring 1.1s .15s var(--ease) both}
+.wk-side{flex:1;min-width:0}
+.wk-n b{font-size:30px;font-weight:700;letter-spacing:-1px}.wk-n span{color:var(--muted);font-size:14px;margin-left:4px}
+.wk-cmp{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.wk-cmp span{font-size:12.5px;color:var(--muted);background:var(--card2);padding:5px 9px;border-radius:999px}.wk-cmp b{color:var(--text);font-weight:650}
+.wk-sub{font-size:12.5px;color:var(--faint);margin-top:8px}
+.mu-leg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:4px 6px 8px}.mu-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--accent);margin-right:6px;vertical-align:-1px}.mu-leg i.in{background:var(--indirect)}
+.lvlist.mu{padding:4px 16px}
+.mu-row{padding:12px 0}.mu-row+.mu-row{border-top:1px solid var(--line2)}
+.mu-row .t{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin-bottom:8px}.mu-row .t b{font-weight:650}.mu-row .t b small{color:var(--muted);font-weight:500;font-size:13px}.mu-row .t b.ok{color:var(--accent)}
+.mu-in{font-size:12px;color:var(--faint);margin-top:5px}
 .mini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-top:10px;font-size:14px;color:var(--muted)}
 .mini b{color:var(--text);font-weight:600}
 .remind{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;font-size:14px}
@@ -350,7 +413,7 @@ nav.tabs button.on{background:var(--accent);color:var(--on-accent)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "3.3";
+const APP_VERSION = "3.4";
 const ZONES = [
   ["Petto", ["Petto"]],
   ["Spalle", ["Deltoide anteriore", "Deltoide laterale", "Deltoide posteriore"]],
@@ -756,7 +819,7 @@ function go(t, sub) { tab = t; if (sub) bbTab = sub; render(true); window.scroll
 
 function render(anim) {
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-  const titles = { home: greeting(), bb: "Bodybuilder", run: "Corsa", cal: "Calisthenics", set: "Impostazioni" };
+  const titles = { home: greeting(), bb: "Bodybuilder", run: "Runner", cal: "Calisthenics", set: "Impostazioni" };
   $("#title").textContent = titles[tab];
   $("#hsub").textContent = tab === "home" ? dfmt(Date.now(), { weekday: "long", day: "numeric", month: "long" }) : ({ bb: "Progetto", run: "Progetto", cal: "Progetto", set: "Volume" })[tab];
   $("#subtabs").innerHTML = tab === "bb" ? BB_TABS.map(([k, n]) => `<button data-bb="${k}" class="${bbTab === k ? "on" : ""}">${n}</button>`).join("")
@@ -771,7 +834,9 @@ function render(anim) {
   const mn = $("#main"); mn.classList.remove("anim"); mn.innerHTML = h;
   if (anim) { void mn.offsetWidth; mn.classList.add("anim"); countUp(mn); }
   if (tab === "set") fillPersist();
+  const pj = $("#pj"); if (pj) { pj.scrollLeft = pjPos || 0; pj.addEventListener("scroll", () => { pjPos = pj.scrollLeft; const w = pj.firstElementChild.offsetWidth + 12, i = Math.round(pj.scrollLeft / w); document.querySelectorAll("#pjDots i").forEach((d, k) => d.classList.toggle("on", k === i)); }, { passive: true }); }
 }
+let pjPos = 0;
 
 
 function countUp(root) {
@@ -817,7 +882,7 @@ function nextAction(st) {
   const gym = gymLeft > 0 ? { k: "PALESTRA", tt: `${gymLeft} serie da fare`, ss: `Più indietro: ${missEx.slice(0, 2).map(x => x.e.name).join(", ")}`, act: `data-go="bb" data-sub="log"` } : null;
   if (!ranYesterday && !ranToday) {
     if (calMiss.length) return { k: "CORSA · CALIBRAZIONE", tt: `${calMiss[0][1]} sotto ${paceStr(S.run[calMiss[0][0]].pace)}/km`, ss: `Corri finché tieni il ritmo: diventa il tuo Livello 0`, act: `data-act="runreg" data-type="${calMiss[0][0]}" data-calib="1"` };
-    if (runTodo.length) { const [k, n] = runTodo[0], dl = deloadWeek(Date.now(), E.calib), d = dl ? km2(E.target(k) * DELOAD) : E.target(k); return { k: `CORSA · ${n.toUpperCase()}`, tt: `${fmtKm(d)} sotto ${paceStr(E.st[k].pace)}/km`, ss: `Livello ${E.st[k].level}${dl ? " · settimana di scarico" : ""}${k === "intermedia" ? " · + allunghi finali" : ""}`, act: `data-act="runreg" data-type="${k}"` }; }
+    if (runTodo.length) { const [k, n] = runTodo[0], dl = deloadWeek(Date.now(), E.calib), d = dl ? km2(E.target(k) * DELOAD) : E.target(k); return { k: `CORSA · ${n.toUpperCase()}`, tt: `${fmtKm(d)} sotto ${paceStr(E.st[k].pace)}/km`, ss: `Livello ${E.st[k].level}${dl ? " · settimana di scarico" : ""}`, act: `data-act="runreg" data-type="${k}"` }; }
   }
   if (gym) return gym;
   if (runTodo.length) { const [k, n] = runTodo[0]; return { k: `CORSA · ${n.toUpperCase()}`, tt: `${fmtKm(E.target(k))} sotto ${paceStr(E.st[k].pace)}/km`, ss: ranYesterday ? "Hai corso ieri: meglio domani" : `Livello ${E.st[k].level}`, act: `data-act="runreg" data-type="${k}"` }; }
@@ -830,30 +895,34 @@ function vHome() {
   const wkKm = runWeekKm(ws), OLx = strengthEngine().overall, rec = recentRecords(1)[0];
   let h = "";
   const pm = pendingMorning(), bd = S.lastBackup ? daysAgo(S.lastBackup) : Infinity;
-  if (pm) h += `<button class="remind" data-act="mpain" data-id="${pm.id}"><i class="dt" style="background:#8FB4FF"></i><span>Dolore dopo la corsa di ${dfmt(pm.t, { weekday: "long" })}?</span><em>Rispondi</em></button>`;
   if ((S.logs.length || S.runs.length) && bd >= 7) h += `<button class="remind" data-act="export"><i class="dt" style="background:var(--warn)"></i><span>${bd === Infinity ? "Nessun backup ancora" : `Ultimo backup ${bd} giorni fa`}</span><em>Esporta</em></button>`;
   h += `<div class="homehero"><div class="hring" id="heroRing">${dualRing(gymPct, runPct)}<div class="c"><b class="num" data-count="${tot}" data-suf="%">${tot}%</b><span>settimana</span></div></div>
-    <div class="hleg"><button data-go="bb" data-sub="week"><i style="background:#D4FF3A"></i>Palestra <b class="num">${fmt(gymPct, 0)}%</b></button><button data-go="run"><i style="background:#8FB4FF"></i>Corsa <b class="num">${runDone.length}/3</b></button></div></div>`;
-  const na = nextAction(st);
-  h += `<button class="next" ${na.act}><div style="min-width:0"><div class="k">${na.k}</div><div class="tt">${na.tt}</div><div class="ss">${esc(na.ss)}</div></div><span class="go">${ICONS.arrow}</span></button>`;
+    <div class="hleg"><button data-go="bb" data-sub="week"><i style="background:#D4FF3A"></i>Bodybuilder <b class="num">${fmt(gymPct, 0)}%</b></button><button data-go="run"><i style="background:#8FB4FF"></i>Runner <b class="num">${runDone.length}/3</b></button></div></div>`;
   // settimana: 7 giorni
   const gymDays = new Set(S.logs.map(l => dayKey(l.t))), runDays = {};
   S.runs.forEach(r => { runDays[dayKey(r.t)] = r; });
-  h += `<div class="days">` + ["L", "M", "M", "G", "V", "S", "D"].map((l, i) => {
+  h += `<div class="days" style="margin-top:18px">` + ["L", "M", "M", "G", "V", "S", "D"].map((l, i) => {
     const d = new Date(ws); d.setDate(d.getDate() + i); const k = dayKey(d.getTime()), r = runDays[k], g = gymDays.has(k);
     const fut = d.getTime() > Date.now() && k !== dayKey(Date.now()), today = k === dayKey(Date.now());
     const col = r ? (RT[r.type] ? RT[r.type].c : "#6E6E73") : "";
     return `<div class="d">${l}<span class="o${r ? " run" : ""}${today ? " today" : ""}${fut ? " fut" : ""}" style="${r ? `--runc:${col}` : ""}">${g ? `<i class="g"></i>` : ""}</span></div>`;
   }).join("") + `</div>`;
-  // riquadri
-  h += `<div class="bento">
-    <button class="tile" data-go="bb" data-sub="week"><span class="lb">${ICONS.gym}Palestra</span><span class="vv num">${st.capped}<small> / ${st.target}</small></span><span class="sb">serie · ${st.days} allenamenti</span><span class="bar"><i style="width:${gymPct}%"></i></span></button>
-    <button class="tile" data-go="run"><span class="lb" style="color:#8FB4FF">${ICONS.run}<span style="color:var(--muted)">Corsa</span></span><span class="vv num">${fmt(wkKm)}<small> km</small></span><span class="sb">${lastRun() ? `ultima ${agoTxt(lastRun().t)}` : "nessuna corsa ancora"}</span><span class="dots3">${RUN_TYPES.map(([k, , c]) => `<i style="${runDone.some(x => x[0] === k) ? `background:${c}` : ""}"></i>`).join("")}</span></button>
-    <button class="tile" data-act="levels"><span class="lb">${ICONS.lvl}Livello forza</span><span class="vv num">${OLx ? OLx.lvl : "–"}${OLx ? `<small> → ${OLx.lvl + 1}</small>` : ""}</span><span class="sb">${OLx ? (stalledList().length ? `<span style="color:var(--warn)">● ${stalledList().length} in stallo</span>` : `${fmt(OLx.frac * 100, 0)}% verso il ${OLx.lvl + 1}`) : "dopo 3 allenamenti"}</span>${OLx ? `<span class="bar" style="width:100%;margin-top:10px;height:5px"><i style="width:${Math.max(3, OLx.frac * 100)}%"></i></span>` : ""}</button>
-    <button class="tile" data-go="bb" data-sub="hist"><span class="lb">${ICONS.rec}Ultimo record</span><span class="vv" style="font-size:20px;letter-spacing:-.4px">${rec ? setDesc(rec) : "–"}</span><span class="sb">${rec ? esc((exById(rec.ex) || {}).name || "") : "batti il tuo 1RM stimato"}</span></button>
-  </div>`;
+  // progetti: carosello
+  const E2 = runEngine(), stl = stalledList().length;
+  const nextRun = RUN_TYPES.find(([k]) => E2.st[k].l0 !== null && !runDone.some(x => x[0] === k));
+  const nr = nextRun ? (() => { const [k, n, c] = nextRun, dl = deloadWeek(Date.now(), E2.calib), d = dl ? km2(E2.target(k) * DELOAD) : E2.target(k), ch = runChance(E2, k); return `<div class="pj-row"><span class="dot" style="background:${c}"></span><span>Prossima · <b>${n} ${fmtKm(d)}</b></span>${ch ? `<em class="num" style="color:${ch.col}">${ch.p}%</em>` : ""}</div>`; })()
+    : RUN_TYPES.some(([k]) => E2.st[k].l0 === null) ? `<div class="pj-row"><span class="dot" style="background:#8FB4FF"></span><span>Calibrazione da completare</span></div>` : `<div class="pj-row"><span class="dot" style="background:#8FB4FF"></span><span>Tutte e 3 le corse fatte</span></div>`;
+  h += `<div class="pj-wrap"><div class="pj" id="pj">
+    <div class="pjc bb" data-act="goproj" data-p="bb"><div class="pj-head"><span class="pj-ic">${ICONS.gym}</span><span class="pj-k">Progetto</span></div><div class="pj-t">Bodybuilder</div>
+      <div class="pj-big"><b class="num">${st.capped}</b><span>/ ${st.target} serie</span></div><div class="bar"><i style="width:${gymPct}%"></i></div>
+      <div class="pj-foot"><button class="pj-chip" data-act="levels">${ICONS.lvl}<span>Livello forza</span><b class="num">${OLx ? OLx.lvl : "–"}</b></button>${stl ? `<span class="pj-chip warn"><span>${stl} in stallo</span></span>` : `<span class="pj-chip"><span>${st.days} allenamenti</span></span>`}</div></div>
+    <div class="pjc rn" data-act="goproj" data-p="run"><div class="pj-head"><span class="pj-ic">${ICONS.run}</span><span class="pj-k">Progetto</span></div><div class="pj-t">Runner</div>
+      <div class="pj-big"><b class="num">${fmt(wkKm)}</b><span>km questa settimana</span></div><div class="dots3">${RUN_TYPES.map(([k, , c]) => `<i style="${runDone.some(x => x[0] === k) ? `background:${c}` : ""}"></i>`).join("")}</div>
+      <div class="pj-foot">${nr}</div></div>
+    <div class="pjc cl" data-act="goproj" data-p="cal"><div class="pj-head"><span class="pj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M8 4v4l4 3 4-3V4"/><circle cx="12" cy="13.5" r="1.8"/><path d="M12 15.5V20M9 21l3-3 3 3"/></svg></span><span class="pj-k">Progetto</span></div><div class="pj-t">Calisthenics</div>
+      <div class="pj-big"><b style="font-size:28px">Presto</b></div><div class="pj-foot"><div class="pj-row"><span>Da progettare insieme</span></div></div></div>
+  </div><div class="pj-dots" id="pjDots"><i class="on"></i><i></i><i></i></div></div>`;
   if (S.logs.some(l => l.t >= addWeeks(ws, -1) && l.t < ws) || S.runs.some(r => r.t >= addWeeks(ws, -1) && r.t < ws)) h += `<button class="mini" data-act="wreport"><span style="color:var(--accent);display:flex">${ICONS.lvl.replace("<svg ", '<svg width="18" height="18" ')}</span><span><b>Resoconto</b> della settimana scorsa</span></button>`;
-  h += `<button class="mini" data-go="cal"><span style="color:var(--cal);display:flex">${`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M8 4v4l4 3 4-3V4"/><circle cx="12" cy="13.5" r="1.8"/><path d="M12 15.5V20M9 21l3-3 3 3"/></svg>`}</span><span><b>Calisthenics</b> · da progettare</span></button>`;
   return h;
 }
 
@@ -1293,30 +1362,28 @@ function maybeWeekReport() {
 /* =========================================================
    BODYBUILDER – SETTIMANA
    ========================================================= */
-let weekView = "ex", showInd = true, planMode = false;
+let weekView = "mu", showInd = true, planMode = false;
 function vWeek() {
   const ws = addWeeks(thisWeek(), weekOffset), st = weekStats(ws), hp = historyPct();
-  let h = `<div class="weekbar"><button data-act="wk" data-d="-1" aria-label="Settimana precedente">‹</button><div>${weekOffset === 0 ? "Questa settimana" : weekOffset === -1 ? "Settimana scorsa" : "Settimana"}<span>${weekLabel(ws)}</span></div><button data-act="wk" data-d="1" ${weekOffset >= 0 ? "disabled" : ""} aria-label="Settimana successiva">›</button></div>`;
-  const wc = weekOffset === 0 && st.pct < S.targetPct ? "" : pctClass(st.pct);
-  h += `<div class="card"><h3>Progresso totale <span class="badge ${wc || "acc"}">${fmt(st.pct, 0)}%</span></h3>
-    <div class="big num">${st.capped} <small>/ ${st.target} serie</small></div>
-    <div class="bar ${wc}" style="margin-top:10px;height:9px"><i style="width:${Math.min(100, st.pct)}%"></i><span class="tgt" style="left:${S.targetPct}%"></span></div>
-    <div class="small" style="margin-top:6px">${st.days} allenamenti${st.total > st.capped ? ` · ${st.total - st.capped} serie extra oltre la scheda` : ""} · la linea indica il target del ${S.targetPct}%</div>
-    <div class="kpis two"><div class="kpi"><b class="num">${hp.prev === null ? "–" : fmt(hp.prev, 0) + "%"}</b><span>settimana precedente</span></div><div class="kpi"><b class="num">${hp.avg === null ? "–" : fmt(hp.avg, 0) + "%"}</b><span>media storica${hp.n ? ` (${hp.n} sett.)` : ""}</span></div></div></div>`;
-  h += `<div class="seg"><button data-act="wview" data-v="ex" class="${weekView === "ex" ? "on" : ""}">Per esercizio</button><button data-act="wview" data-v="mu" class="${weekView === "mu" ? "on" : ""}">Per muscolo</button></div>`;
+  const cur = weekOffset === 0, col = cur && st.pct < S.targetPct ? "#D4FF3A" : st.pct >= S.targetPct ? "#D4FF3A" : st.pct >= S.targetPct - 20 ? "#FFB340" : "#FF5A52";
+  let h = `<div class="wk-nav"><button data-act="wk" data-d="-1" aria-label="Settimana precedente">‹</button><div><b>${cur ? "Questa settimana" : weekOffset === -1 ? "Settimana scorsa" : "Settimana"}</b><span>${weekLabel(ws)}</span></div><button data-act="wk" data-d="1" ${weekOffset >= 0 ? "disabled" : ""} aria-label="Settimana successiva">›</button></div>`;
+  h += `<div class="wk-hero"><div class="wk-ring">${weekRing(st.pct, col)}<div class="c"><b class="num">${fmt(st.pct, 0)}<small>%</small></b></div></div>
+    <div class="wk-side"><div class="wk-n"><b class="num">${st.capped}</b><span>/ ${st.target} serie</span></div>
+    <div class="wk-cmp"><span>Scorsa <b class="num">${hp.prev === null ? "–" : fmt(hp.prev, 0) + "%"}</b></span><span>Media <b class="num">${hp.avg === null ? "–" : fmt(hp.avg, 0) + "%"}</b></span></div>
+    <div class="wk-sub">${st.days} allenament${st.days === 1 ? "o" : "i"} · target ${S.targetPct}%${st.total > st.capped ? ` · +${st.total - st.capped} extra` : ""}</div></div></div>`;
+  h += `<div class="seg"><button data-act="wview" data-v="mu" class="${weekView === "mu" ? "on" : ""}">Muscoli</button><button data-act="wview" data-v="ex" class="${weekView === "ex" ? "on" : ""}">Esercizi</button></div>`;
   if (weekView === "ex") {
     for (const [zone, ms] of ZONES) {
       const zEx = S.exercises.filter(e => ms.includes(e.primary) && (targetFor(e, ws) > 0 || st.cnt[e.id])).sort((a, b) => a.order - b.order); if (!zEx.length) continue;
-      h += `<div class="sec-title">${zone}</div>`;
-      for (const m of ms) {
-        const mEx = zEx.filter(e => e.primary === m); if (!mEx.length) continue;
-        const mt = mEx.reduce((s, e) => s + targetFor(e, ws), 0), md = mEx.reduce((s, e) => s + (st.cnt[e.id] || 0), 0);
-        if (ms.length > 1) h += `<div class="mhead"><b>${m}</b><span class="num">${md} / ${mt} serie</span></div>`;
-        h += `<div class="list">` + mEx.map(e => exRow({ ...e, sets: targetFor(e, ws) || e.sets }, st.cnt[e.id] || 0, false)).join("") + `</div>`;
-      }
+      h += `<div class="lvzone">${zone}</div><div class="list">` + zEx.map(e => exRow({ ...e, sets: targetFor(e, ws) || e.sets }, st.cnt[e.id] || 0, false)).join("") + `</div>`;
     }
   } else h += muscleChart(ws, st);
   return h;
+}
+function weekRing(pct, col, size = 112) {
+  const w = 10, r = (size - w) / 2, C = 2 * Math.PI * r, len = C * Math.min(1, pct / 100), a = (S.targetPct / 100) * 2 * Math.PI - Math.PI / 2;
+  const tx = size / 2 + r * Math.cos(a), ty = size / 2 + r * Math.sin(a);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#26262A" stroke-width="${w}"/>${len > 0 ? `<circle class="ringfg" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" style="--len:${len.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>` : ""}<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="3" fill="#F5F5F7"/></svg>`;
 }
 function muscleData(ws, st, plan) {
   const M = {}; ALL_MUSCLES.forEach(m => M[m] = { d: 0, i: 0 });
@@ -1326,21 +1393,17 @@ function muscleData(ws, st, plan) {
   }
   return M;
 }
+// Una sola vista: barra = serie dirette fatte su quelle in scheda; la parte chiara = indirette (× 0,5).
 function muscleChart(ws, st) {
-  const M = muscleData(ws, st, planMode), P = muscleData(ws, st, true);
-  const tot = (X, m) => X[m].d + (showInd ? X[m].i : 0);
-  const list = ALL_MUSCLES.filter(m => tot(P, m) > 0 || tot(M, m) > 0).sort((a, b) => tot(P, b) - tot(P, a));
-  const max = Math.max(1, ...list.map(m => tot(P, m)));
-  let h = `<div class="seg"><button data-act="plan" data-v="0" class="${!planMode ? "on" : ""}">Fatto</button><button data-act="plan" data-v="1" class="${planMode ? "on" : ""}">Pianificato</button></div>
-  <div class="seg"><button data-act="ind" data-v="0" class="${!showInd ? "on" : ""}">Solo diretto</button><button data-act="ind" data-v="1" class="${showInd ? "on" : ""}">Diretto + indiretto</button></div>
-  <div class="legend"><span><i style="background:var(--accent)"></i>Serie dirette</span>${showInd ? `<span><i style="background:var(--indirect)"></i>Indirette (× 0,5)</span>` : ""}</div><div class="card">`;
+  const M = muscleData(ws, st, false), P = muscleData(ws, st, true);
+  const list = ALL_MUSCLES.filter(m => P[m].d > 0 || M[m].d > 0 || M[m].i > 0).sort((a, b) => (M[a].d / Math.max(1, P[a].d)) - (M[b].d / Math.max(1, P[b].d)) || P[b].d - P[a].d);
+  let h = `<div class="mu-leg"><span><i></i>dirette</span><span><i class="in"></i>indirette × 0,5</span></div><div class="lvlist mu">`;
   for (const m of list) {
-    const d = M[m].d, i = showInd ? M[m].i : 0, scale = planMode ? max : Math.max(1, tot(P, m), d + i);
-    const right = planMode ? `${fmt(d)}${i ? ` + ${fmt(i)}` : ""}` : `${fmt(d + i)} <span>/ ${fmt(tot(P, m))}</span>`;
-    h += `<div class="mrow"><div class="t"><b style="font-weight:500">${m}</b><b class="num" style="font-weight:600">${right}</b></div><div class="stack"><i class="d" style="width:${d / scale * 100}%"></i>${i ? `<i class="in" style="width:${i / scale * 100}%"></i>` : ""}</div>${!planMode && showInd && (d || i) ? `<div class="small" style="margin-top:4px">${fmt(d)} dirette · ${fmt(i)} indirette</div>` : ""}</div>`;
+    const d = M[m].d, i = M[m].i, p = P[m].d, scale = Math.max(1, p, d + i), ok = p > 0 && d >= p;
+    h += `<div class="mu-row"><div class="t"><span>${m}</span><b class="num${ok ? " ok" : ""}">${ok ? "✓ " : ""}${fmt(d)}<small> / ${fmt(p)}</small></b></div>
+      <div class="stack"><i class="d" style="width:${d / scale * 100}%"></i>${i ? `<i class="in" style="width:${i / scale * 100}%"></i>` : ""}</div>${i ? `<div class="mu-in">+${fmt(i)} indirette</div>` : ""}</div>`;
   }
-  h += `</div>${!planMode ? `<p class="small" style="margin:-4px 4px 0">Barra piena = serie pianificate per quel muscolo.</p>` : ""}`;
-  return h;
+  return h + `</div>`;
 }
 
 /* =========================================================
@@ -1348,10 +1411,9 @@ function muscleChart(ws, st) {
    ========================================================= */
 let histView = "ex", histEx = null, histRange = "all";
 function vHist() {
-  let h = `<div class="seg"><button data-act="hview" data-v="ex" class="${histView === "ex" ? "on" : ""}">Esercizio</button><button data-act="hview" data-v="mu" class="${histView === "mu" ? "on" : ""}">Muscolo</button><button data-act="hview" data-v="day" class="${histView === "day" ? "on" : ""}">Giorni</button></div>`;
+  let h = `<div class="seg"><button data-act="hview" data-v="ex" class="${histView === "ex" ? "on" : ""}">Esercizio</button><button data-act="hview" data-v="mu" class="${histView === "mu" ? "on" : ""}">Muscolo</button></div>`;
   if (histView === "ex") h += histExercise();
-  else if (histView === "mu") h += histMuscles();
-  else h += histDaysHtml();
+  else h += histMuscles();
   return h;
 }
 function histExercise() {
@@ -1477,7 +1539,7 @@ function vAna() {
    CORSA – motore
    Regole (vedi specifica): 3 corse (veloce, intermedia, lunga) con ritmo soglia.
    Calibrazione → Livello 0. Ogni corsa valida = +5,5% (livello +1).
-   Valida = distanza ≥ obiettivo, passo ≤ soglia, dolore ≤ 3 (anche la mattina dopo),
+   Superata = distanza ≥ obiettivo, passo ≤ soglia,
    lunga: battito medio ≤ 90% della frequenza massima. Ogni 4ª settimana dalla calibrazione: scarico (−20%, niente salita).
    Arrivato all'obiettivo finale: 3 corse valide → soglia −5 s/km.
    La lunga resta la corsa più lunga: le altre non la superano.
@@ -1527,8 +1589,6 @@ function runEngine() {
         o.target = need; o.deload = dl;
         if (r.dist < need - 0.005) o.reasons.push(`distanza ${fmtKm(r.dist)} sotto ${fmtKm(need)}`);
         if (p > s.pace + 0.5) o.reasons.push(`passo ${paceStr(p)} sopra ${paceStr(s.pace)}`);
-        if ((r.pain || 0) > PAIN_MAX) o.reasons.push(`dolore ${r.pain}/10`);
-        if (r.painM !== undefined && r.painM !== null && r.painM > PAIN_MAX) o.reasons.push(`dolore la mattina dopo ${r.painM}/10`);
         const cap = hrCap();
         if (r.type === "lunga" && cap && r.hrAvg && r.hrAvg > cap) o.reasons.push(`battito medio ${r.hrAvg} sopra ${cap}`);
         if (o.reasons.length) o.status = "fail";
@@ -1553,20 +1613,59 @@ function pendingMorning() {
   return S.runs.filter(r => (r.painM === undefined || r.painM === null) && dayStart(r.t) < today && dayStart(r.t) >= today - 2 * DAY).sort((a, b) => b.t - a.t)[0] || null;
 }
 const STATUS = {
-  up: ["ok", "Livello su"], goal: ["acc", "Obiettivo"], faster: ["ok", "Soglia −5\""], fail: ["bad", "Non valida"],
+  up: ["ok", "Livello su"], goal: ["acc", "Obiettivo"], faster: ["ok", "Soglia −5\""], fail: ["n", "Non superato"],
   deload: ["n", "Scarico"], calib: ["acc", "Calibrazione"], nocalib: ["n", "Da calibrare"], libera: ["n", "Libera"], wait: ["n", "Attesa lunga"]
 };
 
 /* =========================================================
    CORSA – schermate
    ========================================================= */
+/* ---------- probabilità di salire di livello ----------
+   Stima dalla tua storia, non un modello validato:
+   base = corse superate sulle ultime 6 tentate di quel tipo, con un punto di partenza prudente ((ok+2)/(n+3));
+   ± fino a 15 punti per il margine di passo medio delle ultime 3 corse rispetto alla soglia (±3% = ±15);
+   −10 se la distanza supera di oltre il 10% la corsa più lunga degli ultimi 30 giorni;
+   −10 sulla lunga se il battito medio recente è a meno del 3% dal tetto; −5 se l'ultima non è stata superata. */
+function runChance(E, k) {
+  const s = E.st[k]; if (!s || s.l0 === null || deloadWeek(Date.now(), E.calib)) return null;
+  const tried = S.runs.filter(r => r.type === k && !r.calib && E.res[r.id] && ["up", "fail", "goal", "faster", "wait"].includes(E.res[r.id].status)).sort((a, b) => a.t - b.t).slice(-6);
+  const ok = tried.filter(r => E.res[r.id].status !== "fail").length;
+  let p = (ok + 2) / (tried.length + 3); const why = [];
+  why.push(tried.length ? `${ok} superate su ${tried.length}` : "prima corsa dopo la calibrazione");
+  const rec = S.runs.filter(r => r.type === k).sort((a, b) => a.t - b.t).slice(-3);
+  if (rec.length) { const m = rec.reduce((a, r) => a + (s.pace - runPace(r)) / s.pace, 0) / rec.length; p += Math.max(-1, Math.min(1, m / 0.03)) * 0.15; why.push(m >= 0 ? `passo ${fmt(m * 100, 1)}% sotto soglia` : `passo ${fmt(-m * 100, 1)}% sopra soglia`); }
+  const tgt = E.target(k), long30 = Math.max(0, ...S.runs.filter(r => r.t >= Date.now() - 30 * DAY).map(r => r.dist));
+  if (long30 && tgt > long30 * 1.1) { p -= 0.1; why.push("distanza mai fatta di recente"); }
+  const cap = hrCap();
+  if (k === "lunga" && cap) { const hr = rec.filter(r => r.hrAvg); if (hr.length && hr.reduce((a, r) => a + r.hrAvg, 0) / hr.length > cap * 0.97) { p -= 0.1; why.push("battito vicino al tetto"); } }
+  const last = tried[tried.length - 1]; if (last && E.res[last.id].status === "fail") p -= 0.05;
+  const pc = Math.round(Math.max(0.05, Math.min(0.95, p)) * 100);
+  return { p: pc, why, lab: pc >= 70 ? "alta" : pc >= 45 ? "media" : "bassa", col: pc >= 70 ? "var(--accent)" : pc >= 45 ? "#FFD84D" : "var(--warn)" };
+}
+function chanceRing(c, size = 54) {
+  const w = 5, r = (size - w) / 2, C = 2 * Math.PI * r, len = C * c.p / 100;
+  return `<div class="chance" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#26262A" stroke-width="${w}"/><circle class="ringfg" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${c.col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" style="--len:${len.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg><b class="num">${c.p}<small>%</small></b></div>`;
+}
+let runRulesOpen = false;
+function runRulesHtml() {
+  const cap = hrCap();
+  return `<button class="island${runRulesOpen ? " open" : ""}" data-act="runrules"><span class="ic" style="color:#8FB4FF">${ICONS.lvl}</span><span class="tx"><b>Come si sale di livello</b><span>+5,5% di distanza per ogni corsa superata</span></span><span class="chev2">${CHEV}</span></button>
+  ${runRulesOpen ? `<div class="islandbody card rules">
+    <div class="rl"><i>1</i><div><b>Supera la corsa</b><span>Distanza almeno quella del livello, passo medio sotto la soglia${cap ? `, e sulla lunga battito medio ≤ ${cap}` : ""}.</span></div></div>
+    <div class="rl"><i>2</i><div><b>Sali di un livello</b><span>La prossima volta la distanza cresce del 5,5%. Esempio: 10 km → 10,55 km → 11,13 km.</span></div></div>
+    <div class="rl"><i>3</i><div><b>Se non la superi</b><span>La corsa resta salvata e conta per i km; rifai la stessa distanza la volta dopo. Non si scende mai.</span></div></div>
+    <div class="rl"><i>4</i><div><b>Ogni 4ª settimana: scarico</b><span>Distanze all'80% e nessuna salita, per assorbire il lavoro.</span></div></div>
+    <div class="rl"><i>5</i><div><b>All'obiettivo finale</b><span>Tre corse superate alla distanza finale → la soglia scende di 5 secondi al km.</span></div></div>
+    <div class="rl"><i>6</i><div><b>La lunga resta la più lunga</b><span>Veloce e intermedia aspettano se la raggiungerebbero.</span></div></div>
+    <div class="small" style="margin-top:6px">La <b style="color:var(--text)">probabilità</b> è una stima dalla tua storia: corse superate sulle ultime 6, margine di passo delle ultime 3, distanza rispetto alle ultime settimane e, sulla lunga, il battito.</div></div>` : ""}`;
+}
 let runTab = "plan";
 const RUN_TABS = [["plan", "Piano"], ["hist", "Storico"], ["prog", "Progressi"]];
 function vRun() {
   return ({ plan: vRunPlan, hist: vRunHist, prog: vRunProg })[runTab]();
 }
 function morningBanner() {
-  const r = pendingMorning(); if (!r) return "";
+  return ""; const r = pendingMorning();
   return `<div class="banner" style="border-color:rgba(143,180,255,.4)"><div><b>Come va stamattina?</b>Dolore dopo la corsa di ${dfmt(r.t, { weekday: "long" })} (${RT[r.type] ? RT[r.type].n : "libera"}).</div><button data-act="mpain" data-id="${r.id}" style="background:#8FB4FF;color:#0A0A0B">Rispondi</button></div>`;
 }
 function vRunPlan() {
@@ -1576,7 +1675,7 @@ function vRunPlan() {
   const needCal = RUN_TYPES.filter(([k]) => E.st[k].l0 === null);
   if (needCal.length) {
     h += `<div class="card"><h3>Calibrazione <span class="badge acc">${3 - needCal.length}/3</span></h3>
-      <div class="small" style="margin-bottom:6px">Corri ogni allenamento al suo ritmo soglia finché ci riesci. Fermati a fatica 8–9/10 o al primo dolore. La distanza tenuta sotto soglia diventa il tuo <b>Livello 0</b>. Non in giorni consecutivi; la lunga al massimo 60 minuti.</div>`;
+      <div class="small" style="margin-bottom:6px">Corri ogni allenamento al suo ritmo soglia finché ci riesci. Fermati quando non riesci più a tenere il ritmo. La distanza tenuta sotto soglia diventa il tuo <b>Livello 0</b>. Non in giorni consecutivi; la lunga al massimo 60 minuti.</div>`;
     RUN_TYPES.forEach(([k, n, c]) => { const s = E.st[k]; h += `<div class="rec"><span class="tr" style="background:${s.l0 === null ? "var(--card2)" : c};color:${s.l0 === null ? "var(--muted)" : "#0A0A0B"}">${s.l0 === null ? "·" : "✓"}</span><div style="flex:1"><b>${n}</b><span>sotto ${paceStr(S.run[k].pace)}/km${s.l0 !== null ? ` · Livello 0 = ${fmtKm(s.l0)}` : ""}</span></div>${s.l0 === null ? `<button class="badge acc" data-act="runreg" data-type="${k}" data-calib="1">Registra</button>` : ""}</div>`; });
     h += `</div>`;
   }
@@ -1584,19 +1683,28 @@ function vRunPlan() {
   h += `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="small">${wi === null ? "Questa settimana" : `Settimana ${wi}`}${dl ? " · scarico" : ""}</div><div class="big num">${fmt(wk)} <small>km</small></div></div>
     <div style="text-align:right"><div class="small">sett. scorsa</div><div style="font-size:18px;font-weight:650" class="num">${fmt(lwk)} km</div></div></div>
     ${dl ? `<div class="small" style="margin-top:8px;color:var(--warn)">Settimana di scarico: distanze al 80%, nessuna salita di livello. Serve a far assorbire il lavoro.</div>` : ""}</div>`;
+  if (!needCal.length) h += runRulesHtml();
   for (const [k, n, c] of RUN_TYPES) {
     const s = E.st[k]; if (s.l0 === null) continue;
     const tgt = E.target(k), need = dl ? km2(tgt * DELOAD) : tgt, done = weekRuns.filter(r => r.type === k);
     const lastRes = done.length ? E.res[done[done.length - 1].id] : null;
     const prog = Math.min(100, (tgt - s.l0) / Math.max(0.01, s.goal - s.l0) * 100);
-    const atGoal = tgt >= s.goal - 0.005;
-    h += `<div class="card" style="border-color:${done.length ? "var(--line)" : "var(--line)"}">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:5px;background:${c}"></span><b style="font-size:18px;letter-spacing:-.3px">${n}</b></div><span class="badge n">Livello ${s.level}</span></div>
-      <div style="display:flex;align-items:baseline;gap:8px;margin-top:10px"><span class="big num">${fmt(need, 2)}</span><span class="muted">km sotto <b style="color:var(--text)">${paceStr(s.pace)}</b>/km${k === "lunga" && hrCap() ? ` · battito ≤ ${hrCap()}` : ""}</span></div>
-      <div class="bar" style="margin-top:12px"><i style="width:${prog}%;background:${c}"></i></div>
-      <div class="small" style="margin-top:6px;display:flex;justify-content:space-between"><span>Livello 0: ${fmtKm(s.l0)}</span><span>Obiettivo ${fmt(s.goal, 0)} km${atGoal ? ` · ${s.hits}/3 per soglia −5"` : ""}</span></div>
+    const atGoal = tgt >= s.goal - 0.005, rawNext = Math.min(s.goal, km2(s.l0 * Math.pow(STEP, s.level + 1)));
+    const capL = k !== "lunga" && E.st.lunga.l0 !== null ? E.target("lunga") : null, waits = capL !== null && tgt >= capL - 0.005 && !atGoal;
+    const ch = runChance(E, k);
+    let ladder;
+    if (dl) ladder = `<div class="ladder"><span class="lab">Settimana di scarico: ${fmtKm(need)} (80%), nessuna salita</span></div>`;
+    else if (atGoal) ladder = `<div class="ladder"><span class="st on">Obiettivo<b class="num">${fmt(s.goal, 0)} km ✓</b></span><span class="arr">→</span><span class="st">Soglia −5"<b class="num">${s.hits}/3 corse</b></span></div>`;
+    else if (waits) ladder = `<div class="ladder"><span class="lab">In attesa che la lunga salga oltre ${fmtKm(capL)}</span></div>`;
+    else ladder = `<div class="ladder"><span class="st on">Liv. ${s.level}<b class="num">${fmt(tgt, 2)} km</b></span><span class="arr"><em class="num">+${fmt((rawNext - tgt) * 1000, 0)} m</em>→</span><span class="st">Liv. ${s.level + 1}<b class="num">${fmt(rawNext, 2)} km</b></span></div>`;
+    h += `<div class="card runcard">
+      <div class="rc-top"><div><div class="rc-name"><span style="background:${c}"></span>${n}</div>
+        <div class="rc-big"><b class="num">${fmt(need, 2)}</b> km <span>sotto <b>${paceStr(s.pace)}</b>/km${k === "lunga" && hrCap() ? ` · ♥ ≤ ${hrCap()}` : ""}</span></div></div>
+        ${ch && !waits ? `<div class="rc-ch">${chanceRing(ch)}<span>${atGoal ? "di superarla" : "di salire"}</span></div>` : ""}</div>
+      ${ladder}
+      <div class="bar" style="margin-top:14px;height:5px"><i style="width:${prog}%;background:${c}"></i></div>
+      <div class="small" style="margin-top:6px;display:flex;justify-content:space-between"><span>Partenza ${fmtKm(s.l0)}</span><span>Obiettivo ${fmt(s.goal, 0)} km</span></div>
       ${lastRes ? `<div class="small" style="margin-top:8px">${done.length > 1 ? done.length + " corse" : "Fatta"} questa settimana · <span class="badge ${STATUS[lastRes.status][0]}" style="font-size:11px">${STATUS[lastRes.status][1]}</span></div>` : ""}
-      ${k === "intermedia" ? `<div class="small" style="margin-top:6px">Alla fine: 4–6 allunghi da 20 secondi (non contano per la soglia).</div>` : ""}
       <button class="btn${done.length ? "" : " pri"}" style="margin-top:12px;min-height:46px;font-size:15px" data-act="runreg" data-type="${k}">Registra ${n.toLowerCase()}</button></div>`;
   }
   h += `<button class="btn" data-act="runreg" data-type="libera">+ Corsa libera</button>`;
@@ -1606,7 +1714,7 @@ function vRunPlan() {
 function runRow(r, o) {
   const t = RT[r.type], st = STATUS[o.status] || STATUS.libera;
   return `<button class="ex" data-act="runedit" data-id="${r.id}"><span style="width:10px;height:10px;border-radius:5px;background:${t ? t.c : "#6E6E73"};flex:none"></span>
-    <div class="nm"><b>${t ? t.n : "Libera"} · ${fmtKm(r.dist)}</b><span class="num">${dfmt(r.t, { weekday: "short", day: "numeric", month: "short" })} · ${durStr(r.time)} · ${paceStr(runPace(r))}/km${r.hrAvg ? ` · ♥ ${r.hrAvg}` : ""}</span>${o.reasons.length && o.status === "fail" ? `<span style="color:var(--danger);display:block">${o.reasons.join(" · ")}</span>` : ""}${o.spike ? `<span style="color:var(--warn);display:block">Oltre +10% della più lunga degli ultimi 30 giorni (${fmtKm(o.spike)})</span>` : ""}</div>
+    <div class="nm"><b>${t ? t.n : "Libera"} · ${fmtKm(r.dist)}</b><span class="num">${dfmt(r.t, { weekday: "short", day: "numeric", month: "short" })} · ${durStr(r.time)} · ${paceStr(runPace(r))}/km${r.hrAvg ? ` · ♥ ${r.hrAvg}` : ""}</span>${o.reasons.length && o.status === "fail" ? `<span style="color:var(--muted);display:block">Livello non superato: ${o.reasons.join(" · ")}</span>` : ""}${o.spike ? `<span style="color:var(--warn);display:block">Oltre +10% della più lunga degli ultimi 30 giorni (${fmtKm(o.spike)})</span>` : ""}</div>
     <span class="badge ${st[0]}">${o.status === "up" ? "Liv. " + o.level : st[1]}</span></button>`;
 }
 function vRunHist() {
@@ -1692,9 +1800,6 @@ function drawRunForm(keep) {
   <div id="rLive" class="card" style="padding:12px 16px;text-align:center"></div>
   <div class="steps"><div class="stepper" style="padding:8px"><label>Battito medio</label><input id="rHa" inputmode="numeric" value="${f.hrAvg}" placeholder="–" style="font-size:24px"></div>
     <div class="stepper" style="padding:8px"><label>Battito max</label><input id="rHm" inputmode="numeric" value="${f.hrMax}" placeholder="–" style="font-size:24px"></div></div>
-  <div class="field"><label>Fatica (1–10)</label><div class="tog">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button data-act="rfrpe" data-v="${v}" class="${f.rpe === v ? "on" : ""}">${v}</button>`).join("")}</div></div>
-  <div class="field"><label>Dolore durante la corsa (0–10) · sopra 3 non si sale</label><div class="tog">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(v => `<button data-act="rfpain" data-v="${v}" class="${f.pain === v ? "on" : ""}" style="${v > 3 && f.pain === v ? "background:var(--danger);color:#fff" : ""}">${v === 8 ? "8+" : v}</button>`).join("")}</div></div>
-  ${f.id ? `<div class="field"><label>Dolore la mattina dopo</label><div class="tog">${["–", 0, 1, 2, 3, 4, 5, 6, 7, 8].map(v => `<button data-act="rfpainm" data-v="${v}" class="${(v === "–" ? f.painM === null : f.painM === v) ? "on" : ""}">${v === 8 ? "8+" : v}</button>`).join("")}</div></div>` : ""}
   <div class="steps" style="gap:10px"><div class="field" style="flex:1;margin:0"><label>Data</label><input type="date" id="rDate" value="${f.date}" max="${todayStr()}"></div></div>
   <div class="field"><label>Note</label><input type="text" id="rNote" value="${esc(f.note)}" placeholder="Percorso, sensazioni, meteo…" autocomplete="off"></div>
   <button class="btn pri" data-act="runsave">Salva corsa</button>
@@ -1730,12 +1835,12 @@ function saveRun() {
   if (f.calib && f.type !== "libera") r.calib = true;
   const ha = Math.round(parseNum(f.hrAvg)), hm = Math.round(parseNum(f.hrMax));
   if (ha > 0) r.hrAvg = ha; if (hm > 0) r.hrMax = hm;
-  if (f.rpe) r.rpe = f.rpe; r.pain = f.pain || 0; if (f.painM !== null && f.painM !== undefined) r.painM = f.painM;
+
   if (f.note.trim()) r.note = f.note.trim();
   S.runs = S.runs.filter(x => x.id !== r.id); S.runs.push(r); S.runs.sort((a, b) => a.t - b.t); save();
   const o = runEngine().res[r.id];
   closeSheet(); render();
-  const msg = { up: `Livello ${o.level}! Prossima: ${o.next ? fmtKm(o.next) : ""}`, calib: `Livello 0: ${o.l0 !== undefined ? fmtKm(o.l0) : ""}`, faster: `Soglia scesa a ${paceStr(o.newPace)}/km`, goal: `Obiettivo tenuto: ${o.hits}/3`, deload: "Scarico completato", fail: `Non valida: ${o.reasons[0] || ""}`, wait: "Valida: aspetta che salga la lunga", nocalib: "Salvata: manca la calibrazione", libera: "Corsa salvata" }[o.status];
+  const msg = { up: `Livello ${o.level}! Prossima: ${o.next ? fmtKm(o.next) : ""}`, calib: `Livello 0: ${o.l0 !== undefined ? fmtKm(o.l0) : ""}`, faster: `Soglia scesa a ${paceStr(o.newPace)}/km`, goal: `Obiettivo tenuto: ${o.hits}/3`, deload: "Scarico completato", fail: `Corsa salvata · livello non superato (${o.reasons[0] || ""})`, wait: "Superata: aspetta che salga la lunga", nocalib: "Salvata: manca la calibrazione", libera: "Corsa salvata" }[o.status];
   toast(msg, o.status === "up" || o.status === "faster");
 }
 function openMorning(id) {
@@ -1752,11 +1857,14 @@ function vCal() {
 /* =========================================================
    IMPOSTAZIONI
    ========================================================= */
-let showArch = false;
+let showArch = false, schedaOpen = false;
 function vSettings() {
   const ex = active(), arch = S.exercises.filter(e => e.archived);
   const d = S.lastBackup ? daysAgo(S.lastBackup) : null;
-  let h = `<div class="sec-title" style="margin-top:6px">Scheda Bodybuilder</div><button class="btn pri" data-act="new">+ Aggiungi esercizio</button>`;
+  const totSets = ex.reduce((a, e) => a + e.sets, 0);
+  let h = `<button class="island${schedaOpen ? " open" : ""}" data-act="scheda"><span class="ic">${ICONS.gym}</span><span class="tx"><b>Scheda Bodybuilder</b><span>${ex.length} esercizi · ${totSets} serie a settimana</span></span><span class="chev2">${CHEV}</span></button>`;
+  if (schedaOpen) {
+  h += `<div class="islandbody"><button class="btn pri" data-act="new">+ Aggiungi esercizio</button>`;
   for (const [zone, ms] of ZONES) {
     const zEx = ex.filter(e => ms.includes(e.primary)); if (!zEx.length) continue;
     h += `<div class="sec-title">${zone}</div><div class="list">` + zEx.map(e => `<button class="ex" data-act="edit" data-id="${e.id}"><div class="nm"><b>${esc(e.name)}</b><span>${esc(e.primary)} · ${e.sets} serie/sett. · ${repRange(e)}</span></div><span class="chev">›</span></button>`).join("") + `</div>`;
@@ -1766,8 +1874,9 @@ function vSettings() {
     h += showArch ? `<div class="list">` + arch.map(e => `<button class="ex" data-act="edit" data-id="${e.id}"><div class="nm"><b style="color:var(--muted)">${esc(e.name)}</b><span>${exLogs(e.id).length} serie salvate · rimosso il ${dshort(e.archivedAt)}</span></div><span class="chev">›</span></button>`).join("") + `</div>`
       : `<button class="btn" data-act="showarch">Mostra ${arch.length} esercizi rimossi</button>`;
   }
-  h += `<p class="small" style="margin:10px 4px">Rimuovere un esercizio dalla scheda non cancella le serie già registrate: restano nello storico e nelle statistiche.</p>`;
-  h += `<div class="sec-title">Corsa</div><div class="card">
+  h += `<p class="small" style="margin:10px 4px">Rimuovere un esercizio dalla scheda non cancella le serie già registrate: restano nello storico e nelle statistiche.</p></div>`;
+  }
+  h += `<div class="sec-title">Progetto Runner</div><div class="card">
     <div class="small" style="margin-bottom:10px">Soglie (passo da tenere) e obiettivi finali di ogni corsa. Per rifare la calibrazione registra una nuova corsa di calibrazione: diventa il nuovo Livello 0.</div>
     ${RUN_TYPES.map(([k, n, c]) => `<div class="hl" style="align-items:center"><b style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:5px;background:${c}"></span>${n}</b><span style="display:flex;gap:6px;align-items:center"><input id="sThr-${k}" value="${paceStr(S.run[k].pace)}" inputmode="decimal" aria-label="Soglia ${n}" style="width:64px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);text-align:center;font:inherit"> /km <input id="sGoal-${k}" value="${fmt(S.run[k].goal)}" inputmode="decimal" aria-label="Obiettivo ${n}" style="width:52px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);text-align:center;font:inherit"> km</span></div>`).join("")}
     <div class="hl" style="align-items:center"><b>Età</b><span><input id="sAge" value="${S.run.age || ""}" inputmode="numeric" placeholder="–" aria-label="Età" style="width:64px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);text-align:center;font:inherit"></span></div>
@@ -1791,7 +1900,9 @@ function fillPersist() {
   else el.textContent = "n/d";
 }
 let form = null;
+let secOpen = false;
 function openEdit(id) {
+  secOpen = false;
   const e = id ? exById(id) : null;
   form = e ? JSON.parse(JSON.stringify(e)) : { id: null, name: "", primary: "Petto", secondary: [], sets: 3, repMin: 8, repMax: 12, mode: "reps", archived: false, archivedAt: null };
   drawEdit();
@@ -1802,9 +1913,8 @@ function drawEdit(keep) {
   <div class="field"><label>Nome</label><input type="text" id="fName" value="${esc(f.name)}" placeholder="Panca piana" autocomplete="off"></div>
   <div class="field"><label>Spiegazione (regolazioni, presa, tecnica)</label><textarea id="fGuide" rows="3" placeholder="Es. Sedile 4 · presa neutra · scapole addotte" style="width:100%;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:15px;padding:10px 14px;outline:none;resize:vertical">${esc(f.guide || "")}</textarea></div>
   <div class="field"><label>Muscolo principale (serie diretta)</label><select id="fPrim">${ZONES.map(([z, ms]) => `<optgroup label="${z}">${ms.map(m => `<option${m === f.primary ? " selected" : ""}>${m}</option>`).join("")}</optgroup>`).join("")}</select></div>
-  <div class="field"><label>Muscoli secondari (indiretto, × 0,5)</label><div class="tog">${ALL_MUSCLES.filter(m => m !== f.primary).map(m => `<button data-act="sec" data-m="${m}" class="${f.secondary.includes(m) ? "on" : ""}">${m}</button>`).join("")}</div></div>
+  <div class="field"><label>Muscoli secondari (indiretto, × 0,5)</label>${secOpen ? `<div class="tog">${ALL_MUSCLES.filter(m => m !== f.primary).map(m => `<button data-act="sec" data-m="${m}" class="${f.secondary.includes(m) ? "on" : ""}">${m}</button>`).join("")}</div><button class="secdone" data-act="secopen">Fatto</button>` : `<button class="secsum" data-act="secopen"><span class="chips">${f.secondary.length ? f.secondary.map(m => `<i>${m}</i>`).join("") : `<em>Nessuno</em>`}</span><b>Modifica</b></button>`}</div>
   <div class="field"><label>Recupero tra le serie</label><div class="tog">${[60, 90, 120, 150, 180].map(x => `<button data-act="restset" data-v="${x}" class="${(f.rest || defaultRest(f)) === x ? "on" : ""}">${mmss(x)}</button>`).join("")}</div></div>
-  <div class="field"><label>Tipo</label><div class="tog"><button data-act="mode" data-v="reps" class="${f.mode === "reps" ? "on" : ""}">Peso e ripetizioni</button><button data-act="mode" data-v="time" class="${f.mode === "time" ? "on" : ""}">A tempo</button></div></div>
   <div class="steps"><div class="stepper"><label>Serie a settimana</label><div class="ctl"><button data-fstep="sets" data-d="-1">−</button><input id="fSets" inputmode="numeric" value="${f.sets}"><button data-fstep="sets" data-d="1">+</button></div></div></div>`;
   if (f.mode === "reps") h += `<div class="steps"><div class="stepper"><label>Ripetizioni min</label><div class="ctl"><button data-fstep="repMin" data-d="-1">−</button><input id="fMin" inputmode="numeric" value="${f.repMin}"><button data-fstep="repMin" data-d="1">+</button></div></div>
     <div class="stepper"><label>Ripetizioni max</label><div class="ctl"><button data-fstep="repMax" data-d="-1">−</button><input id="fMax" inputmode="numeric" value="${f.repMax}"><button data-fstep="repMax" data-d="1">+</button></div></div></div>`;
@@ -1887,6 +1997,7 @@ document.addEventListener("click", ev => {
     case "gskip": { const g = guideToday(); if (g) { const i = g.q.findIndex(it => it.ex === cur.id); if (i >= 0) g.q[i].skip = true; save(); render(); if (!guideAdvance(false)) closeSheet(); } break; }
     case "gend": { const g = guideToday(); if (g) { g.done = true; save(); render(); if (S.logs.some(l => dayKey(l.t) === dayKey(Date.now()))) openSheet(daySummaryHtml(Date.now())); } break; }
     case "levels": openSheet(levelsHtml()); break;
+    case "goproj": go(b.dataset.p, b.dataset.p === "bb" ? "log" : undefined); break;
     case "lvm": openSheet(muscleLvHtml(b.dataset.m)); break;
     case "wreport": openSheet(weekReportHtml(addWeeks(thisWeek(), -1))); break;
     case "daysum": openSheet(daySummaryHtml(+b.dataset.t)); break;
@@ -1928,6 +2039,9 @@ document.addEventListener("click", ev => {
       }
       break;
     }
+    case "secopen": syncForm(); secOpen = !secOpen; drawEdit(true); break;
+    case "runrules": runRulesOpen = !runRulesOpen; render(); break;
+    case "scheda": schedaOpen = !schedaOpen; render(); break;
     case "showarch": showArch = true; render(); break;
     case "tpct": S.targetPct = Math.min(100, Math.max(50, S.targetPct + +b.dataset.d)); save(); render(); break;
     case "export": exportData(); break;
