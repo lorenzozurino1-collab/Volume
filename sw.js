@@ -1,7 +1,7 @@
 // Service worker: l'app funziona anche offline (es. in palestra senza campo).
 // File dell'app: prima la rete (aggiornamenti subito), se non c'è la copia salvata.
 // Font: copia salvata (non cambiano mai).
-const CACHE = "volume-v18";
+const CACHE = "volume-v20";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
