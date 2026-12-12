@@ -438,6 +438,48 @@ h1.t.long{font-size:28px}
 .bk-btn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.bk-btn .btn{margin:0;min-height:46px}
 .bk-note{font-size:12px;color:var(--faint);text-align:center;margin-top:10px}
 .acc-row .tags{margin-top:4px}
+.blk{margin-top:16px}.blk:first-of-type{margin-top:6px}
+.list.blk .glab{font-size:11.5px}
+.acc-z.blk{margin-top:26px}
+.rdone{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.rdone span{font-size:13px;font-weight:700;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--muted)}
+.rdone span.on{background:var(--c);border-color:var(--c);color:#0A0A0B}
+button.runcard{display:block;width:100%;text-align:left}button.runcard:active{transform:scale(.985)}
+.rc-go{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;padding:11px;border-radius:14px;background:rgba(143,180,255,.12);color:#8FB4FF;font-size:14px;font-weight:650}
+.cdots{display:flex;gap:5px;width:100%;align-items:flex-end}.cdots span{flex:1;display:flex;flex-direction:column-reverse;gap:3px;align-items:center}
+.cdots i{width:100%;height:9px;border-radius:3px;background:var(--card3)}.cdots i.on{background:#8FB4FF}
+.cdots.big{margin-top:12px}.cdots.big i{height:14px;border-radius:4px}.cdots em{font-style:normal;font-size:10px;color:var(--faint);margin-top:4px;order:-1}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
+.qa.warn{border-color:rgba(255,179,64,.45)}
+.qh{display:flex;align-items:center;gap:8px}.qh b{flex:1;font-size:16px;font-weight:650;letter-spacing:-.2px}
+.qa .itxt{margin:8px 0 0}
+.qrows{display:flex;flex-direction:column;margin-top:8px}
+.qr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line2)}.qr:first-child{border-top:0}
+.qn{display:flex;align-items:center;gap:7px;font-size:14.5px;width:96px;flex:none}.qn i{width:8px;height:8px;border-radius:4px;background:var(--c)}
+.qv{flex:1;font-size:14px;color:var(--muted)}.qd{font-size:16px;font-weight:750;min-width:52px;text-align:right}
+.pbar{flex:1;height:7px;border-radius:4px;background:var(--card3);overflow:hidden}.pbar i{display:block;height:100%;background:var(--c);border-radius:4px}
+.qbig{display:flex;align-items:baseline;gap:10px;margin-top:8px}.qbig b{font-size:36px;font-weight:800;letter-spacing:-1.4px}.qbig span{font-size:13px;color:var(--muted)}
+.qa.warn .qbig b{color:var(--warn)}
+.qbar{position:relative;height:8px;border-radius:4px;background:var(--card3);margin-top:12px}.qbar i{display:block;height:100%;border-radius:4px;background:#8FB4FF}.qa.warn .qbar i{background:var(--warn)}
+.qbar span{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);border-radius:1px}
+.qnote{font-size:12.5px;color:var(--muted);margin-top:8px}
+#heroRing{cursor:pointer}
+.rmodes{display:flex;gap:4px;background:var(--card2);border-radius:14px;padding:3px;margin:4px 0 14px}
+.rmodes button{flex:1;font-size:12.5px;font-weight:600;padding:8px 2px;border-radius:11px;color:var(--muted)}.rmodes button.on{background:var(--card3);color:var(--text)}
+.rgal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none;scroll-padding:0 18px}
+.rgal::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:16px 14px;display:flex;flex-direction:column;align-items:center}
+.rcard.solo{flex:none}
+.rlab{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+.rcard .hring{margin:0 auto}
+.rstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:14px}
+.rstats>div{background:var(--card2);border-radius:18px;padding:11px 12px;display:flex;flex-direction:column}
+.rstats span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600}.rstats span i{width:8px;height:8px;border-radius:4px}
+.rstats b{font-size:26px;font-weight:800;letter-spacing:-1px;margin-top:4px}.rstats em{font-style:normal;font-size:12px;color:var(--muted)}
+.rweeks{display:flex;align-items:flex-end;gap:3px;height:44px;width:100%;margin-top:14px}.rweeks i{flex:1;border-radius:3px;background:linear-gradient(#D4FF3A,#8FB4FF);opacity:.85;min-height:3px}
+.rhint{font-size:12.5px;color:var(--faint);text-align:center;margin-top:10px}
+.verdict{cursor:pointer}.verdict .vchev{color:var(--faint);display:flex;transition:transform .3s var(--ease)}.verdict.open .vchev{transform:rotate(180deg)}
+.vlast{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px 4px;margin:-4px 0 10px;animation:rise .3s var(--ease) both}
+.vlast .setrow:first-of-type{border-top:0}
 .mini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-top:10px;font-size:14px;color:var(--muted)}
 .mini b{color:var(--text);font-weight:600}
 .remind{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;font-size:14px}
@@ -658,7 +700,7 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "4.0";
+const APP_VERSION = "4.1";
 // Macro-zone del corpo (davanti, dietro, gambe, core) e, dentro, i gruppi in ordine dall'alto: braccia → spalle → tronco.
 const BODY = [
   ["Davanti", [["Braccia", ["Bicipiti", "Brachiale"]], ["Spalle", ["Deltoide anteriore", "Deltoide laterale"]], ["Petto", ["Petto"]]]],
@@ -1004,8 +1046,8 @@ function levelsHtml() {
       <div class="lvnext num">${fmt(O.frac * 100, 0)}% verso il ${O.lvl + 1}</div>
       <div class="lvchips"><span class="lvchip">Record <b class="num">${O.rec}</b></span>${up30 > 0 ? `<span class="lvchip up">↑ <b class="num">${up30}</b> in 30 giorni</span>` : ""}<span class="lvchip"><b class="num">${O.n}</b> muscoli</span></div></div>`;
   }
-  for (const [zone, ms] of ZONES) {
-    h += `<div class="lvzone">${zone}</div><div class="lvlist">`;
+  for (const [, ms] of ZONES) {
+    h += `<div class="lvlist blk">`;
     ms.forEach(m => {
       const x = L.muscles[m], w1 = W1.muscles[m], isUp = x.lvl !== null && w1 && w1.lvl !== null && x.lvl > w1.lvl;
       if (x.lvl !== null) {
@@ -1080,7 +1122,7 @@ function lvUpsCard(u, title) {
    NAVIGAZIONE
    ========================================================= */
 let tab = "home", bbTab = "root", weekOffset = 0;
-const BB_TABS = [["log", "Registra"], ["week", "Settimana"], ["hist", "Storico"], ["ana", "Analisi"]];
+const BB_TABS = [["log", "Registra"], ["week", "Storico"], ["hist", "Progressi"], ["ana", "Analisi"]];
 const TABS_EL = $("#tabs"), PILL = $("#tabpill");
 let tabDrag = null, tabSuppress = false;
 function tabBtns() { return [...TABS_EL.querySelectorAll("button[data-tab]")]; }
@@ -1145,31 +1187,80 @@ function runRings(E, size = 132) {
   });
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${out.join("")}</svg>`;
 }
+// anello unico: corse fatte nella settimana (tipi diversi su 3)
+const runWeekPct = ws => RUN_TYPES.filter(([k]) => S.runs.some(r => r.type === k && r.t >= ws && r.t < weekEnd(ws))).length / 3 * 100;
+function colRing(pct, size, w, col) {
+  const r = (size - w) / 2, C = 2 * Math.PI * r, len = C * Math.max(0, Math.min(1, pct / 100));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#1F1F23" stroke-width="${w}"/>${len > 0 ? `<circle class="ringfg" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" style="--len:${len.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>` : ""}</svg>`;
+}
 function vRunRoot() {
-  const E = runEngine(), cw = thisWeek(), wk = runWeekKm(cw), dl = deloadWeek(Date.now(), E.calib);
+  const E = runEngine(), cw = thisWeek(), wk = runWeekKm(cw), dl = deloadWeek(Date.now(), E.calib), pct = runWeekPct(cw);
   const done = RUN_TYPES.filter(([k]) => S.runs.some(r => r.type === k && r.t >= cw && r.t < weekEnd(cw)));
   const calMiss = RUN_TYPES.filter(([k]) => E.st[k].l0 === null);
   const next = RUN_TYPES.find(([k]) => E.st[k].l0 !== null && !done.some(x => x[0] === k));
-  let h = `<div class="phero rn"><div class="ph-top"><div class="ph-ring">${runRings(E)}<div class="c"><b class="num" style="font-size:22px;letter-spacing:-.6px">${fmt(wk, 0)}</b><span style="margin-top:1px">km</span></div></div>
-    <div class="ph-side rl">${RUN_TYPES.map(([k, n, c]) => { const s = E.st[k], d = done.some(x => x[0] === k); return `<div class="rleg"><i style="background:${c}"></i><span>${n}</span><b class="num">${s.l0 === null ? "–" : "Liv. " + s.level}</b>${d ? `<em>✓</em>` : ""}</div>`; }).join("")}</div></div>${dl ? `<div class="hero-done" style="color:var(--warn);background:var(--warn-soft)">Settimana di scarico · distanze all'80%</div>` : ""}</div>`;
-  // unica isola per registrare: apre subito il modulo della prossima corsa
-  let type = "libera", big = "Corsa libera", sub = "Tutte e 3 le corse fatte", vis = "", calib = "";
-  if (calMiss.length) { type = calMiss[0][0]; calib = "1"; big = `Calibrazione · ${calMiss[0][1]}`; sub = `al ritmo di ${paceStr(S.run[type].pace)}/km finché ci riesci`; }
-  else if (next) { const [k, n] = next, d = dl ? km2(E.target(k) * DELOAD) : E.target(k), ch = runChance(E, k); type = k; big = `${n} · ${fmtKm(d)}`; sub = `sotto ${paceStr(E.st[k].pace)}/km${k === "lunga" && hrCap() ? ` · ♥ ≤ ${hrCap()}` : ""}`; if (ch) vis = `<span class="ri-ch">${chanceRing(ch, 50)}<em>di salire</em></span>`; }
-  h += `<button class="regisle rn" data-act="runreg" data-type="${type}"${calib ? ` data-calib="1"` : ""}><span class="ri-plus">${ICONS.plus}</span><span class="ri-tx"><span class="ri-k">Registra</span><b>${big}</b><span class="ri-s">${sub}</span></span>${vis}</button>`;
+  let h = `<div class="phero rn"><div class="ph-top"><div class="ph-ring">${colRing(pct, 132, 12, "#8FB4FF")}<div class="c"><b class="num">${fmt(pct, 0)}<small>%</small></b><span>settimana</span></div></div>
+    <div class="ph-side"><div class="frac num"><b>${fmt(wk, 1)}</b><span> km</span></div><div class="frac-l">questa settimana</div>
+      <div class="rdone">${RUN_TYPES.map(([k, n, c]) => `<span class="${done.some(x => x[0] === k) ? "on" : ""}" style="--c:${c}" title="${n}">${done.some(x => x[0] === k) ? "✓" : n[0]}</span>`).join("")}</div></div></div>${dl ? `<div class="hero-done" style="color:var(--warn);background:var(--warn-soft)">Settimana di scarico · distanze all'80%</div>` : ""}</div>`;
+  // isola Registra → schermata Livelli
+  let big = "Corsa libera", sub = "Tutte e 3 le corse fatte", vis = "";
+  if (calMiss.length) { big = `Calibrazione · ${calMiss[0][1]}`; sub = `al ritmo di ${paceStr(S.run[calMiss[0][0]].pace)}/km finché ci riesci`; }
+  else if (next) { const [k, n] = next, d = dl ? km2(E.target(k) * DELOAD) : E.target(k), ch = runChance(E, k); big = `${n} · ${fmtKm(d)}`; sub = `sotto ${paceStr(E.st[k].pace)}/km${k === "lunga" && hrCap() ? ` · ♥ ≤ ${hrCap()}` : ""}`; if (ch) vis = `<span class="ri-ch">${chanceRing(ch, 50)}<em>di salire</em></span>`; }
+  h += `<button class="regisle rn" data-act="runsec" data-v="plan"><span class="ri-plus">${ICONS.plus}</span><span class="ri-tx"><span class="ri-k">Registra</span><b>${big}</b><span class="ri-s">${sub}</span></span>${vis}</button>`;
   const weeks = Array.from({ length: 8 }, (_, i) => addWeeks(cw, i - 7));
-  const lunghe = S.runs.filter(r => r.type === "lunga" && !r.calib).sort((a, b) => a.t - b.t).slice(-10).map(r => r.dist);
   const lvVis = `<div class="lvdots3">${RUN_TYPES.map(([k, , c]) => { const s = E.st[k]; return `<span style="--c:${c}"><b class="num">${s.l0 === null ? "–" : s.level}</b></span>`; }).join("")}</div>`;
+  const cons = runConsistency(8);
+  const anaVis = `<div class="cdots">${cons.weeks.slice(-6).map(w => `<span>${[0, 1, 2].map(i => `<i class="${i < w.n ? "on" : ""}"></i>`).join("")}</span>`).join("")}</div>`;
   h += `<div class="ptiles t3">
-    ${tileHtml("runsec", "plan", "Livelli", "Distanze e regole", lvVis)}
     ${tileHtml("runsec", "hist", "Storico", `<b class="num">${S.runs.length}</b> corse`, miniBars(weeks.map(runWeekKm), "#8FB4FF"))}
-    ${tileHtml("runsec", "prog", "Progressi", "Km e record", spark(lunghe, "#8FB4FF"))}
+    ${tileHtml("runsec", "prog", "Progressi", "Livelli e record", lvVis)}
+    ${tileHtml("runsec", "ana", "Analisi", cons.exp ? `<b class="num">${fmt(cons.pct, 0)}%</b> costanza` : "Dopo le prime corse", anaVis)}
   </div>`;
   return h;
 }
 function runStrip() {
-  const E = runEngine(), cw = thisWeek(), done = RUN_TYPES.filter(([k]) => S.runs.some(r => r.type === k && r.t >= cw && r.t < weekEnd(cw)));
-  return `<button class="mstrip" data-act="root"><span class="ms-back">${CHEV}</span><span class="ms-ring">${runRings(E, 30).replace(/stroke-width="10"/g, 'stroke-width="3"')}</span><span class="ms-tx"><b class="num">${fmt(runWeekKm(cw))} km</b> · <b class="num">${done.length}/3</b> corse</span></button>`;
+  const cw = thisWeek(), pct = runWeekPct(cw);
+  return `<button class="mstrip" data-act="root"><span class="ms-back">${CHEV}</span><span class="ms-ring">${colRing(pct, 30, 4, "#8FB4FF")}</span><span class="ms-tx"><b class="num">${fmt(pct, 0)}%</b> · <b class="num">${fmt(runWeekKm(cw))} km</b> questa settimana</span></button>`;
+}
+
+/* ---------- Running: Analisi ---------- */
+function runConsistency(n) {
+  const cw = thisWeek(), first = S.runs.length ? weekStart(Math.min(...S.runs.map(r => r.t))) : null, weeks = [];
+  if (first === null) return { weeks: [], pct: 0, done: 0, exp: 0 };
+  for (let i = n; i >= 1; i--) { const w = addWeeks(cw, -i); if (w < first) continue; weeks.push({ w, n: RUN_TYPES.filter(([k]) => S.runs.some(r => r.type === k && r.t >= w && r.t < weekEnd(w))).length }); }
+  const done = weeks.reduce((a, x) => a + x.n, 0), exp = weeks.length * 3;
+  return { weeks, done, exp, pct: exp ? done / exp * 100 : 0 };
+}
+function vRunAna() {
+  if (!S.runs.length) return `<div class="empty">Le analisi compaiono dopo le prime corse.</div>`;
+  const now = Date.now(), E = runEngine();
+  let h = "";
+  // A. più veloce?
+  const rows = RUN_TYPES.map(([k, n, c]) => {
+    const rs = (a, b) => S.runs.filter(r => r.type === k && !r.calib && r.t >= a && r.t < b);
+    const avg = l => l.length ? l.reduce((s, r) => s + r.time, 0) / l.reduce((s, r) => s + r.dist, 0) : null;
+    const a = avg(rs(now - 28 * DAY, now + 1)), b = avg(rs(now - 56 * DAY, now - 28 * DAY));
+    return { n, c, a, d: a !== null && b !== null ? a - b : null };
+  });
+  h += `<div class="qa"><div class="qh"><b>Sto andando più veloce?</b>${infoBtn("ra")}</div>${infoTxt("ra", "Passo medio di ogni tipo di corsa nelle ultime 4 settimane, confrontato con le 4 precedenti. Meno secondi al km = più veloce.")}
+    <div class="qrows">${rows.map(r => `<div class="qr" style="--c:${r.c}"><span class="qn"><i></i>${r.n}</span><span class="qv num">${r.a ? paceStr(r.a) + "/km" : "–"}</span><b class="qd num ${r.d === null ? "" : r.d <= 0 ? "ok-t" : "warn-t"}">${r.d === null ? "–" : (r.d <= 0 ? "−" : "+") + Math.abs(Math.round(r.d)) + " s"}</b></div>`).join("")}</div></div>`;
+  // B. costanza
+  const cs = runConsistency(8);
+  h += `<div class="qa"><div class="qh"><b>Sono costante?</b>${infoBtn("rb")}</div>${infoTxt("rb", "Corse fatte su quelle previste (3 a settimana) nelle ultime 8 settimane complete, dalla prima corsa in poi. Ogni colonna è una settimana.")}
+    <div class="qbig"><b class="num">${cs.exp ? fmt(cs.pct, 0) + "%" : "–"}</b><span>${cs.done} corse su ${cs.exp}</span></div>
+    <div class="cdots big">${cs.weeks.map(w => `<span>${[0, 1, 2].map(i => `<i class="${i < w.n ? "on" : ""}"></i>`).join("")}<em>${dshort(w.w).split(" ")[0]}</em></span>`).join("")}</div></div>`;
+  // C. km troppo in fretta?
+  const cw = thisWeek(), first = weekStart(Math.min(...S.runs.map(r => r.t)));
+  const prev = [1, 2, 3, 4].map(i => addWeeks(cw, -i)).filter(w => w >= first), avg4 = prev.length ? prev.reduce((a, w) => a + runWeekKm(w), 0) / prev.length : 0, kmw = runWeekKm(cw);
+  const lim = avg4 * 1.1, warn = avg4 > 0 && kmw > lim;
+  h += `<div class="qa${warn ? " warn" : ""}"><div class="qh"><b>Sto aumentando i km troppo in fretta?</b>${infoBtn("rc")}</div>${infoTxt("rc", "Il limite consigliato è la media dei km delle 4 settimane precedenti + 10%. Superarlo spesso aumenta il rischio di infortuni: è una regola prudente molto usata dagli allenatori, anche se le prove scientifiche sono deboli.")}
+    <div class="qbig"><b class="num">${fmt(kmw)}<small style="font-size:16px;font-weight:600"> km</small></b><span>${avg4 ? `su un limite di ${fmt(lim)} km` : "questa settimana"}</span></div>
+    <div class="qbar"><i style="width:${lim ? Math.min(100, kmw / lim * 100) : 0}%"></i></div>
+    <div class="qnote">${!avg4 ? "Serve almeno una settimana completa prima di questa." : warn ? `Sei a +${fmt((kmw / avg4 - 1) * 100, 0)}% sulla media: vai con calma.` : `Puoi correre ancora ${fmt(lim - kmw)} km restando nel +10%.`}</div></div>`;
+  // D. quanto salgo di livello?
+  const pass = RUN_TYPES.map(([k, n, c]) => { const t = S.runs.filter(r => r.type === k && !r.calib && E.res[r.id] && ["up", "fail", "goal", "faster"].includes(E.res[r.id].status)).slice(-10); const ok = t.filter(r => E.res[r.id].status !== "fail").length; return { n, c, ok, t: t.length }; });
+  h += `<div class="qa"><div class="qh"><b>Quanto riesco a salire di livello?</b>${infoBtn("rd")}</div>${infoTxt("rd", "Percentuale di corse superate sulle ultime 10 di ogni tipo (esclusi scarico e calibrazione). Dove è più bassa fai più fatica.")}
+    <div class="qrows">${pass.map(x => `<div class="qr" style="--c:${x.c}"><span class="qn"><i></i>${x.n}</span><span class="pbar"><i style="width:${x.t ? x.ok / x.t * 100 : 0}%"></i></span><b class="qd num">${x.t ? fmt(x.ok / x.t * 100, 0) + "%" : "–"}</b></div>`).join("")}</div></div>`;
+  return h;
 }
 
 const PN = { bb: "Gym", run: "Running", cal: "Calisthenics" };
@@ -1251,6 +1342,41 @@ function nextAction(st) {
   if (runTodo.length) { const [k, n] = runTodo[0]; return { k: `CORSA · ${n.toUpperCase()}`, tt: `${fmtKm(E.target(k))} sotto ${paceStr(E.st[k].pace)}/km`, ss: ranYesterday ? "Hai corso ieri: meglio domani" : `Livello ${E.st[k].level}`, act: `data-act="runreg" data-type="${k}"` }; }
   return { k: "SETTIMANA", tt: "Tutto fatto", ss: "Palestra e corse completate: recupera bene", act: `data-go="bb" data-sub="week"` };
 }
+/* ---------- Home → storico degli anelli ----------
+   Galleria orizzontale: settimana in corso, poi le precedenti. Oppure un periodo (1/3/6/12 mesi):
+   conta solo le settimane complete dalla prima registrazione, mai quelle future né quella in corso. */
+let ringMode = "w";
+function weekRingData(w) {
+  const st = weekStats(w), g = Math.min(100, st.pct), r = runWeekPct(w);
+  return { g, r, tot: Math.round((g + r) / 2), st, km: runWeekKm(w), runs: RUN_TYPES.filter(([k]) => S.runs.some(x => x.type === k && x.t >= w && x.t < weekEnd(w))).length };
+}
+function firstActWeek() { const ts = [...S.logs.map(l => l.t), ...S.runs.map(r => r.t)]; return ts.length ? weekStart(Math.min(...ts)) : null; }
+function ringsHtml() {
+  const cw = thisWeek(), fw = firstActWeek();
+  const modes = [["w", "Settimana"], ["4", "1 mese"], ["13", "3 mesi"], ["26", "6 mesi"], ["52", "1 anno"]];
+  let h = `<div class="shead"><h2>I tuoi anelli</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
+  <div class="rmodes">${modes.map(([k, n]) => `<button data-act="ringmode" data-v="${k}" class="${ringMode === k ? "on" : ""}">${n}</button>`).join("")}</div>`;
+  if (ringMode === "w") {
+    const weeks = []; for (let w = cw; fw !== null && w >= fw && weeks.length < 104; w = addWeeks(w, -1)) weeks.push(w);
+    if (!weeks.length) weeks.push(cw);
+    h += `<div class="rgal" id="rgal">${weeks.map((w, i) => { const d = weekRingData(w); return `<div class="rcard"><span class="rlab">${i === 0 ? "Questa settimana" : i === 1 ? "Settimana scorsa" : weekLabel(w)}</span>
+      <div class="hring">${dualRing(d.g, d.r, 200)}<div class="c"><b class="num">${d.tot}%</b><span>${i === 0 ? weekLabel(w) : "settimana"}</span></div></div>
+      <div class="rstats"><div><span><i style="background:#D4FF3A"></i>Gym</span><b class="num">${fmt(d.g, 0)}%</b><em class="num">${d.st.capped}/${d.st.target} serie</em></div><div><span><i style="background:#8FB4FF"></i>Running</span><b class="num">${fmt(d.r, 0)}%</b><em class="num">${d.runs}/3 corse · ${fmt(d.km)} km</em></div></div></div>`; }).join("")}</div>
+      ${weeks.length > 1 ? `<div class="rhint">Scorri verso sinistra per le settimane precedenti</div>` : ""}`;
+  } else {
+    const n = +ringMode, start = Math.max(fw === null ? cw : fw, addWeeks(cw, -n)), weeks = [];
+    for (let w = start; w < cw; w = addWeeks(w, 1)) weeks.push(w);
+    if (!weeks.length) return h + `<div class="empty">Serve almeno una settimana completa dalla prima registrazione.</div>`;
+    let gc = 0, gt = 0, rd = 0; const ds = weeks.map(w => { const d = weekRingData(w); gc += Math.min(d.st.capped, d.st.target); gt += d.st.target; rd += d.runs; return d; });
+    const g = gt ? Math.min(100, gc / gt * 100) : 0, r = rd / (weeks.length * 3) * 100, tot = Math.round((g + r) / 2);
+    h += `<div class="rcard solo"><span class="rlab">${weeks.length} settiman${weeks.length === 1 ? "a" : "e"} · dal ${dfmt(weeks[0], { day: "numeric", month: "long" })}</span>
+      <div class="hring">${dualRing(g, r, 220)}<div class="c"><b class="num">${tot}%</b><span>media</span></div></div>
+      <div class="rstats"><div><span><i style="background:#D4FF3A"></i>Gym</span><b class="num">${fmt(g, 0)}%</b><em class="num">${gc}/${gt} serie</em></div><div><span><i style="background:#8FB4FF"></i>Running</span><b class="num">${fmt(r, 0)}%</b><em class="num">${rd}/${weeks.length * 3} corse</em></div></div>
+      <div class="rweeks">${ds.map(d => `<i style="height:${Math.max(6, d.tot)}%"></i>`).join("")}</div></div>
+      ${weeks.length < n ? `<div class="rhint">Contate solo le settimane dalla prima registrazione.</div>` : ""}`;
+  }
+  return h;
+}
 function strengthCardHtml() {
   const L = strengthEngine(), O = L.overall, low = lowestMuscle(L);
   const ms = ALL_MUSCLES.map(m => L.muscles[m]).filter(x => x.state === "ok");
@@ -1268,7 +1394,7 @@ function vHome() {
   let h = "";
   const pm = pendingMorning(), bd = S.lastBackup ? daysAgo(S.lastBackup) : Infinity;
   if ((S.logs.length || S.runs.length) && bd >= 7) h += `<button class="remind" data-act="export"><i class="dt" style="background:var(--warn)"></i><span>${bd === Infinity ? "Nessun backup ancora" : `Ultimo backup ${bd} giorni fa`}</span><em>Esporta</em></button>`;
-  h += `<div class="homehero"><div class="hring" id="heroRing">${dualRing(gymPct, runPct)}<div class="c"><b class="num" data-count="${tot}" data-suf="%">${tot}%</b><span>settimana</span></div></div>
+  h += `<div class="homehero"><div class="hring" id="heroRing" data-act="rings">${dualRing(gymPct, runPct)}<div class="c"><b class="num" data-count="${tot}" data-suf="%">${tot}%</b><span>settimana</span></div></div>
     <div class="hleg"><button data-go="bb" data-sub="week"><i style="background:#D4FF3A"></i>Gym <b class="num">${fmt(gymPct, 0)}%</b></button><button data-go="run"><i style="background:#8FB4FF"></i>Running <b class="num">${runDone.length}/3</b></button></div></div>`;
   // settimana: 7 giorni
   const gymDays = new Set(S.logs.map(l => dayKey(l.t))), runDays = {};
@@ -1346,8 +1472,7 @@ function vBBRoot() {
   let h = `<div class="phero bb"><div class="ph-top"><div class="ph-ring">${weekRing(st.pct, "#D4FF3A", 132)}<div class="c"><b class="num">${fmt(st.pct, 0)}<small>%</small></b><span>settimana</span></div></div>
     <div class="ph-side"><div class="frac num"><b>${st.capped}</b><span>/${st.target}</span></div><div class="frac-l">serie della settimana</div>
       <div class="ph-chips"><button class="pch" data-act="levels">${ICONS.lvl}Livello <b class="num">${O ? O.lvl : "–"}</b></button>${stl ? `<span class="pch warn">${stl} in stallo</span>` : ""}</div></div></div></div>`;
-  const zb = ZONES.map(([z, ms]) => { const ex = active().filter(e => ms.includes(e.primary)), t = ex.reduce((a, e) => a + e.sets, 0), d = ex.reduce((a, e) => a + Math.min(e.sets, st.cnt[e.id] || 0), 0); return { z, p: t ? d / t : 0 }; });
-  const regVis = `<div class="zbars">${zb.map(x => `<span><i style="height:${Math.max(8, x.p * 100)}%"></i><em>${x.z.slice(0, 3)}</em></span>`).join("")}</div>`;
+  const regVis = "";
   if (cw) {
     const wl = woLogs(cw), nEx = new Set(wl.map(l => l.ex)).size;
     h += `<button class="regisle live" data-act="bbsec" data-v="log"><span class="ri-plus"><i class="pulse"></i>${ICONS.gym}</span><span class="ri-tx"><span class="ri-k">Allenamento in corso</span><b><span class="num">${nEx}</span> eserciz${nEx === 1 ? "io" : "i"} · <span class="num">${wl.length}</span> serie</b><span class="ri-s">${durTxt(minsSince(cw.start))} · tocca per continuare</span></span>${regVis}</button>`;
@@ -1360,8 +1485,8 @@ function vBBRoot() {
   const L = strengthEngine(), lv = ALL_MUSCLES.map(m => L.muscles[m]).filter(x => x.lvl !== null), low = lowestMuscle(L);
   const eq = `<div class="mbars eq">${lv.map(x => `<i style="height:${Math.max(10, x.cont / Math.max(1, ...lv.map(y => y.cont)) * 100)}%;background:${low && low.m === x.m ? "var(--warn)" : "var(--accent)"}"></i>`).join("")}</div>`;
   h += `<div class="ptiles t3">
-    ${tileHtml("bbsec", "week", "Settimana", behind ? `Indietro: <b>${behind}</b>` : "Muscoli ed esercizi", `<div class="tring">${ringSvg(pct, 58, 7)}<b class="num">${fmt(st.pct, 0)}%</b></div>`)}
-    ${tileHtml("bbsec", "hist", "Storico", `<b class="num">${S.logs.length}</b> serie`, spark(weeks.map(w => weekStats(w).pct), "#D4FF3A"))}
+    ${tileHtml("bbsec", "week", "Storico", behind ? `Indietro: <b>${behind}</b>` : "Muscoli ed esercizi", `<div class="tring">${ringSvg(pct, 58, 7)}<b class="num">${fmt(st.pct, 0)}%</b></div>`)}
+    ${tileHtml("bbsec", "hist", "Progressi", `<b class="num">${S.logs.length}</b> serie`, spark(weeks.map(w => weekStats(w).pct), "#D4FF3A"))}
     ${tileHtml("bbsec", "ana", "Analisi", stl ? `<b class="warn-t">${stl}</b> in stallo` : "Forza e carichi", eq)}
   </div>`;
   return h;
@@ -1401,17 +1526,15 @@ function vLog() {
   h += exListHtml(e => !onlyTodo || (st.cnt[e.id] || 0) < e.sets, (e) => exRow(e, st.cnt[e.id] || 0, true, order.includes(e.id)));
   return h;
 }
-// elenco esercizi per macro-zone con salto rapido
+// elenco esercizi: blocchi del corpo in ordine (davanti, dietro, gambe, core) separati solo da spazio; intestazioni = muscoli
 function exListHtml(filter, row) {
-  const zs = BODY.map(([z, gs]) => ({ z, gs: gs.map(([g, ms]) => ({ g, ex: active().filter(e => ms.includes(e.primary) && filter(e)).sort((a, b) => ms.indexOf(a.primary) - ms.indexOf(b.primary) || a.order - b.order) })).filter(x => x.ex.length) })).filter(x => x.gs.length);
-  if (!zs.length) return `<div class="empty">${onlyTodo ? "Hai completato tutti gli esercizi della settimana." : "Nessun esercizio nella scheda. Aggiungine uno in Impostazioni."}</div>`;
-  let h = `<div class="znav">${zs.map(x => `<button data-act="zjump" data-v="${x.z}">${x.z}</button>`).join("")}</div>`;
-  for (const x of zs) {
-    h += `<div class="zsec" id="z-${x.z}"><div class="zhead"><b>${x.z}</b><span class="num">${x.gs.reduce((a, g) => a + g.ex.length, 0)}</span></div><div class="list">`;
-    x.gs.forEach((g, i) => { if (x.gs.length > 1 || g.g !== x.z) h += `<div class="glab${i ? "" : " first"}">${g.g}</div>`; h += g.ex.map(row).join(""); });
-    h += `</div></div>`;
+  let h = "", any = false;
+  for (const [, ms] of ZONES) {
+    const groups = ms.map(m => ({ m, ex: active().filter(e => e.primary === m && filter(e)).sort((a, b) => a.order - b.order) })).filter(g => g.ex.length);
+    if (!groups.length) continue; any = true;
+    h += `<div class="list blk">` + groups.map((g, i) => `<div class="glab${i ? "" : " first"}">${g.m}</div>` + g.ex.map(row).join("")).join("") + `</div>`;
   }
-  return h;
+  return any ? h : `<div class="empty">${onlyTodo ? "Hai completato tutti gli esercizi della settimana." : "Nessun esercizio nella scheda. Aggiungine uno in Impostazioni."}</div>`;
 }
 
 /* ---------- suggerimento del peso (doppia progressione) ----------
@@ -1501,7 +1624,9 @@ function openEx(id, keep) {
   if (sg && !time) {
     const cls = sg.dir === "up" ? "up" : sg.dir === "down" ? "down" : "same";
     const big = sg.dir === "up" ? `Sali a ${fmt(sg.kg, 2)} kg` : sg.dir === "down" ? `Scendi a ${fmt(sg.kg, 2)} kg` : `Resta a ${fmt(sg.kg, 2)} kg`;
-    h += `<div class="verdict ${cls}"><span class="vi">${sg.dir === "up" ? "↑" : sg.dir === "down" ? "↓" : "="}</span><div><b>${big}</b><span class="num">Ultima volta: ${sg.reps.join(" · ")} a ${fmt(sg.from, 2)} kg</span></div>${infoBtn("rule")}</div>`;
+    const lastSes = ses.filter(x => !cw || x.w !== cw.id).pop(), open = INFO.has("last");
+    h += `<div class="verdict ${cls}${open ? " open" : ""}" data-act="info" data-k="last"><span class="vi">${sg.dir === "up" ? "↑" : sg.dir === "down" ? "↓" : "="}</span><div><b>${big}</b><span class="num">Ultima volta: ${sg.reps.join(" · ")} a ${fmt(sg.from, 2)} kg</span></div><span class="vchev">${ICONS.chevd}</span>${infoBtn("rule")}</div>`;
+    if (open && lastSes) h += `<div class="vlast"><div class="mk">${dfmt(lastSes.t, { weekday: "long", day: "numeric", month: "long" })}</div>${lastSes.logs.map((l, i) => `<div class="setrow"><span class="n num">${i + 1}</span><span class="d num">${setDesc(l)}${l.note ? `<small>${esc(l.note)}</small>` : ""}</span></div>`).join("")}</div>`;
     h += infoTxt("rule", `Fascia ${e.repMin}–${e.repMax}. <b>Sali</b> quando tutte le serie arrivano a ${e.repMax}. <b>Scendi</b> se nessuna arriva a ${e.repMin}. Altrimenti resta e aggiungi ripetizioni.`);
   }
   // isola di registrazione
@@ -1774,9 +1899,9 @@ function vWeek() {
     <div class="wk-sub">${st.days} allenament${st.days === 1 ? "o" : "i"} · target ${S.targetPct}%${st.total > st.capped ? ` · +${st.total - st.capped} extra` : ""}</div></div></div>`;
   h += `<div class="seg"><button data-act="wview" data-v="mu" class="${weekView === "mu" ? "on" : ""}">Muscoli</button><button data-act="wview" data-v="ex" class="${weekView === "ex" ? "on" : ""}">Esercizi</button></div>`;
   if (weekView === "ex") {
-    for (const [zone, ms] of ZONES) {
-      const zEx = S.exercises.filter(e => ms.includes(e.primary) && (targetFor(e, ws) > 0 || st.cnt[e.id])).sort((a, b) => a.order - b.order); if (!zEx.length) continue;
-      h += `<div class="lvzone">${zone}</div><div class="list">` + zEx.map(e => exRow({ ...e, sets: targetFor(e, ws) || e.sets }, st.cnt[e.id] || 0, false)).join("") + `</div>`;
+    for (const [, ms] of ZONES) {
+      const gs = ms.map(m => ({ m, ex: S.exercises.filter(e => e.primary === m && (targetFor(e, ws) > 0 || st.cnt[e.id])).sort((a, b) => a.order - b.order) })).filter(g => g.ex.length); if (!gs.length) continue;
+      h += `<div class="list blk">` + gs.map((g, i) => `<div class="glab${i ? "" : " first"}">${g.m}</div>` + g.ex.map(e => exRow({ ...e, sets: targetFor(e, ws) || e.sets }, st.cnt[e.id] || 0, false)).join("")).join("") + `</div>`;
     }
   } else h += muscleChart(ws, st);
   return h;
@@ -1797,14 +1922,18 @@ function muscleData(ws, st, plan) {
 // Una sola vista: barra = serie dirette fatte su quelle in scheda; la parte chiara = indirette (× 0,5).
 function muscleChart(ws, st) {
   const M = muscleData(ws, st, false), P = muscleData(ws, st, true);
-  const list = ALL_MUSCLES.filter(m => P[m].d > 0 || M[m].d > 0 || M[m].i > 0).sort((a, b) => (M[a].d / Math.max(1, P[a].d)) - (M[b].d / Math.max(1, P[b].d)) || P[b].d - P[a].d);
-  let h = `<div class="mu-leg"><span><i></i>dirette</span><span><i class="in"></i>indirette × 0,5</span></div><div class="lvlist mu">`;
+  let h = `<div class="mu-leg"><span><i></i>dirette</span><span><i class="in"></i>indirette × 0,5</span></div>`;
+  for (const [, zm] of ZONES) {
+  const list = zm.filter(m => P[m].d > 0 || M[m].d > 0 || M[m].i > 0); if (!list.length) continue;
+  h += `<div class="lvlist mu blk">`;
   for (const m of list) {
     const d = M[m].d, i = M[m].i, p = P[m].d, scale = Math.max(1, p, d + i), ok = p > 0 && d >= p;
     h += `<div class="mu-row"><div class="t"><span>${m}</span><b class="num${ok ? " ok" : ""}">${ok ? "✓ " : ""}${fmt(d)}<small> / ${fmt(p)}</small></b></div>
       <div class="stack"><i class="d" style="width:${d / scale * 100}%"></i>${i ? `<i class="in" style="width:${i / scale * 100}%"></i>` : ""}</div>${i ? `<div class="mu-in">+${fmt(i)} indirette</div>` : ""}</div>`;
   }
-  return h + `</div>`;
+  h += `</div>`;
+  }
+  return h;
 }
 
 /* =========================================================
@@ -1824,7 +1953,7 @@ function histExercise() {
   const logs = exLogs(e.id), ses = sessions(e.id), time = isT(e);
   const lt = lifetime([e]), maxKg = logs.length ? Math.max(...logs.map(l => l.kg || 0)) : 0, maxE = logs.length ? Math.max(...logs.map(e1rm)) : 0;
   const reps = logs.reduce((s, l) => s + (l.reps || 0), 0), vol = logs.reduce((s, l) => s + (l.reps || 0) * (l.kg || 0), 0);
-  let h = `<div class="field"><select id="histSel">${ZONES.map(([z, ms]) => { const o = all.filter(x => ms.includes(x.primary)); return o.length ? `<optgroup label="${z}">${o.map(x => `<option value="${x.id}"${x.id === e.id ? " selected" : ""}>${esc(x.name)}${x.archived ? " (rimosso)" : ""}</option>`).join("")}</optgroup>` : ""; }).join("")}</select></div>`;
+  let h = `<div class="field"><select id="histSel">${ALL_MUSCLES.map(z => { const o = all.filter(x => x.primary === z); return o.length ? `<optgroup label="${z}">${o.map(x => `<option value="${x.id}"${x.id === e.id ? " selected" : ""}>${esc(x.name)}${x.archived ? " (rimosso)" : ""}</option>`).join("")}</optgroup>` : ""; }).join("")}</select></div>`;
   h += `<div class="card"><div class="kpis two" style="margin-top:0">
     <div class="kpi"><b class="num">${logs.length}</b><span>serie totali da sempre</span></div>
     <div class="kpi"><b class="num">${time ? (maxE ? maxE + " s" : "–") : (maxKg ? fmt(maxKg) + " kg" : "–")}</b><span>${time ? "tempo massimo" : "peso massimo"}</span></div>
@@ -1852,9 +1981,9 @@ function histMuscles() {
   let h = `<div class="card"><h3>Riuscita totale da sempre <span class="badge ${pctClass(tp)}">${fmt(tp, 0)}%</span></h3>
     <div class="small">${totD} serie fatte su ${fmt(totE, 0)} previste. Target: ${S.targetPct}%.</div>
     <div class="legend" style="margin:10px 0 0"><span><i style="background:var(--ok)"></i>≥ ${S.targetPct}%</span><span><i style="background:var(--warn)"></i>${S.targetPct - 20}–${S.targetPct}%</span><span><i style="background:var(--danger)"></i>&lt; ${S.targetPct - 20}%</span></div></div>`;
-  for (const [zone, ms] of ZONES) {
+  for (const [, ms] of ZONES) {
     const zr = rows.filter(r => ms.includes(r.m)); if (!zr.length) continue;
-    h += `<div class="sec-title">${zone}</div><div class="card">`;
+    h += `<div class="card blk">`;
     zr.forEach(r => {
       const p = r.lt.pct, c = catchUp(r.lt, r.w), lt = lastTrained(r.m);
       const ml = muscleLevel(r.m);
@@ -2029,7 +2158,7 @@ const STATUS = {
    −10 sulla lunga se il battito medio recente è a meno del 3% dal tetto; −5 se l'ultima non è stata superata. */
 function runChance(E, k) {
   const s = E.st[k]; if (!s || s.l0 === null || deloadWeek(Date.now(), E.calib)) return null;
-  const tried = S.runs.filter(r => r.type === k && !r.calib && E.res[r.id] && ["up", "fail", "goal", "faster", "wait"].includes(E.res[r.id].status)).sort((a, b) => a.t - b.t).slice(-6);
+  const tried = S.runs.filter(r => r.type === k && !r.calib && E.res[r.id] && ["up", "fail", "goal", "faster"].includes(E.res[r.id].status)).sort((a, b) => a.t - b.t).slice(-6);
   const ok = tried.filter(r => E.res[r.id].status !== "fail").length;
   let p = (ok + 2) / (tried.length + 3); const why = [];
   why.push(tried.length ? `${ok} superate su ${tried.length}` : "prima corsa dopo la calibrazione");
@@ -2061,9 +2190,9 @@ function runRulesHtml() {
     <div class="small" style="margin-top:6px">La <b style="color:var(--text)">probabilità</b> è una stima dalla tua storia: corse superate sulle ultime 6, margine di passo delle ultime 3, distanza rispetto alle ultime settimane e, sulla lunga, il battito.</div></div></div></div></div>`;
 }
 let runTab = "root";
-const RUN_TABS = [["plan", "Livelli"], ["hist", "Storico"], ["prog", "Progressi"]];
+const RUN_TABS = [["plan", "Livelli"], ["hist", "Storico"], ["prog", "Progressi"], ["ana", "Analisi"]];
 function vRun() {
-  return ({ root: vRunRoot, plan: vRunPlan, hist: vRunHist, prog: vRunProg })[runTab]();
+  return ({ root: vRunRoot, plan: vRunPlan, hist: vRunHist, prog: vRunProg, ana: vRunAna })[runTab]();
 }
 function morningBanner() {
   return ""; const r = pendingMorning();
@@ -2077,7 +2206,7 @@ function vRunPlan() {
   if (needCal.length) {
     h += `<div class="card"><h3>Calibrazione <span class="badge acc">${3 - needCal.length}/3</span></h3>
       <div class="small" style="margin-bottom:6px">Corri ogni allenamento al suo ritmo soglia finché ci riesci. Fermati quando non riesci più a tenere il ritmo. La distanza tenuta sotto soglia diventa il tuo <b>Livello 0</b>. Non in giorni consecutivi; la lunga al massimo 60 minuti.</div>`;
-    RUN_TYPES.forEach(([k, n, c]) => { const s = E.st[k]; h += `<div class="rec"><span class="tr" style="background:${s.l0 === null ? "var(--card2)" : c};color:${s.l0 === null ? "var(--muted)" : "#0A0A0B"}">${s.l0 === null ? "·" : "✓"}</span><div style="flex:1"><b>${n}</b><span>sotto ${paceStr(S.run[k].pace)}/km${s.l0 !== null ? ` · Livello 0 = ${fmtKm(s.l0)}` : ""}</span></div>${s.l0 === null ? `<button class="badge acc" data-act="runreg" data-type="${k}" data-calib="1">Registra</button>` : ""}</div>`; });
+    RUN_TYPES.forEach(([k, n, c]) => { const s = E.st[k]; h += `<${s.l0 === null ? `button data-act="runreg" data-type="${k}" data-calib="1" style="width:100%;text-align:left"` : "div"} class="rec"><span class="tr" style="background:${s.l0 === null ? "var(--card2)" : c};color:${s.l0 === null ? "var(--muted)" : "#0A0A0B"}">${s.l0 === null ? "·" : "✓"}</span><div style="flex:1"><b>${n}</b><span>sotto ${paceStr(S.run[k].pace)}/km${s.l0 !== null ? ` · Livello 0 = ${fmtKm(s.l0)}` : ""}</span></div>${s.l0 === null ? `<span class="badge acc">Registra</span>` : ""}</${s.l0 === null ? "button" : "div"}>`; });
     h += `</div>`;
   }
   if (!needCal.length) h += runRulesHtml();
@@ -2094,7 +2223,7 @@ function vRunPlan() {
     else if (atGoal) ladder = `<div class="ladder"><span class="st on">Obiettivo<b class="num">${fmt(s.goal, 0)} km ✓</b></span><span class="arr">→</span><span class="st">Soglia −5"<b class="num">${s.hits}/3 corse</b></span></div>`;
     else if (waits) ladder = `<div class="ladder"><span class="lab">In attesa che la lunga salga oltre ${fmtKm(capL)}</span></div>`;
     else ladder = `<div class="ladder"><span class="st on">Liv. ${s.level}<b class="num">${fmt(tgt, 2)} km</b></span><span class="arr"><em class="num">+${fmt((rawNext - tgt) * 1000, 0)} m</em>→</span><span class="st">Liv. ${s.level + 1}<b class="num">${fmt(rawNext, 2)} km</b></span></div>`;
-    h += `<div class="card runcard">
+    h += `<button class="card runcard" data-act="runreg" data-type="${k}">
       <div class="rc-top"><div><div class="rc-name"><span style="background:${c}"></span>${n}</div>
         <div class="rc-big"><b class="num">${fmt(need, 2)}</b> km <span>sotto <b>${paceStr(s.pace)}</b>/km${k === "lunga" && hrCap() ? ` · ♥ ≤ ${hrCap()}` : ""}</span></div></div>
         ${ch && !waits ? `<div class="rc-ch">${chanceRing(ch)}<span>${atGoal ? "di superarla" : "di salire"}</span></div>` : ""}</div>
@@ -2102,7 +2231,7 @@ function vRunPlan() {
       <div class="bar" style="margin-top:14px;height:5px"><i style="width:${prog}%;background:${c}"></i></div>
       <div class="small" style="margin-top:6px;display:flex;justify-content:space-between"><span>Partenza ${fmtKm(s.l0)}</span><span>Obiettivo ${fmt(s.goal, 0)} km</span></div>
       ${lastRes ? `<div class="small" style="margin-top:8px">${done.length > 1 ? done.length + " corse" : "Fatta"} questa settimana · <span class="badge ${STATUS[lastRes.status][0]}" style="font-size:11px">${STATUS[lastRes.status][1]}</span></div>` : ""}
-      </div>`;
+      <div class="rc-go">Tocca per registrare ${ICONS.plus.replace('width="24" height="24"', 'width="14" height="14"')}</div></button>`;
   }
   if (E.st.lunga.l0 !== null && E.target("lunga") >= E.st.lunga.goal - 0.005) h += `<div class="card" style="margin-top:12px;border-color:var(--accent)"><b>Pronto per la maratona</b><div class="small">La lunga è arrivata a ${fmt(E.st.lunga.goal, 0)} km sotto soglia: i 42,2 km si corrono in gara.</div></div>`;
   return h;
@@ -2249,9 +2378,9 @@ function vSettings() {
   let h = `<div class="sset" style="--sc:#D4FF3A"><div class="ssh"><span class="ssi">${ICONS.gym}</span><b>Gym <span class="tp">Project</span></b></div>
     <div class="acc${schedaOpen ? " open" : ""}"><button class="acc-h" data-act="scheda"><span class="tx"><b>Scheda</b><span>${ex.length} esercizi · ${totSets} serie a settimana</span></span><span class="acc-chev">${ICONS.chevd}</span></button>
     <div class="acc-b"><div class="acc-in"><div class="acc-pad"><button class="btn pri" data-act="new" style="margin-top:0">+ Aggiungi esercizio</button>`;
-  for (const [z, gs] of BODY) {
-    const zEx = gs.flatMap(([g, ms]) => ex.filter(e => ms.includes(e.primary)).sort((a, b) => ms.indexOf(a.primary) - ms.indexOf(b.primary) || a.order - b.order)); if (!zEx.length) continue;
-    h += `<div class="acc-z">${z}</div>` + zEx.map(e => `<button class="acc-row" data-act="edit" data-id="${e.id}"><span class="nm"><b>${esc(e.name)}</b><span class="tags"><span class="tg">${esc(e.primary)}</span><span class="tg">${e.sets} serie</span><span class="tg">${isT(e) ? "a tempo" : (e.repMin === e.repMax ? e.repMin : e.repMin + "–" + e.repMax) + " rip"}</span></span></span><span class="ch">${CHEV}</span></button>`).join("");
+  for (const [, ms] of ZONES) for (const m of ms) {
+    const zEx = ex.filter(e => e.primary === m).sort((a, b) => a.order - b.order); if (!zEx.length) continue;
+    h += `<div class="acc-z${m === ms[0] ? " blk" : ""}">${m}</div>` + zEx.map(e => `<button class="acc-row" data-act="edit" data-id="${e.id}"><span class="nm"><b>${esc(e.name)}</b><span class="tags"><span class="tg">${e.sets} serie</span><span class="tg">${isT(e) ? "a tempo" : (e.repMin === e.repMax ? e.repMin : e.repMin + "–" + e.repMax) + " rip"}</span></span></span><span class="ch">${CHEV}</span></button>`).join("");
   }
   if (arch.length) {
     h += `<div class="acc-z">Rimossi dalla scheda</div>`;
@@ -2296,7 +2425,7 @@ function drawEdit(keep) {
   let h = `<div class="shead"><h2>${isNew ? "Nuovo esercizio" : "Modifica esercizio"}</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
   <div class="field"><label>Nome</label><input type="text" id="fName" value="${esc(f.name)}" placeholder="Panca piana" autocomplete="off"></div>
   <div class="field"><label>Spiegazione (regolazioni, presa, tecnica)</label><textarea id="fGuide" rows="3" placeholder="Es. Sedile 4 · presa neutra · scapole addotte" style="width:100%;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:15px;padding:10px 14px;outline:none;resize:vertical">${esc(f.guide || "")}</textarea></div>
-  <div class="field"><label>Muscolo principale (serie diretta)</label><select id="fPrim">${ZONES.map(([z, ms]) => `<optgroup label="${z}">${ms.map(m => `<option${m === f.primary ? " selected" : ""}>${m}</option>`).join("")}</optgroup>`).join("")}</select></div>
+  <div class="field"><label>Muscolo principale (serie diretta)</label><select id="fPrim">${ALL_MUSCLES.map(m => `<option${m === f.primary ? " selected" : ""}>${m}</option>`).join("")}</select></div>
   <div class="field"><label>Muscoli secondari (indiretto, × 0,5)</label>${secOpen ? `<div class="tog">${ALL_MUSCLES.filter(m => m !== f.primary).map(m => `<button data-act="sec" data-m="${m}" class="${f.secondary.includes(m) ? "on" : ""}">${m}</button>`).join("")}</div><button class="secdone" data-act="secopen">Fatto</button>` : `<button class="secsum" data-act="secopen"><span class="chips">${f.secondary.length ? f.secondary.map(m => `<i>${m}</i>`).join("") : `<em>Nessuno</em>`}</span><b>Modifica</b></button>`}</div>
   <div class="field"><label>Recupero tra le serie</label><div class="tog">${[120, 150, 180].map(x => `<button data-act="restset" data-v="${x}" class="${(f.rest || defaultRest(f)) === x ? "on" : ""}">${mmss(x)}</button>`).join("")}</div></div>
   <div class="steps"><div class="stepper"><label>Serie a settimana</label><div class="ctl"><button data-fstep="sets" data-d="-1">−</button><input id="fSets" inputmode="numeric" value="${f.sets}"><button data-fstep="sets" data-d="1">+</button></div></div></div>`;
@@ -2385,9 +2514,11 @@ document.addEventListener("click", ev => {
     case "lvm": openSheet(muscleLvHtml(b.dataset.m)); break;
     case "wreport": openSheet(weekReportHtml(addWeeks(thisWeek(), -1))); break;
     case "daysum": openSheet(daySummaryHtml(+b.dataset.t)); break;
+    case "rings": ringMode = "w"; openSheet(ringsHtml()); break;
+    case "ringmode": ringMode = v; openSheet(ringsHtml(), true); break;
     case "wostart": startWorkout(); if (navigator.vibrate) navigator.vibrate(20); render(true); break;
     case "woend": { const w = curWorkout(); if (w && !woLogs(w).length) { if (confirm("Nessuna serie registrata. Annullare l'allenamento?")) { endWorkout(); render(true); } break; } if (w && confirm("Chiudere l'allenamento?")) { endWorkout(); render(true); openSheet(woSummaryHtml(w)); } break; }
-    case "zjump": { const el = document.getElementById("z-" + v); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 150, behavior: "smooth" }); break; }
+    case "zjump_off": { const el = document.getElementById("z-" + v); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 150, behavior: "smooth" }); break; }
     case "info": { const k = b.dataset.k; INFO.has(k) ? INFO.delete(k) : INFO.add(k); if (cur && $("#sheet").classList.contains("on")) { readVals(); openEx(cur.id, true); } else render(); break; }
     case "guideedit": guideEdit = true; $("#guideBox").innerHTML = guideHtml(exById(cur.id)); setTimeout(() => { const t = $("#guideTa"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 50); break;
     case "guidecancel": guideEdit = false; $("#guideBox").innerHTML = guideHtml(exById(cur.id)); break;
