@@ -480,6 +480,49 @@ button.runcard{display:block;width:100%;text-align:left}button.runcard:active{tr
 .verdict{cursor:pointer}.verdict .vchev{color:var(--faint);display:flex;transition:transform .3s var(--ease)}.verdict.open .vchev{transform:rotate(180deg)}
 .vlast{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px 4px;margin:-4px 0 10px;animation:rise .3s var(--ease) both}
 .vlast .setrow:first-of-type{border-top:0}
+.days .o .pud{position:absolute;bottom:-9px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:3px;background:#B79CFF}
+.pu-card{background:linear-gradient(160deg,rgba(183,156,255,.13),rgba(183,156,255,.03) 60%),var(--card);border:1px solid rgba(183,156,255,.22);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;cursor:pointer}
+.pu-card:active{transform:scale(.99)}
+.pu-head{display:flex;align-items:center;gap:8px}.pu-ic{width:28px;height:28px;border-radius:9px;background:rgba(183,156,255,.16);color:#B79CFF;display:grid;place-items:center}
+.pu-t{flex:1;font-size:15px;font-weight:700;letter-spacing:-.2px}.pu-chev{color:var(--faint);display:flex}
+.pu-main{display:flex;align-items:center;gap:14px;margin-top:12px}
+.pu-lv{position:relative;width:58px;height:58px;flex:none;display:grid;place-items:center}.pu-lv svg{position:absolute;inset:0}.pu-lv b{font-size:24px;font-weight:800}.pu-lv.on b{color:#B79CFF}
+.pu-lv.rest{border-radius:29px;background:var(--card2)}.pu-lv .zz{color:var(--muted);font-weight:800;font-size:17px}
+.pu-tx{flex:1;display:flex;flex-direction:column;min-width:0}.pu-k{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.pu-tx b{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.1}.pu-tx b small,.pu-big em small{font-size:18px;color:var(--faint);font-weight:600}.pu-s{font-size:12.5px;color:var(--muted)}
+.pu-go{width:52px;height:52px;border-radius:17px;background:#B79CFF;color:#0A0A0B;display:grid;place-items:center;flex:none}
+.pu-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}.pu-wk i{height:5px;border-radius:3px;background:var(--card3)}
+.pu-wk i.ok{background:#B79CFF}.pu-wk i.ko{background:#5A4F78}.pu-wk i.rz{background:rgba(183,156,255,.25)}.pu-wk i.now{box-shadow:0 0 0 1.5px #B79CFF}
+.pu-hero{display:flex;align-items:center;gap:16px;margin:6px 0 14px}
+.pu-big{position:relative;width:170px;height:170px;flex:none}.pu-big svg,.pu-timer svg{position:absolute;inset:0}
+.pu-big .c,.pu-timer .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pu-big .c span,.pu-timer .c span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pu-big .c b{font-size:58px;font-weight:800;letter-spacing:-2px;line-height:1}.pu-big .c em,.pu-timer .c em{font-style:normal;font-size:13px;color:#B79CFF;font-weight:650;margin-top:3px}
+.pu-side{flex:1;display:flex;flex-direction:column;gap:12px}.pu-side div{display:flex;flex-direction:column}.pu-side b{font-size:24px;font-weight:800;letter-spacing:-.6px}.pu-side span{font-size:12px;color:var(--muted)}
+.pu-cta{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#B79CFF;color:#0A0A0B;font-weight:700;font-size:16px;padding:15px;border-radius:18px;margin-bottom:12px}.pu-cta svg{width:20px;height:20px}
+.pu-info{display:flex;flex-direction:column;background:rgba(183,156,255,.1);border-radius:18px;padding:13px 16px;margin-bottom:12px;position:relative}.pu-info b{font-size:15.5px}.pu-info span{font-size:13px;color:var(--muted);margin-top:2px}
+.pu-info button{position:absolute;right:12px;top:12px;font-size:12.5px;color:var(--danger);padding:6px 10px;border-radius:10px;background:var(--danger-soft)}
+.pu-bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:12px}.pu-bars span{flex:1;height:100%;display:flex;align-items:flex-end;gap:1.5px}
+.pu-bars span i{flex:1;background:#B79CFF;border-radius:3px 3px 1px 1px}.pu-bars span i.f{background:#5A4F78}
+.pu-bars span.r{align-items:center;justify-content:center}.pu-bars span.e{border-bottom:2px solid var(--card3)}
+.pu-bars em,.pu-leg em{font-style:normal;font-size:10px;color:var(--faint);font-weight:700}
+.pu-dl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:5px}
+.pu-leg{display:flex;gap:14px;margin-top:10px;font-size:12px;color:var(--muted)}.pu-leg span{display:flex;align-items:center;gap:5px}.pu-leg i{width:8px;height:8px;border-radius:2px;background:#B79CFF}.pu-leg i.f{background:#5A4F78}
+.pu-rules{display:flex;flex-direction:column;gap:2px;margin-top:8px}.pu-rules div{display:flex;align-items:center;gap:12px;padding:7px 0}
+.pu-rules b{width:34px;height:34px;border-radius:11px;background:rgba(183,156,255,.14);color:#B79CFF;display:grid;place-items:center;font-size:14px;flex:none}.pu-rules span{font-size:13.5px;color:var(--muted)}
+.pu-season{display:flex;flex-direction:column;gap:8px;margin-top:10px}.pu-season div{display:flex;flex-direction:column;padding:10px 12px;border-radius:14px;background:var(--card2)}.pu-season div.on{box-shadow:inset 0 0 0 1.5px #B79CFF}.pu-season b{font-size:14.5px}.pu-season span{font-size:12.5px;color:var(--muted)}
+.pu-steps{display:flex;gap:5px;margin:4px 0 18px}.pu-steps i{flex:1;height:4px;border-radius:2px;background:var(--card3)}.pu-steps i.on{background:#B79CFF}
+.pu-inp{display:flex;flex-direction:column;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px 16px;margin-bottom:14px}
+.pu-num{display:flex;align-items:center;gap:22px;margin:14px 0 10px}.pu-num b{font-size:84px;font-weight:800;letter-spacing:-3px;min-width:110px;text-align:center}
+.pu-num button{width:56px;height:56px;border-radius:28px;background:var(--card2);font-size:28px;color:var(--text)}.pu-num button:active{background:var(--card3)}
+.pu-timer{position:relative;width:210px;height:210px;margin:10px auto 18px}.pu-timer .c b{font-size:54px;font-weight:800;letter-spacing:-2px}
+.pu-tb{display:flex;gap:10px}.pu-tb button{flex:1;padding:14px;border-radius:16px;background:var(--card2);font-weight:650;font-size:15px;color:var(--text)}
+.pu-res{display:flex;flex-direction:column;align-items:center}.pu-res .pu-big{margin:6px auto 16px}
+.pu-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;width:100%}.pu-sets div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center}
+.pu-sets span{font-size:12px;color:var(--muted)}.pu-sets b{font-size:30px;font-weight:800}.pu-sets .ok b{color:#B79CFF}.pu-sets .ko b{color:var(--muted)}
+.pu-next{margin:16px 0 14px;font-size:14px;color:var(--muted);text-align:center}.pu-next b{color:var(--text)}
+.exr.pur{border-color:rgba(183,156,255,.3);background:rgba(183,156,255,.07)}.tg.pu{background:rgba(183,156,255,.16);color:#B79CFF}
+.exr .puc{flex:none;width:44px;height:44px;border-radius:22px;background:rgba(183,156,255,.16);color:#B79CFF;display:grid;place-items:center}
 .mini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-top:10px;font-size:14px;color:var(--muted)}
 .mini b{color:var(--text);font-weight:600}
 .remind{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;font-size:14px}
@@ -700,7 +743,7 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "4.1";
+const APP_VERSION = "4.2";
 // Macro-zone del corpo (davanti, dietro, gambe, core) e, dentro, i gruppi in ordine dall'alto: braccia → spalle → tronco.
 const BODY = [
   ["Davanti", [["Braccia", ["Bicipiti", "Brachiale"]], ["Spalle", ["Deltoide anteriore", "Deltoide laterale"]], ["Petto", ["Petto"]]]],
@@ -759,6 +802,7 @@ function migrate(d) {
   if (!d.targetPct) d.targetPct = 90;
   ensureRun(d);
   if (!Array.isArray(d.workouts)) d.workouts = [];
+  if (!d.pushup || !Array.isArray(d.pushup.logs)) d.pushup = { startLv: 1, logs: [] };
   d.exercises.forEach(e => {
     if (e.createdAt === undefined) e.createdAt = 0;
     if (e.kgStep !== undefined && e.kgStep !== 0.5 && e.kgStep !== 1) e.kgStep = e.kgStep < 1 ? 0.5 : 1;
@@ -1377,6 +1421,135 @@ function ringsHtml() {
   }
   return h;
 }
+/* =========================================================
+   SFIDA PUSH-UP (separata dai progetti)
+   Regole: livello N = N + 7 piegamenti; superato = tutte le serie richieste ≥ obiettivo → +1 livello;
+   non superato = si ritenta lo stesso livello. Prime 2 volte 1 serie, poi 2 serie con 2:00 di recupero.
+   Riposo (obbligatorio) il giorno dopo un allenamento con serie di petto, o dopo una serie con il 20% o più
+   in meno della stessa serie del giorno prima; mai due giorni di riposo di fila.
+   Pausa di 7 o più giorni senza sfida: si riparte 2 livelli sotto (minimo 1).
+   ========================================================= */
+const CHEV_R = `<svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg>`;
+const PU = "#B79CFF", PU_REST = 120;
+const prevDay = d => dayStart(d - 12 * 3600e3);
+const nextDay = d => dayStart(d + 36 * 3600e3);
+const dDiff = (a, b) => Math.round((dayStart(b) - dayStart(a)) / DAY);
+function puEngine() {
+  const P = S.pushup, logs = P.logs.slice().sort((a, b) => a.t - b.t), res = [], byDay = {};
+  let lv = Math.max(1, P.startLv || 1), best = lv, prev = null, n = 0;
+  for (const l of logs) {
+    let pause = false;
+    if (prev && dDiff(prev.t, l.t) - 1 >= 7) { lv = Math.max(1, lv - 2); pause = true; }
+    const T = lv + 7, need = n < 2 ? 1 : 2, sets = l.s.slice(0, need);
+    const pass = sets.length >= need && sets.every(x => x >= T);
+    const low = !!prev && dDiff(prev.t, l.t) === 1 && l.s.some((x, i) => prev.s[i] && x <= prev.s[i] * 0.8);
+    const r = { ...l, lv, T, need, pass, low, pause };
+    res.push(r); byDay[dayKey(l.t)] = r;
+    if (pass) lv++;
+    best = Math.max(best, lv); n++; prev = l;
+  }
+  const memo = {};
+  const chestOn = d => S.logs.some(l => dayStart(l.t) === d && (exById(l.ex) || {}).primary === "Petto");
+  const restOn = (d, depth = 0) => {
+    if (d in memo) return memo[d];
+    const y = prevDay(d), yl = byDay[dayKey(y)];
+    let why = yl && yl.low ? "low" : chestOn(y) ? "chest" : null;
+    if (why && !yl && depth < 14 && restOn(y, depth + 1)) why = null;   // ieri era già riposo
+    return memo[d] = why;
+  };
+  const today = dayStart(Date.now()), tl = byDay[dayKey(today)];
+  let pausePending = false, curLv = lv;
+  if (!tl && prev && dDiff(prev.t, today) - 1 >= 7) { curLv = Math.max(1, lv - 2); pausePending = true; }
+  const state = tl ? "done" : restOn(today) ? "rest" : "todo";
+  return { res, byDay, lv: tl ? tl.lv : curLv, next: lv, best, n, need: tl ? tl.need : (n < 2 ? 1 : 2), T: (tl ? tl.lv : curLv) + 7,
+    today: tl, state, why: state === "rest" ? restOn(today) : null, pausePending, restOn, first: logs.length ? logs[0].t : null };
+}
+function puRing(p, size, w) {
+  const r = (size - w) / 2, C = 2 * Math.PI * r, len = C * Math.max(0, Math.min(1, p));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#1F1F23" stroke-width="${w}"/>${len > 0 ? `<circle class="ringfg" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${PU}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" style="--len:${len.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>` : ""}</svg>`;
+}
+const PU_IC = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="7" r="2"/><path d="M3 17l5-2 9-4"/><path d="M8 15v4M3 17h18"/></svg>`;
+const puTgt = (T, need) => need === 1 ? `${T}` : `${T} <small>+</small> ${T}`;
+const PU_WHY = { chest: "Ieri petto", low: "Ieri molto sotto" };
+function puWeekHtml(P) {
+  const ws = thisWeek(), today = dayStart(Date.now());
+  return `<div class="pu-wk">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = new Date(ws); d.setDate(d.getDate() + i); const t = dayStart(d.getTime()), r = P.byDay[dayKey(t)];
+    const cls = r ? (r.pass ? "ok" : "ko") : t < today && P.first !== null && t > dayStart(P.first) && P.restOn(t) ? "rz" : t === today ? (P.state === "rest" ? "rz now" : "now") : "";
+    return `<i class="${cls}"></i>`; }).join("")}</div>`;
+}
+function pushupCardHtml() {
+  const P = puEngine();
+  let body;
+  if (P.state === "done") {
+    const r = P.today;
+    body = `<div class="pu-main"><div class="pu-lv ${r.pass ? "on" : ""}">${puRing(r.pass ? 1 : 0, 58, 6)}<b class="num">${r.pass ? "✓" : r.lv}</b></div><div class="pu-tx"><span class="pu-k" style="${r.pass ? `color:${PU}` : ""}">${r.pass ? `Livello ${r.lv} superato` : `Livello ${r.lv} · ritenta`}</span><b class="num">${r.s.slice(0, r.need).join(" <small>+</small> ")}</b><span class="pu-s">Domani ${P.next + 7}${P.n < 2 ? "" : " + " + (P.next + 7)}</span></div></div>`;
+  } else if (P.state === "rest") {
+    body = `<div class="pu-main"><div class="pu-lv rest"><span class="zz">Zz</span></div><div class="pu-tx"><span class="pu-k">Oggi riposo</span><b style="font-size:22px;letter-spacing:-.4px">${PU_WHY[P.why]}</b><span class="pu-s">Domani livello ${P.lv} · ${P.T}${P.need === 2 ? " + " + P.T : ""}</span></div></div>`;
+  } else {
+    body = `<div class="pu-main"><div class="pu-lv">${puRing(P.n ? .5 : 0, 58, 6)}<b class="num">${P.lv}</b></div><div class="pu-tx"><span class="pu-k">Livello ${P.lv} · oggi</span><b class="num">${puTgt(P.T, P.need)}</b><span class="pu-s">${P.pausePending ? "Pausa lunga: −2 livelli" : P.n === 0 ? "Prima volta: una serie" : "2:00 di recupero tra le serie"}</span></div><button class="pu-go" data-act="puopen" aria-label="Registra">${ICONS.plus}</button></div>`;
+  }
+  return `<div class="pu-card" data-act="pushup"><div class="pu-head"><span class="pu-ic">${PU_IC}</span><span class="pu-t">Sfida push-up</span><span class="pu-chev">${CHEV_R}</span></div>${body}${puWeekHtml(P)}</div>`;
+}
+function pushupScreenHtml() {
+  const P = puEngine(), today = dayStart(Date.now());
+  const days = []; for (let i = 14, d = today; i >= 0; i--) { days.unshift(d); d = prevDay(d); }
+  const mx = Math.max(10, ...P.res.slice(-20).flatMap(r => r.s));
+  const bars = days.map(d => { const r = P.byDay[dayKey(d)]; if (r) return `<span>${r.s.map(v => `<i style="height:${Math.max(6, v / mx * 100)}%" class="${r.pass ? "" : "f"}"></i>`).join("")}</span>`;
+    return P.first !== null && d > dayStart(P.first) && d < today && P.restOn(d) ? `<span class="r"><em>R</em></span>` : `<span class="e"></span>`; }).join("");
+  const lab = d => new Date(d).getDate();
+  let cta = "";
+  if (P.state === "todo") cta = `<button class="pu-cta" data-act="puopen">${ICONS.plus}<span>Registra la sfida di oggi</span></button>`;
+  else if (P.state === "rest") cta = `<div class="pu-info"><b>Oggi riposo</b><span>${P.why === "chest" ? "Ieri hai allenato il petto." : "Ieri una serie è andata molto sotto."} Domani ${P.T}${P.need === 2 ? " + " + P.T : ""}.</span></div>`;
+  else cta = `<div class="pu-info"><b>${P.today.pass ? "Fatta · livello superato" : "Fatta · domani ritenti"}</b><span>${P.today.s.slice(0, P.today.need).join(" + ")} su ${P.today.T}${P.today.need === 2 ? " + " + P.today.T : ""}</span><button data-act="pudel">Elimina</button></div>`;
+  return `<div class="shead"><h2>Sfida push-up</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
+  <div class="pu-hero"><div class="pu-big">${puRing(P.state === "done" && P.today.pass ? 1 : P.n ? .5 : 0, 170, 13)}<div class="c"><span>livello</span><b class="num">${P.lv}</b><em>${P.T}${P.need === 2 ? " + " + P.T : ""}</em></div></div>
+    <div class="pu-side"><div><b class="num">${P.best}</b><span>livello più alto</span></div><div><b class="num">${P.res.length}</b><span>sfide fatte</span></div><div><b class="num">${P.res.filter(r => r.pass).length}</b><span>livelli superati</span></div></div></div>
+  ${cta}
+  <div class="qa"><div class="qh"><b>Ultimi 15 giorni</b></div>
+    <div class="pu-bars">${bars}</div><div class="pu-dl"><span>${lab(days[0])}</span><span>${lab(days[7])}</span><span>oggi</span></div>
+    <div class="pu-leg"><span><i></i>superato</span><span><i class="f"></i>da ritentare</span><span><em>R</em> riposo</span></div></div>
+  <div class="qa"><div class="qh"><b>Regole</b>${infoBtn("pur")}</div>${infoTxt("pur", "Le tue regole della sfida di gennaio 2026, più il riposo dopo il petto e la pausa lunga decisi il 22/12.")}
+    <div class="pu-rules"><div><b>+1</b><span>Livello N = N + 7 piegamenti. Superi se chiudi tutte le serie al numero: domani +1.</span></div><div><b>2</b><span>Due serie uguali con 2:00 di recupero (le prime 2 volte una sola).</span></div><div><b>=</b><span>Se non chiudi, ritenti lo stesso livello.</span></div><div><b>Zz</b><span>Riposo dopo il petto o dopo una serie con il 20% in meno di ieri. Mai due giorni di fila.</span></div><div><b>−2</b><span>Dopo 7 o più giorni di pausa riparti 2 livelli sotto.</span></div></div></div>
+  <div class="qa"><div class="qh"><b>Stagioni</b></div><div class="pu-season"><div><b>Stagione 1</b><span>12 gen – 1 feb 2026 · dal livello 1 al 9 (16 + 16)</span></div><div class="on"><b>Stagione 2</b><span>${P.first ? `dal ${dfmt(P.first, { day: "numeric", month: "short", year: "numeric" })} · livello ${P.lv}` : `parte dal livello ${S.pushup.startLv || 1}`}</span></div></div></div>`;
+}
+/* registrazione: serie 1 → recupero 2:00 → serie 2 → esito */
+let PUF = null, puTimer = null;
+function puFormHtml() {
+  const f = PUF, steps = f.need === 2 ? 3 : 1, at = f.step === "s1" ? 1 : f.step === "rest" ? 2 : 3;
+  const head = `<div class="shead"><h2>Sfida · livello ${f.lv}</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>${steps > 1 ? `<div class="pu-steps">${[1, 2, 3].map(i => `<i class="${i <= at ? "on" : ""}"></i>`).join("")}</div>` : ""}`;
+  if (f.step === "rest") { const left = Math.max(0, Math.ceil((f.end - Date.now()) / 1000));
+    return head + `<div class="pu-timer">${puRing(left / PU_REST, 210, 12)}<div class="c"><span>recupero</span><b class="num" id="puT">${mmss(left)}</b><em>serie 1 · ${f.s[0]} ${f.s[0] >= f.T ? "✓" : ""}</em></div></div>
+      <div class="pu-tb"><button data-act="puplus">+15″</button><button data-act="puskip">Salta</button></div>`; }
+  const k = f.step === "s1" ? 0 : 1;
+  return head + `<div class="pu-inp"><span class="pu-k">${f.need === 2 ? `Serie ${k + 1} · ` : ""}obiettivo ${f.T}</span><div class="pu-num"><button data-act="pudv" data-d="-1" aria-label="Meno">−</button><b class="num" id="puV">${f.v}</b><button data-act="pudv" data-d="1" aria-label="Più">+</button></div><span class="pu-s">Piegamenti puliti</span></div>
+    <button class="pu-cta" data-act="puset">${k === 0 && f.need === 2 ? "Salva e parti col recupero" : "Salva"}</button>`;
+}
+function puResultHtml(r, P) {
+  return `<div class="shead"><h2>${r.pass ? "Livello superato!" : "Fatto"}</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
+    <div class="pu-res"><div class="pu-big">${puRing(r.pass ? 1 : 0, 170, 13)}<div class="c"><span>livello</span><b class="num">${P.next}</b><em>${r.pass ? "sbloccato" : "da ritentare"}</em></div></div>
+    <div class="pu-sets">${r.s.slice(0, r.need).map((v, i) => `<div class="${v >= r.T ? "ok" : "ko"}"><span>${r.need === 2 ? `Serie ${i + 1}` : "Serie"} · ${r.T}</span><b class="num">${v} ${v >= r.T ? "✓" : "✗"}</b></div>`).join("")}</div>
+    <div class="pu-next">${r.low ? "Una serie è andata molto sotto ieri: domani riposo." : `Prossima volta: <b>${P.next + 7}${P.n >= 2 ? " + " + (P.next + 7) : ""}</b>`}</div></div>
+    <button class="pu-cta" data-act="close">Chiudi</button>`;
+}
+function puTick() {
+  clearInterval(puTimer);
+  puTimer = setInterval(() => {
+    if (!PUF || PUF.step !== "rest" || !$("#sheet").classList.contains("on")) { clearInterval(puTimer); return; }
+    const left = Math.ceil((PUF.end - Date.now()) / 1000);
+    if (left <= 0) { clearInterval(puTimer); beep(); PUF.step = "s2"; PUF.v = PUF.T; openSheet(puFormHtml(), true); return; }
+    const el = $("#puT"); if (el) el.textContent = mmss(left);
+    const c = $("#sheet .pu-timer .ringfg"); if (c) { const r = +c.getAttribute("r"), C = 2 * Math.PI * r; c.setAttribute("stroke-dasharray", `${(C * left / PU_REST).toFixed(1)} ${C.toFixed(1)}`); }
+  }, 250);
+}
+function puSave(s) {
+  S.pushup.logs.push({ id: uid(), t: Date.now(), s }); save();
+  const P = puEngine(); openSheet(puResultHtml(P.today, P)); PUF = null; if (tab === "home" || tab === "bb") render();
+}
+function pushupGymRow() {
+  const P = puEngine(); if (P.state !== "todo") return "";
+  return `<button class="exr pur" data-act="puopen"><span class="nm"><b>Sfida push-up</b><span class="tags"><span class="tg pu">livello ${P.lv}</span><span class="tg">${P.T}${P.need === 2 ? " + " + P.T : ""}</span><span class="tg">non conta nel Gym</span></span></span><span class="puc">${PU_IC}</span></button>`;
+}
+
 function strengthCardHtml() {
   const L = strengthEngine(), O = L.overall, low = lowestMuscle(L);
   const ms = ALL_MUSCLES.map(m => L.muscles[m]).filter(x => x.state === "ok");
@@ -1397,13 +1570,13 @@ function vHome() {
   h += `<div class="homehero"><div class="hring" id="heroRing" data-act="rings">${dualRing(gymPct, runPct)}<div class="c"><b class="num" data-count="${tot}" data-suf="%">${tot}%</b><span>settimana</span></div></div>
     <div class="hleg"><button data-go="bb" data-sub="week"><i style="background:#D4FF3A"></i>Gym <b class="num">${fmt(gymPct, 0)}%</b></button><button data-go="run"><i style="background:#8FB4FF"></i>Running <b class="num">${runDone.length}/3</b></button></div></div>`;
   // settimana: 7 giorni
-  const gymDays = new Set(S.logs.map(l => dayKey(l.t))), runDays = {};
+  const gymDays = new Set(S.logs.map(l => dayKey(l.t))), runDays = {}, puDays = new Set(S.pushup.logs.map(l => dayKey(l.t)));
   S.runs.forEach(r => { runDays[dayKey(r.t)] = r; });
   h += `<div class="days" style="margin-top:18px">` + ["L", "M", "M", "G", "V", "S", "D"].map((l, i) => {
     const d = new Date(ws); d.setDate(d.getDate() + i); const k = dayKey(d.getTime()), r = runDays[k], g = gymDays.has(k);
     const fut = d.getTime() > Date.now() && k !== dayKey(Date.now()), today = k === dayKey(Date.now());
     const col = r ? (RT[r.type] ? RT[r.type].c : "#6E6E73") : "";
-    return `<div class="d">${l}<span class="o${r ? " run" : ""}${today ? " today" : ""}${fut ? " fut" : ""}" style="${r ? `--runc:${col}` : ""}">${g ? `<i class="g"></i>` : ""}</span></div>`;
+    return `<div class="d">${l}<span class="o${r ? " run" : ""}${today ? " today" : ""}${fut ? " fut" : ""}" style="${r ? `--runc:${col}` : ""}">${g ? `<i class="g"></i>` : ""}${puDays.has(k) ? `<i class="pud"></i>` : ""}</span></div>`;
   }).join("") + `</div>`;
   // progetti: carosello
   const E2 = runEngine(), stl = stalledList().length;
@@ -1420,6 +1593,7 @@ function vHome() {
     <div class="pjc cl" data-act="goproj" data-p="cal"><div class="pj-head"><span class="pj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M8 4v4l4 3 4-3V4"/><circle cx="12" cy="13.5" r="1.8"/><path d="M12 15.5V20M9 21l3-3 3 3"/></svg></span><span class="pj-k">Volume</span></div><div class="pj-t">Calisthenics <span class="tp">Project</span></div>
       <div class="pj-big"><b style="font-size:28px">Presto</b></div><div class="pj-foot"><div class="pj-row"><span>Da progettare insieme</span></div></div></div>
   </div><div class="pj-dots" id="pjDots"><i class="on"></i><i></i><i></i></div></div>`;
+  h += pushupCardHtml();
   h += strengthCardHtml();
   if (S.logs.some(l => l.t >= addWeeks(ws, -1) && l.t < ws) || S.runs.some(r => r.t >= addWeeks(ws, -1) && r.t < ws)) h += `<button class="mini" data-act="wreport"><span style="color:var(--accent);display:flex">${ICONS.lvl.replace("<svg ", '<svg width="18" height="18" ')}</span><span><b>Resoconto</b> della settimana scorsa</span></button>`;
   return h;
@@ -1523,7 +1697,8 @@ function vLog() {
   else h += `<div class="wo-empty">Scegli il primo esercizio qui sotto.</div>`;
   h += `<button class="btn wo-end" data-act="woend">Chiudi allenamento</button></div>`;
   h += `<div class="seg" style="margin-top:4px"><button data-act="todo" data-v="0" class="${!onlyTodo ? "on" : ""}">Tutti</button><button data-act="todo" data-v="1" class="${onlyTodo ? "on" : ""}">Da completare</button></div>`;
-  h += exListHtml(e => !onlyTodo || (st.cnt[e.id] || 0) < e.sets, (e) => exRow(e, st.cnt[e.id] || 0, true, order.includes(e.id)));
+  const lf = e => !onlyTodo || (st.cnt[e.id] || 0) < e.sets; lf.pu = true;
+  h += exListHtml(lf, (e) => exRow(e, st.cnt[e.id] || 0, true, order.includes(e.id)));
   return h;
 }
 // elenco esercizi: blocchi del corpo in ordine (davanti, dietro, gambe, core) separati solo da spazio; intestazioni = muscoli
@@ -1532,7 +1707,7 @@ function exListHtml(filter, row) {
   for (const [, ms] of ZONES) {
     const groups = ms.map(m => ({ m, ex: active().filter(e => e.primary === m && filter(e)).sort((a, b) => a.order - b.order) })).filter(g => g.ex.length);
     if (!groups.length) continue; any = true;
-    h += `<div class="list blk">` + groups.map((g, i) => `<div class="glab${i ? "" : " first"}">${g.m}</div>` + g.ex.map(row).join("")).join("") + `</div>`;
+    h += `<div class="list blk">` + groups.map((g, i) => `<div class="glab${i ? "" : " first"}">${g.m}</div>` + (g.m === "Petto" && filter.pu ? pushupGymRow() : "") + g.ex.map(row).join("")).join("") + `</div>`;
   }
   return any ? h : `<div class="empty">${onlyTodo ? "Hai completato tutti gli esercizi della settimana." : "Nessun esercizio nella scheda. Aggiungine uno in Impostazioni."}</div>`;
 }
@@ -2400,6 +2575,11 @@ function vSettings() {
     <div class="rs-heart"><div class="rs-cap"><span class="hk">${ICONS.heart}Tetto lunga</span><b class="num">${cap || "–"}</b><span>${cap ? `bpm · 90% di ${hm}` : "inserisci l'età"}</span></div>
       <div class="rs-ins"><label class="rs-f"><span>Età</span><span class="rs-v"><input id="sAge" value="${S.run.age || ""}" inputmode="numeric" placeholder="–" aria-label="Età"></span></label>
       <label class="rs-f"><span>FC max</span><span class="rs-v"><input id="sHrMax" value="${S.run.hrMax || ""}" inputmode="numeric" placeholder="${S.run.age ? Math.round(208 - 0.7 * S.run.age) : "–"}" aria-label="Frequenza massima"></span></label></div></div></div>`;
+  // ---- Sfida push-up
+  { const P = puEngine();
+    h += `<div class="sset" style="--sc:${PU}"><div class="ssh"><span class="ssi">${PU_IC}</span><b>Sfida push-up</b></div>
+    ${S.pushup.logs.length ? `<div class="srow"><span class="sl">Livello attuale</span><b class="num" style="font-size:18px">${P.lv}</b></div><div class="srow"><span class="sl">Sfide fatte</span><b class="num" style="font-size:18px">${P.res.length}</b></div>`
+      : `<div class="srow"><span class="sl">Livello di partenza</span>${infoBtn("pust")}<div class="pstep"><button data-act="pustart" data-d="-1" aria-label="Meno">−</button><b class="num">${S.pushup.startLv || 1}</b><button data-act="pustart" data-d="1" aria-label="Più">+</button></div></div>${infoTxt("pust", "Livello N = N + 7 piegamenti (livello 1 = 8). Si può scegliere solo prima della prima sfida.")}`}</div>`; }
   // ---- Calisthenics
   h += `<div class="sset" style="--sc:#A98BFF"><div class="ssh"><span class="ssi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M8 4v4l4 3 4-3V4"/><circle cx="12" cy="13.5" r="1.8"/><path d="M12 15.5V20M9 21l3-3 3 3"/></svg></span><b>Calisthenics <span class="tp">Project</span></b><span class="soon">Presto</span></div></div>`;
   // ---- Backup
@@ -2530,6 +2710,14 @@ document.addEventListener("click", ev => {
     case "restopen": if (REST) openEx(REST.ex); break;
     case "kgstep": { readVals(); const ex = exById(cur.id); ex.kgStep = +v; save(); openEx(cur.id, true); break; }
     case "close": closeSheet(); break;
+    case "pushup": openSheet(pushupScreenHtml()); break;
+    case "puopen": { const P = puEngine(); if (P.state !== "todo") { openSheet(pushupScreenHtml()); break; } PUF = { lv: P.lv, T: P.T, need: P.need, step: "s1", s: [], v: P.T }; try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (er) {} openSheet(puFormHtml()); break; }
+    case "pudv": { if (!PUF) break; PUF.v = Math.max(0, Math.min(300, PUF.v + +b.dataset.d)); const el = $("#puV"); if (el) el.textContent = PUF.v; break; }
+    case "puset": { if (!PUF) break; PUF.s.push(PUF.v); if (PUF.need === 2 && PUF.s.length === 1) { PUF.step = "rest"; PUF.end = Date.now() + PU_REST * 1000; openSheet(puFormHtml(), true); puTick(); } else puSave(PUF.s.slice()); break; }
+    case "puplus": if (PUF && PUF.step === "rest") PUF.end += 15000; break;
+    case "puskip": if (PUF) { clearInterval(puTimer); PUF.step = "s2"; PUF.v = PUF.T; openSheet(puFormHtml(), true); } break;
+    case "pudel": { const P = puEngine(); if (!P.today || !confirm("Eliminare la sfida di oggi?")) break; S.pushup.logs = S.pushup.logs.filter(l => l.id !== P.today.id); save(); openSheet(pushupScreenHtml(), true); render(); break; }
+    case "pustart": { if (S.pushup.logs.length) break; S.pushup.startLv = Math.max(1, Math.min(200, (S.pushup.startLv || 1) + +b.dataset.d)); save(); render(); break; }
     case "addset": addSet(); break;
     case "range": readVals(); cur.range = v; openEx(cur.id, true); break;
     case "delset": {
