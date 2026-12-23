@@ -36,19 +36,32 @@ button:active{transform:scale(.96)}
 svg text{font-family:inherit}
 
 /* splash */
-#splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:background-color .6s var(--ease)}
-#splash::before{content:"";position:absolute;width:520px;height:520px;left:50%;top:50%;transform:translate(-50%,-58%);background:radial-gradient(closest-side,rgba(212,255,58,.16),rgba(212,255,58,0));animation:breathe 2.4s ease-in-out infinite;pointer-events:none;transition:opacity .5s}
-#splash .sring{position:relative;width:188px;height:188px;will-change:transform}
-#splash .sring>svg{position:absolute;inset:0}
-#splash .sring .a{stroke-dasharray:var(--c);stroke-dashoffset:var(--c);animation:draw 1s .05s cubic-bezier(.65,0,.35,1) forwards}
-#splash .sring .b{stroke-dasharray:var(--c);stroke-dashoffset:var(--c);animation:draw 1s .2s cubic-bezier(.65,0,.35,1) forwards}
-#splash .sring .ic{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);animation:pop .7s .55s var(--spring) both}
-#splash .word{display:flex;gap:.06em;font-size:40px;font-weight:700;letter-spacing:.18em;padding-left:.18em}
-#splash .word span{display:inline-block;animation:rise .55s var(--ease) both}
-#splash .tag{color:var(--muted);font-size:14px;letter-spacing:.04em;animation:rise .6s .75s var(--ease) both;margin-top:-14px}
+#splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:background-color .6s var(--ease);overflow:hidden}
+#splash .aur{position:absolute;inset:0;filter:blur(60px);opacity:.55;animation:aurIn 1.2s var(--ease) both}
+#splash .aur i{position:absolute;width:300px;height:300px;border-radius:50%;left:50%;top:44%;margin:-150px 0 0 -150px;mix-blend-mode:screen;animation:orbit 5s linear infinite}
+#splash .aur .g{background:radial-gradient(closest-side,rgba(212,255,58,.55),transparent)}#splash .aur .r{background:radial-gradient(closest-side,rgba(143,180,255,.5),transparent);animation-delay:-1.66s}#splash .aur .c{background:radial-gradient(closest-side,rgba(255,111,174,.5),transparent);animation-delay:-3.33s}
+@keyframes orbit{from{transform:rotate(0) translateX(70px) rotate(0)}to{transform:rotate(360deg) translateX(70px) rotate(-360deg)}}
+@keyframes aurIn{from{opacity:0;transform:scale(.6)}to{opacity:.55;transform:none}}
+#splash .sring{position:relative;width:208px;height:208px;will-change:transform}
+#splash .sring>svg{position:absolute;inset:0;overflow:visible}
+#splash .spin{transform-origin:104px 104px;animation:spinIn 1.25s cubic-bezier(.16,1,.3,1) both}
+@keyframes spinIn{from{transform:rotate(-200deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+#splash .ar{stroke-dasharray:var(--c);stroke-dashoffset:var(--c);animation:draw 1.15s cubic-bezier(.65,0,.2,1) forwards,glowr 1.4s 1s ease-out both}
+#splash .a1{animation-delay:.1s,1.05s}#splash .a2{animation-delay:.22s,1.15s}#splash .a3{animation-delay:.34s,1.25s}
+@keyframes glowr{0%{filter:none}40%{filter:drop-shadow(0 0 10px currentColor) brightness(1.25)}100%{filter:none}}
+#splash .a1{color:#D4FF3A}#splash .a2{color:#8FB4FF}#splash .a3{color:#FF6FAE}
+#splash .sring .ic{position:absolute;inset:0;display:grid;place-items:center;animation:vIn .8s .75s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes vIn{from{transform:scale(.3);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+#splash .word{display:flex;gap:.06em;font-size:40px;font-weight:800;letter-spacing:.2em;padding-left:.2em}
+#splash .word span{display:inline-block;animation:letIn .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes letIn{from{transform:translateY(22px) scale(.9);opacity:0;filter:blur(10px)}to{transform:none;opacity:1;filter:none}}
+#splash .tag{display:flex;gap:14px;color:var(--muted);font-size:13px;letter-spacing:.04em;margin-top:-14px}
+#splash .tag span{display:flex;align-items:center;gap:6px;animation:rise .6s var(--ease) both}#splash .tag span:nth-child(1){animation-delay:.95s}#splash .tag span:nth-child(2){animation-delay:1.05s}#splash .tag span:nth-child(3){animation-delay:1.15s}
+#splash .tag i{width:7px;height:7px;border-radius:4px}
 #splash.leave{background-color:rgba(10,10,11,0);pointer-events:none}
-#splash.leave::before,#splash.leave .word,#splash.leave .tag{opacity:0;transition:opacity .35s}
-#splash.leave .sring{transition:transform .75s cubic-bezier(.7,0,.2,1),opacity .3s .6s;opacity:0}
+#splash.leave .aur,#splash.leave .word,#splash.leave .tag{opacity:0;transition:opacity .35s}
+#splash.leave .sring{transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .3s .65s;opacity:0}
+#splash.leave .sring .ic{opacity:0;transition:opacity .25s}
 #splash.gone{display:none}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes breathe{0%,100%{opacity:.7;transform:translate(-50%,-58%) scale(.95)}50%{opacity:1;transform:translate(-50%,-58%) scale(1.05)}}
@@ -593,6 +606,20 @@ button.qa{display:flex;width:100%;text-align:left}.ana-lv{align-items:center;gap
 .pu2-big{font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.15;white-space:nowrap}.pu2-big small{font-size:18px;color:var(--faint);font-weight:600;margin:0 5px}.pu2-s{font-size:12.5px;color:var(--muted)}
 .pu-go2{width:54px;height:54px;border-radius:18px;background:#B79CFF;color:#0A0A0B;display:grid;place-items:center;flex:none;position:relative}.pu-go2::after{content:"";position:absolute;inset:-5px;border-radius:22px;border:2px solid #B79CFF;opacity:0;animation:ripl 2.6s 1s ease-out infinite}
 .pu-zz2{width:40px;height:54px;border-radius:15px;background:rgba(255,255,255,.06);color:var(--muted);font-weight:800;font-size:13px;flex:none;margin-right:-6px}
+.isole2.pu{margin:2px 0 14px}.isole2.pu button.on{background:rgba(183,156,255,.12);border-color:#B79CFF;box-shadow:inset 0 0 0 1px #B79CFF}.isole2.pu button.on b{color:var(--text)}
+.ladder.cal .arr em{color:var(--warn)}.ladder.cal .st.on{border-color:rgba(255,179,64,.5)}.cal-note{font-size:12px;color:var(--warn);margin-top:8px}
+.xp-top{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;margin-bottom:4px}
+.xp-pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.xp-pod button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:18px;background:var(--card2);text-align:left;min-width:0}
+.xp-pod button.p0{background:linear-gradient(150deg,rgba(212,255,58,.22),rgba(212,255,58,.04));box-shadow:inset 0 0 0 1px rgba(212,255,58,.35)}
+.xp-pod b{font-size:24px;font-weight:800;color:var(--accent);letter-spacing:-.6px}.xp-pod span{font-size:12px;color:var(--muted);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.xp-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-top:1px solid var(--line2)}.list .xp-row:first-child,.list .glab+.xp-row{border-top:0}
+.xp-row .n{flex:1;font-size:15px;min-width:0}.xp-row .v{min-width:52px;text-align:right}.xp-row .v b{font-size:17px;font-weight:750}.xp-row>svg:last-child{color:var(--faint);flex:none}
+.xp-row .spark,.mp-row .spark{flex:none;width:auto;height:auto}.xp-back svg{transform:scaleX(-1)}
+.xp-back{display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--card);color:var(--muted);font-size:14px;font-weight:600;margin-bottom:12px}
+.xp-hero{display:flex;flex-direction:column;padding:4px 4px 14px}.xp-name{font-size:28px;font-weight:800;letter-spacing:-.8px;line-height:1.15;margin-top:4px}
+.xp-big{display:flex;align-items:baseline;gap:10px;margin-top:10px}.xp-big>b{font-size:52px;font-weight:800;letter-spacing:-2px;line-height:1}.xp-big>span{font-size:13px;color:var(--muted);flex:1}
+.xp-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.xp-kpi div{display:flex;flex-direction:column;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px}.xp-kpi b{font-size:18px;font-weight:800}.xp-kpi span{font-size:11px;color:var(--muted)}
+.xp-more{display:block;width:100%;padding:12px 0;font-size:13.5px;font-weight:600;color:var(--accent);border-top:1px solid var(--line2)}
 .mini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-top:10px;font-size:14px;color:var(--muted)}
 .mini b{color:var(--text);font-weight:600}
 .remind{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;font-size:14px}
@@ -777,13 +804,18 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
 </head>
 <body>
 <div id="splash" aria-hidden="true">
+  <div class="aur"><i class="g"></i><i class="r"></i><i class="c"></i></div>
   <div class="sring" id="sring">
-    <svg viewBox="0 0 188 188"><circle cx="94" cy="94" r="84" fill="none" stroke="#1C1C1F" stroke-width="14"/><circle class="a" cx="94" cy="94" r="84" fill="none" stroke="#D4FF3A" stroke-width="14" stroke-linecap="round" transform="rotate(-90 94 94)" style="--c:527.8"/>
-    <circle cx="94" cy="94" r="66" fill="none" stroke="#1C1C1F" stroke-width="14"/><circle class="b" cx="94" cy="94" r="66" fill="none" stroke="#8FB4FF" stroke-width="14" stroke-linecap="round" transform="rotate(-90 94 94)" style="--c:414.7"/></svg>
-    <div class="ic"><svg width="58" height="58" viewBox="150 160 212 200" aria-hidden="true"><path d="M162 176 H224 L256 282 L288 176 H350 L288 344 H224 Z" fill="#F5F5F7"/></svg></div>
+    <svg viewBox="0 0 208 208"><g class="spin">
+      <circle cx="104" cy="104" r="97.5" fill="none" stroke="#1C1C1F" stroke-width="13"/><circle cx="104" cy="104" r="80.5" fill="none" stroke="#1C1C1F" stroke-width="13"/><circle cx="104" cy="104" r="63.5" fill="none" stroke="#1C1C1F" stroke-width="13"/>
+      <circle class="ar a1" cx="104" cy="104" r="97.5" fill="none" stroke="#D4FF3A" stroke-width="13" stroke-linecap="round" transform="rotate(-90 104 104)" style="--c:612.6"/>
+      <circle class="ar a2" cx="104" cy="104" r="80.5" fill="none" stroke="#8FB4FF" stroke-width="13" stroke-linecap="round" transform="rotate(-90 104 104)" style="--c:505.8"/>
+      <circle class="ar a3" cx="104" cy="104" r="63.5" fill="none" stroke="#FF6FAE" stroke-width="13" stroke-linecap="round" transform="rotate(-90 104 104)" style="--c:399"/>
+    </g></svg>
+    <div class="ic"><svg width="44" height="44" viewBox="150 160 212 200" aria-hidden="true"><path d="M162 176 H224 L256 282 L288 176 H350 L288 344 H224 Z" fill="#F5F5F7"/></svg></div>
   </div>
-  <div class="word"><span style="animation-delay:0.35s">V</span><span style="animation-delay:0.40s">O</span><span style="animation-delay:0.45s">L</span><span style="animation-delay:0.50s">U</span><span style="animation-delay:0.55s">M</span><span style="animation-delay:0.60s">E</span></div>
-  <div class="tag">Gym · Running · Calisthenics</div>
+  <div class="word"><span style="animation-delay:.55s">V</span><span style="animation-delay:.6s">O</span><span style="animation-delay:.65s">L</span><span style="animation-delay:.7s">U</span><span style="animation-delay:.75s">M</span><span style="animation-delay:.8s">E</span></div>
+  <div class="tag"><span><i style="background:#D4FF3A"></i>Gym</span><span><i style="background:#8FB4FF"></i>Running</span><span><i style="background:#FF6FAE"></i>Calisthenics</span></div>
 </div>
 
 <header>
@@ -813,7 +845,7 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "5.1";
+const APP_VERSION = "5.2";
 // Macro-zone del corpo (davanti, dietro, gambe, core) e, dentro, i gruppi in ordine dall'alto: braccia → spalle → tronco.
 const BODY = [
   ["Davanti", [["Braccia", ["Bicipiti", "Brachiale"]], ["Spalle", ["Deltoide anteriore", "Deltoide laterale"]], ["Petto", ["Petto"]]]],
@@ -1539,14 +1571,9 @@ function puEngine() {
     why: state === "rest" ? restOn(today) : null, pausePending, restOn, first: P.calib ? P.calib.t : null };
 }
 // anello a 10 tacche: livelli fatti verso la prossima medaglia
-function puSegRing(lv, size, w, full) {
-  const r = (size - w) / 2, cx = size / 2, n = 10, gap = 7, done = full ? 10 : (lv - 1) % 10;
-  let h = "";
-  for (let i = 0; i < n; i++) {
-    const a0 = (i * 36 + gap / 2 - 90) * Math.PI / 180, a1 = ((i + 1) * 36 - gap / 2 - 90) * Math.PI / 180;
-    h += `<path d="M${(cx + r * Math.cos(a0)).toFixed(2)} ${(cx + r * Math.sin(a0)).toFixed(2)} A${r} ${r} 0 0 1 ${(cx + r * Math.cos(a1)).toFixed(2)} ${(cx + r * Math.sin(a1)).toFixed(2)}" fill="none" stroke="${i < done ? PU : "#26262B"}" stroke-width="${w}" stroke-linecap="round"/>`;
-  }
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${h}</svg>`;
+function puSegRing(lv, size, w, full, col = PU) {
+  const r = (size - w) / 2, C = 2 * Math.PI * r, p = full ? 1 : ((lv - 1) % 10) / 10, len = C * p;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#26262B" stroke-width="${w}"/>${len > 0 ? `<circle class="ringfg" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" style="--len:${len.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>` : ""}</svg>`;
 }
 const medalSvg = (c, s = 22, on = true) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h3l1 5-3 1zM16 2h-3l-1 5 3 1z" fill="${on ? c : "#2A2A30"}" opacity="${on ? .55 : 1}"/><circle cx="12" cy="15" r="7" fill="${on ? c : "none"}" stroke="${on ? c : "#34343B"}" stroke-width="1.6"/>${on ? `<path d="M12 11.6l1.05 2.13 2.35.34-1.7 1.66.4 2.34L12 17l-2.1 1.1.4-2.34-1.7-1.66 2.35-.34z" fill="#0A0A0B" opacity=".55"/>` : ""}</svg>`;
 const PU_IC = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="7" r="2"/><path d="M3 17l5-2 9-4"/><path d="M8 15v4M3 17h18"/></svg>`;
@@ -1573,12 +1600,26 @@ function puBarsHtml(list, from, to, restOn) {
     <div class="pu-dl"><span>${dfmt(days[0], { day: "numeric", month: "short" })}</span><span>${dfmt(days[days.length - 1], { day: "numeric", month: "short" })}</span></div>`;
 }
 const PU_RULES = "Calibrazione: una serie al massimo; livello 1 = 80% del massimo. Ogni giorno 2 serie al numero del livello con 2:00 di recupero. Chiudi entrambe: livello successivo (+1 piegamento). Nessuna delle due arriva all'obiettivo del livello precedente: scendi di 1. Altrimenti ritenti. Riposo il giorno dopo il petto in palestra o dopo una serie con il 20% in meno di ieri, mai due giorni di fila. Dopo 7 o più giorni di pausa riparti 2 livelli sotto. Ogni 10 livelli una medaglia e un titolo nuovo.";
+let puSeason = 2;
+function puSeasonPick() { return `<div class="isole2 pu"><button data-act="puseason" data-v="1" class="${puSeason === 1 ? "on" : ""}"><b>Stagione 1</b><span>gen 2026</span></button><button data-act="puseason" data-v="2" class="${puSeason === 2 ? "on" : ""}"><b>Stagione 2</b><span>${S.pushup.calib ? "dal " + dfmt(S.pushup.calib.t, { day: "numeric", month: "short" }) : "da calibrare"}</span></button></div>`; }
+function puS1Html() {
+  const L = (S.pushup.season1 || []).slice().sort((a, b) => a.t - b.t); let lv = 1;
+  const rs = L.map(l => { const T = lv + 7, pass = l.s.every(x => x >= T), r = { ...l, lv, T, pass }; if (pass) lv++; return r; });
+  const best = rs.length ? lv : 9, meds = puMedals(best);
+  let h = `<div class="pu-hero"><div class="pu-big">${puSegRing(best, 170, 11)}<div class="c"><span>livello</span><b class="num">${best}</b><em class="num">${best + 7} + ${best + 7}</em></div></div>
+    <div class="pu-side"><div>${puChip(best)}</div><div><b class="num">${best}</b><span>livello più alto</span></div><div><b class="num">${rs.length || 14}</b><span>sfide fatte</span></div></div></div>
+    <div class="pu-info"><b>12 gen – 1 feb 2026</b><span>Conclusa con l'iscrizione in palestra</span></div>`;
+  h += `<div class="qa"><div class="qh"><b>Medaglie</b></div><div class="pu-meds">${meds.map(m => `<span class="${m.on ? "on" : ""}">${m.k === 9 ? `<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="${m.on ? PU : "none"}" stroke="${m.on ? PU : "#34343B"}" stroke-width="1.6" stroke-linejoin="round"/></svg>` : medalSvg(m.c, 30, m.on)}<em class="num">${m.at}</em></span>`).join("")}</div></div>`;
+  h += rs.length ? `<div class="qa"><div class="qh"><b>Giorno per giorno</b></div>${puBarsHtml(rs, dayStart(rs[0].t), dayStart(rs[rs.length - 1].t))}</div>` : `<div class="qa"><div class="qh"><b>Giorno per giorno</b></div><div class="small">Dati da caricare.</div></div>`;
+  return h;
+}
 function pushupScreenHtml() {
   const P = puEngine(), today = dayStart(Date.now());
-  let h = `<div class="shead"><h2>Sfida push-up</h2>${infoBtn("pur")}<button class="x" data-act="close" aria-label="Chiudi">✕</button></div>${infoTxt("pur", PU_RULES)}`;
+  let h = `<div class="shead"><h2>Sfida push-up</h2>${infoBtn("pur")}<button class="x" data-act="close" aria-label="Chiudi">✕</button></div>${infoTxt("pur", PU_RULES)}${puSeasonPick()}`;
+  if (puSeason === 1) return h + puS1Html();
   if (P.state === "calib") {
     return h + `<div class="pu-cal"><div class="pu-big">${puSegRing(1, 170, 11)}<div class="c"><b class="q">?</b></div></div><b>Calibrazione</b><span>Una serie al massimo, piegamenti puliti.</span></div>
-      <button class="pu-cta" data-act="puopen">${ICONS.plus}<span>Inizia</span></button>${puSeasonsHtml(P)}`;
+      <button class="pu-cta" data-act="puopen">${ICONS.plus}<span>Inizia</span></button>`;
   }
   const meds = puMedals(P.best), nextM = meds.find(m => !m.on);
   const L = P.state === "done" ? P.next : P.lv, LT = P.state === "done" ? P.nextT : P.T;
@@ -1590,7 +1631,7 @@ function pushupScreenHtml() {
   else { const r = P.today; h += `<div class="pu-info"><b>${r.pass ? "Livello superato" : r.down ? "Giù di un livello" : "Domani ritenti"}</b><span class="num">${r.s.join(" + ")} su ${r.T} + ${r.T}</span><button data-act="pudel">Elimina</button></div>`; }
   h += `<div class="qa"><div class="qh"><b>Medaglie</b></div><div class="pu-meds">${meds.map(m => `<span class="${m.on ? "on" : ""}">${m.k === 9 ? `<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="${m.on ? PU : "none"}" stroke="${m.on ? PU : "#34343B"}" stroke-width="1.6" stroke-linejoin="round"/></svg>` : medalSvg(m.c, 30, m.on)}<em class="num">${m.at}</em></span>`).join("")}</div></div>`;
   if (P.res.length) h += `<div class="qa"><div class="qh"><b>Ultimi 15 giorni</b></div>${puBarsHtml(P.res, Math.max(prevDay(today - 13 * DAY), dayStart(P.first)), today, d => d > dayStart(P.first) && d < today && P.restOn(d))}</div>`;
-  return h + puSeasonsHtml(P);
+  return h;
 }
 function puSeasonsHtml(P) {
   return `<div class="qa"><div class="qh"><b>Stagioni</b></div><div class="pu-season">
@@ -1726,12 +1767,7 @@ function calEngine() {
 }
 const calWeekPct = ws => Math.min(100, new Set(S.calis.logs.filter(l => l.t >= ws && l.t < weekEnd(ws)).map(l => dayKey(l.t))).size / (S.calis.goal || 5) * 100);
 const calWeekN = ws => new Set(S.calis.logs.filter(l => l.t >= ws && l.t < weekEnd(ws)).map(l => dayKey(l.t))).size;
-function calSegRing(lv, size, w, full) {
-  const r = (size - w) / 2, cx = size / 2, done = full ? 10 : (lv - 1) % 10; let h = "";
-  for (let i = 0; i < 10; i++) { const a0 = (i * 36 + 3.5 - 90) * Math.PI / 180, a1 = ((i + 1) * 36 - 3.5 - 90) * Math.PI / 180;
-    h += `<path d="M${(cx + r * Math.cos(a0)).toFixed(2)} ${(cx + r * Math.sin(a0)).toFixed(2)} A${r} ${r} 0 0 1 ${(cx + r * Math.cos(a1)).toFixed(2)} ${(cx + r * Math.sin(a1)).toFixed(2)}" fill="none" stroke="${i < done ? CAL : "#26262B"}" stroke-width="${w}" stroke-linecap="round"/>`; }
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${h}</svg>`;
-}
+function calSegRing(lv, size, w, full) { return puSegRing(lv, size, w, full, CAL); }
 const CAL_IC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M8 4v4l4 3 4-3V4"/><circle cx="12" cy="13.5" r="1.8"/><path d="M12 15.5V20M9 21l3-3 3 3"/></svg>`;
 function calMedals(x, best) { return x.bands.slice(1).map((b, i) => ({ on: best >= (i + 1) * 10 + 1, c: PU_MET[Math.min(i, PU_MET.length - 1)][1], n: b[0] })); }
 function calExRow(x, E, P) {
@@ -2521,31 +2557,35 @@ function vHist() {
   else h += muscleProgHtml();
   return h;
 }
+// Progressi → Esercizio: prima una panoramica, poi si sceglie l'esercizio
+function exProgList() {
+  const rows = active().map(e => { const ses = sessions(e.id); return { e, ses, L: exLevel(e), pts: ses.map(s => s.best).filter(v => v > 0).slice(-14) }; }).filter(r => r.ses.length);
+  if (!rows.length) return `<div class="empty">I progressi compaiono dopo i primi allenamenti.</div>`;
+  const top = rows.filter(r => r.L && r.L.pct > 0).sort((a, b) => b.L.pct - a.L.pct).slice(0, 3);
+  let h = "";
+  if (top.length) h += `<div class="xp-top"><span class="ana-k">Chi sale di più</span><div class="xp-pod">${top.map((r, i) => `<button data-act="hex" data-id="${r.e.id}" class="p${i}"><b class="num">+${fmt(r.L.pct, 0)}%</b><span>${esc(r.e.name)}</span></button>`).join("")}</div></div>`;
+  for (const [, ms] of ZONES) {
+    const gs = ms.map(m => ({ m, rs: rows.filter(r => r.e.primary === m).sort((a, b) => a.e.order - b.e.order) })).filter(g => g.rs.length); if (!gs.length) continue;
+    h += `<div class="list blk">` + gs.map((g, i) => `<div class="glab${i ? "" : " first"}">${g.m}</div>` + g.rs.map(r => { const p = r.L ? r.L.pct : null, c = p === null ? "" : p > 0.5 ? "ok-t" : p < -0.5 ? "bad-t" : "";
+      return `<button class="xp-row" data-act="hex" data-id="${r.e.id}"><span class="n">${esc(r.e.name)}</span>${r.pts.length > 1 ? spark(r.pts, p !== null && p < -0.5 ? "#FF5A52" : "#D4FF3A", 64, 24) : `<span style="width:64px"></span>`}<span class="v"><b class="num ${c}">${p === null ? "–" : (p >= 0 ? "+" : "−") + fmt(Math.abs(p), 0) + "%"}</b></span>${CHEV_R}</button>`; }).join("")).join("") + `</div>`;
+  }
+  return h;
+}
 function histExercise() {
-  const all = S.exercises.slice().sort((a, b) => (a.archived - b.archived) || a.order - b.order);
-  if (!histEx || !exById(histEx)) histEx = all[0] && all[0].id;
-  const e = exById(histEx); if (!e) return `<div class="empty">Nessun esercizio.</div>`;
-  const logs = exLogs(e.id), ses = sessions(e.id), time = isT(e);
-  const lt = lifetime([e]), maxKg = logs.length ? Math.max(...logs.map(l => l.kg || 0)) : 0, maxE = logs.length ? Math.max(...logs.map(e1rm)) : 0;
-  const reps = logs.reduce((s, l) => s + (l.reps || 0), 0), vol = logs.reduce((s, l) => s + (l.reps || 0) * (l.kg || 0), 0);
-  let h = `<div class="field"><select id="histSel">${ALL_MUSCLES.map(z => { const o = all.filter(x => x.primary === z); return o.length ? `<optgroup label="${z}">${o.map(x => `<option value="${x.id}"${x.id === e.id ? " selected" : ""}>${esc(x.name)}${x.archived ? " (rimosso)" : ""}</option>`).join("")}</optgroup>` : ""; }).join("")}</select></div>`;
-  h += `<div class="card"><div class="kpis two" style="margin-top:0">
-    <div class="kpi"><b class="num">${logs.length}</b><span>serie totali da sempre</span></div>
-    <div class="kpi"><b class="num">${time ? (maxE ? maxE + " s" : "–") : (maxKg ? fmt(maxKg) + " kg" : "–")}</b><span>${time ? "tempo massimo" : "peso massimo"}</span></div>
-    <div class="kpi"><b class="num">${time ? ses.length : (maxE ? fmt(maxE) + " kg" : "–")}</b><span>${time ? "allenamenti" : "1RM stimato max"}</span></div>
-    <div class="kpi"><b class="num ${lt ? pctClass(lt.pct) + "-t" : ""}">${lt && lt.exp >= .5 ? fmt(Math.min(lt.pct, 999), 0) + "%" : "–"}</b><span>riuscita da sempre</span></div>
-    ${time ? "" : `<div class="kpi"><b class="num">${fmt(reps, 0)}</b><span>ripetizioni totali</span></div><div class="kpi"><b class="num">${ses.length}</b><span>allenamenti</span></div>`}
-  </div>${lt && lt.exp >= .5 ? `<div class="small" style="margin-top:8px">${lt.done} serie fatte su ${fmt(lt.exp, 0)} previste${e.archived ? " · esercizio rimosso dalla scheda" : ""}.</div>` : ""}</div>`;
-  { const L = exLevel(e); h += `<div class="card"><h3>Progresso di forza <span class="badge ${L ? (L.pct >= 0 ? "ok" : "warn") : "n"}">${L ? (L.pct >= 0 ? "+" : "") + fmt(L.pct, 0) + "%" : time ? "a tempo" : "in calcolo"}</span></h3><div class="small">${time ? "Gli esercizi a tempo non contano nei livelli." : L ? `1RM stimato ${fmt(L.base)} → ${fmt(L.recent)} kg dalla partenza. Conta nel livello di <button data-act="lvm" data-m="${esc(e.primary)}" style="color:var(--accent);font-weight:600">${esc(e.primary)} ›</button>` : `Dopo 3 allenamenti con i pesi entra nel livello di ${esc(e.primary)}.`}</div></div>`; }
+  const e = exById(histEx); if (!e) { histEx = null; return exProgList(); }
+  const logs = exLogs(e.id), ses = sessions(e.id), time = isT(e), L = exLevel(e);
+  const maxKg = logs.length ? Math.max(...logs.map(l => l.kg || 0)) : 0, maxE = logs.length ? Math.max(...logs.map(e1rm)) : 0;
+  let h = `<button class="xp-back" data-act="hexback">${CHEV}<span>Esercizi</span></button>
+    <div class="xp-hero"><span class="ana-k">${e.primary}${e.archived ? " · rimosso" : ""}</span><b class="xp-name">${esc(e.name)}</b>
+      <div class="xp-big"><b class="num ${L ? (L.pct >= 0 ? "ok-t" : "bad-t") : ""}">${L ? (L.pct >= 0 ? "+" : "−") + fmt(Math.abs(L.pct), 0) + "%" : "–"}</b><span>${L ? "forza da quando hai iniziato" : time ? "esercizio a tempo" : "servono 4 allenamenti"}</span>${infoBtn("xp")}</div>${infoTxt("xp", "1RM stimato migliore degli ultimi 3 allenamenti rispetto ai primi 3. La linea sotto: il miglior 1RM stimato di ogni allenamento.")}</div>`;
   const pts = ses.map(s => ({ y: time || !ses.some(x => x.maxKg) ? (time ? s.best : s.maxReps) : s.best, l: dshort(s.t) }));
-  const shown = histRange === "5" ? pts.slice(-5) : pts, tr = trendOf(shown.map(p => p.y));
-  h += `<div class="card"><h3>Andamento ${tr ? `<span class="badge ${tr.c}">${tr.t}</span>` : ""}</h3>
-    <div class="seg" style="margin-bottom:6px"><button data-act="hrange" data-v="5" class="${histRange === "5" ? "on" : ""}">Ultimi 5</button><button data-act="hrange" data-v="all" class="${histRange === "all" ? "on" : ""}">Dall'inizio</button></div>
-    ${lineChart(shown, time ? "s" : "kg")}</div>`;
+  const shown = histRange === "5" ? pts.slice(-5) : pts;
+  h += `<div class="card"><div class="mini-seg" style="margin-bottom:6px"><button data-act="hrange" data-v="5" class="${histRange === "5" ? "on" : ""}">Ultimi 5</button><button data-act="hrange" data-v="all" class="${histRange === "all" ? "on" : ""}">Tutto</button></div>${lineChart(shown, time ? "s" : "kg")}</div>`;
+  h += `<div class="xp-kpi"><div><b class="num">${time ? (maxE ? maxE + " s" : "–") : maxKg ? fmt(maxKg) : "–"}</b><span>${time ? "tempo max" : "kg max"}</span></div><div><b class="num">${time ? "–" : maxE ? fmt(maxE) : "–"}</b><span>1RM max</span></div><div><b class="num">${ses.length}</b><span>allenamenti</span></div><div><b class="num">${logs.length}</b><span>serie</span></div></div>`;
   if (ses.length) {
-    h += `<div class="sec-title">Allenamenti</div><div class="card" style="padding:4px 16px">`;
-    ses.slice().reverse().slice(0, 30).forEach(s => h += `<div class="hl"><b>${dfmt(s.t, { weekday: "short", day: "numeric", month: "short" })}</b><span class="num">${s.logs.map(setDesc).join(" · ")}</span></div>`);
-    h += `</div>`;
+    const open = INFO.has("xpall"), list = ses.slice().reverse(), sh = open ? list.slice(0, 60) : list.slice(0, 4);
+    h += `<div class="card" style="padding:4px 16px">${sh.map(s => `<div class="hl"><b>${dfmt(s.t, { weekday: "short", day: "numeric", month: "short" })}</b><span class="num">${s.logs.map(setDesc).join(" · ")}</span></div>`).join("")}
+      ${list.length > 4 ? `<button class="xp-more" data-act="info" data-k="xpall">${open ? "Mostra meno" : `Tutti gli allenamenti (${list.length})`}</button>` : ""}</div>`;
   }
   return h;
 }
@@ -2680,8 +2720,9 @@ function runEngine() {
     if (s) {
       const p = runPace(r);
       o.thr = s.pace;
-      if (r.calib) { const red = p > s.pace ? (p - s.pace) / s.pace : 0; s.l0 = Math.max(0.01, Math.floor(r.dist * Math.max(0, 1 - red) * 100) / 100); s.level = 0; s.hits = 0; o.status = "calib"; o.l0 = s.l0; if (red) { o.red = red; o.reasons.push(`passo ${paceStr(p)} sopra la soglia: distanza ridotta del ${fmt(red * 100, 0)}%`); } }
+      if (r.calib) { const red = p > s.pace ? (p - s.pace) / s.pace : 0; s.calDist = r.dist; s.calRed = red; s.nAfter = 0; s.l0 = Math.max(0.01, Math.floor(r.dist * Math.max(0, 1 - red) * 100) / 100); s.level = 0; s.hits = 0; o.status = "calib"; o.l0 = s.l0; if (red) { o.red = red; o.reasons.push(`passo ${paceStr(p)} sopra la soglia: distanza ridotta del ${fmt(red * 100, 0)}%`); } }
       else if (s.l0 === null) o.status = "nocalib";
+      else if ((s.nAfter = (s.nAfter || 0) + 1) && false) {}
       else {
         const dl = deloadWeek(r.t, calib), tgt = target(r.type), need = dl ? km2(tgt * DELOAD) : tgt;
         o.target = need; o.deload = dl;
@@ -2787,9 +2828,11 @@ function vRunPlan() {
     const capL = k !== "lunga" && E.st.lunga.l0 !== null ? E.target("lunga") : null, waits = capL !== null && tgt >= capL - 0.005 && !atGoal;
     const ch = runChance(E, k);
     let ladder;
-    if (dl) ladder = `<div class="ladder"><span class="lab">Settimana di scarico: ${fmtKm(need)} (80%), nessuna salita</span></div>`;
+    const calNote = s.calRed && !s.nAfter ? `<div class="cal-note">Calibrazione non superata: passo sopra la soglia, distanza −${fmt(s.calRed * 100, 0)}%</div>` : "";
+    if (dl) ladder = `<div class="ladder"><span class="lab">Settimana di scarico: ${fmtKm(need)} (80%), nessuna salita</span></div>${calNote}`;
     else if (atGoal) ladder = `<div class="ladder"><span class="st on">Obiettivo<b class="num">${fmt(s.goal, 0)} km ✓</b></span><span class="arr">→</span><span class="st">Soglia −5"<b class="num">${s.hits}/3 corse</b></span></div>`;
     else if (waits) ladder = `<div class="ladder"><span class="lab">In attesa che la lunga salga oltre ${fmtKm(capL)}</span></div>`;
+    else if (s.calRed && !s.nAfter) ladder = `<div class="ladder cal"><span class="st">Calibrazione<b class="num">${fmt(s.calDist, 2)} km</b></span><span class="arr"><em class="num warn-t">−${fmt((s.calDist - tgt) * 1000, 0)} m</em>→</span><span class="st on">Liv. 0<b class="num">${fmt(tgt, 2)} km</b></span></div>${calNote}`;
     else ladder = `<div class="ladder"><span class="st on">Liv. ${s.level}<b class="num">${fmt(tgt, 2)} km</b></span><span class="arr"><em class="num">+${fmt((rawNext - tgt) * 1000, 0)} m</em>→</span><span class="st">Liv. ${s.level + 1}<b class="num">${fmt(rawNext, 2)} km</b></span></div>`;
     h += `<button class="card runcard" data-act="runreg" data-type="${k}">
       <div class="rc-top"><div><div class="rc-name"><span style="background:${c}"></span>${n}</div>
@@ -2798,7 +2841,7 @@ function vRunPlan() {
       ${ladder}
       <div class="bar" style="margin-top:14px;height:5px"><i style="width:${prog}%;background:${c}"></i></div>
       <div class="small" style="margin-top:6px;display:flex;justify-content:space-between"><span>Partenza ${fmtKm(s.l0)}</span><span>Obiettivo ${fmt(s.goal, 0)} km</span></div>
-      ${lastRes ? `<div class="small" style="margin-top:8px">${done.length > 1 ? done.length + " corse" : "Fatta"} questa settimana · <span class="badge ${STATUS[lastRes.status][0]}" style="font-size:11px">${STATUS[lastRes.status][1]}</span></div>` : ""}
+      ${lastRes ? `<div class="small" style="margin-top:8px">${done.length > 1 ? done.length + " corse" : "Fatta"} questa settimana · <span class="badge ${lastRes.red ? "warn" : STATUS[lastRes.status][0]}" style="font-size:11px">${lastRes.red ? "Calibrazione non superata" : STATUS[lastRes.status][1]}</span></div>` : ""}
       <div class="rc-go">Tocca per registrare ${ICONS.plus.replace('width="24" height="24"', 'width="14" height="14"')}</div></button>`;
   }
   if (E.st.lunga.l0 !== null && E.target("lunga") >= E.st.lunga.goal - 0.005) h += `<div class="card" style="margin-top:12px;border-color:var(--accent)"><b>Pronto per la maratona</b><div class="small">La lunga è arrivata a ${fmt(E.st.lunga.goal, 0)} km sotto soglia: i 42,2 km si corrono in gara.</div></div>`;
@@ -3094,7 +3137,7 @@ document.addEventListener("click", ev => {
     case "openex": openEx(b.dataset.id); break;
     case "levels": openSheet(levelsHtml()); break;
     case "goproj": if (b.dataset.p === "bb") bbTab = "root"; if (b.dataset.p === "run") runTab = "root"; if (b.dataset.p === "cal") calTab = "root"; go(b.dataset.p); break;
-    case "bbsec": bbTab = v; if (v === "week") { stMode = "tot"; weekView = "mu"; } navDir = "push"; render(true); window.scrollTo(0, 0); break;
+    case "bbsec": bbTab = v; if (v === "week") { stMode = "tot"; weekView = "mu"; } if (v === "hist") { histView = "ex"; histEx = null; } navDir = "push"; render(true); window.scrollTo(0, 0); break;
     case "runsec": runTab = v; navDir = "push"; render(true); window.scrollTo(0, 0); break;
     case "root": if (tab === "bb") bbTab = "root"; else if (tab === "cal") calTab = "root"; else runTab = "root"; navDir = "pop"; render(true); window.scrollTo(0, 0); break;
     case "preds": openSheet(`<div class="shead"><h2>Previsioni di gara</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>` + predCard()); break;
@@ -3117,7 +3160,7 @@ document.addEventListener("click", ev => {
     case "restopen": if (REST) openEx(REST.ex); break;
     case "kgstep": { readVals(); const ex = exById(cur.id); ex.kgStep = +v; save(); openEx(cur.id, true); break; }
     case "close": closeSheet(); break;
-    case "pushup": openSheet(pushupScreenHtml()); break;
+    case "pushup": puSeason = 2; openSheet(pushupScreenHtml()); break;
     case "puopen": { const P = puEngine(); try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (er) {}
       if (P.state === "calib") { PUF = { calib: true, v: 10 }; openSheet(puFormHtml()); break; }
       if (P.state !== "todo") { openSheet(pushupScreenHtml()); break; }
@@ -3130,7 +3173,7 @@ document.addEventListener("click", ev => {
     case "puskip": if (PUF) { clearInterval(puTimer); PUF.step = "s2"; PUF.v = PUF.T; openSheet(puFormHtml(), true); } break;
     case "pudel": { const P = puEngine(); if (!P.today || !confirm("Eliminare la sfida di oggi?")) break; S.pushup.logs = S.pushup.logs.filter(l => l.id !== P.today.id); save(); openSheet(pushupScreenHtml(), true); render(); break; }
     case "pudelcal": { if (S.pushup.logs.length || !confirm("Rifare la calibrazione?")) break; S.pushup.calib = null; save(); openSheet(pushupScreenHtml()); render(); break; }
-    case "puseason": openSheet(season1Html()); break;
+    case "puseason": puSeason = +v; openSheet(pushupScreenHtml(), true); break;
     case "calsec": calTab = v; navDir = "push"; render(true); window.scrollTo(0, 0); break;
     case "calopen": closeSheet(); calTab = "root"; go("cal"); break;
     case "calcalib": calBegin("calib"); break;
@@ -3165,7 +3208,9 @@ document.addEventListener("click", ev => {
     case "stmode": stMode = v; render(); break;
     case "plan": planMode = v === "1"; render(); break;
     case "ind": showInd = v === "1"; render(); break;
-    case "hview": histView = v; render(); break;
+    case "hview": histView = v; histEx = null; render(); break;
+    case "hex": histEx = b.dataset.id; navDir = "push"; render(true); window.scrollTo(0, 0); break;
+    case "hexback": histEx = null; navDir = "pop"; render(true); window.scrollTo(0, 0); break;
     case "hrange": histRange = v; render(); break;
     case "more": histDays += 14; render(); break;
     case "new": openEdit(null); break;
@@ -3230,7 +3275,7 @@ function hideSplash() {
   setTimeout(() => splash.classList.add("gone"), 900);
   setTimeout(maybeWeekReport, 1100);
 }
-setTimeout(hideSplash, 1450); splash.addEventListener("click", hideSplash);
+setTimeout(hideSplash, 1900); splash.addEventListener("click", hideSplash);
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
