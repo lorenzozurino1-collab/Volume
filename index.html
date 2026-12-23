@@ -558,8 +558,6 @@ button.runcard{display:block;width:100%;text-align:left}button.runcard:active{tr
 .cl-test{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;background:var(--card);border:1px solid rgba(255,111,174,.35);border-radius:20px;padding:12px 16px;margin-bottom:12px}.cl-test b{font-size:15.5px}.cl-test span{font-size:12.5px;color:var(--muted)}.cl-test svg{grid-column:2;grid-row:1/3;align-self:center;color:var(--faint)}
 .cx{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}.qa .cx:first-of-type{border-top:0}
 .cx-r{position:relative;width:52px;height:52px;flex:none;display:grid;place-items:center}.cx-r svg{position:absolute;inset:0}.cx-r b{font-size:19px;font-weight:800}
-.cx-r.cx-free svg{position:static}
-.cx-free{border-radius:26px;background:rgba(255,111,174,.1);color:#FF6FAE}.cx-rec{font-size:11px;color:var(--muted)}
 .cx-t{flex:1;display:flex;flex-direction:column;min-width:0}.cx-t b{font-size:16px}.cx-t span{font-size:12.5px;color:var(--muted)}
 .cx-v{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.cx-v b{font-size:17px;font-weight:800}.cx-v b.ok{color:#FF6FAE}.cx-m{display:flex;gap:2px}
 .cl-h{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin-bottom:8px}.cl-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}.cl-hd b{font-size:14.5px;text-transform:capitalize}
@@ -600,7 +598,9 @@ button.qa{display:flex;width:100%;text-align:left}.ana-lv{align-items:center;gap
 .km-avg{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(245,245,247,.35);pointer-events:none}
 .km-lab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:6px}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.cl-lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cl-lv div{display:flex;flex-direction:column;align-items:center;background:rgba(255,111,174,.1);border-radius:16px;padding:10px 4px}.cl-lv b{font-size:26px;font-weight:800;color:#FF6FAE;line-height:1.1}.cl-lv span{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.cl-wk{display:grid;grid-template-columns:repeat(8,1fr);gap:10px 0;justify-items:center}.cl-wk span:nth-child(5){grid-column:2/span 2}.cl-wk span{grid-column:span 2;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--faint)}
+.cl-wk i{width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.05);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;color:var(--muted)}.cl-wk .zz i{font-size:11px}
+.cl-wk .on i{background:#FF6FAE;color:#0A0A0B}.cl-wk .now{color:var(--text)}.cl-wk .now i{box-shadow:0 0 0 2px #0A0A0B,0 0 0 3.5px #FF6FAE}
 .pu-card2{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px;border-radius:28px;margin-bottom:12px;cursor:pointer;border:1px solid rgba(183,156,255,.3);background:radial-gradient(120% 140% at 0% 0%,rgba(183,156,255,.22),rgba(183,156,255,.04) 55%,transparent) #121018}
 .pu-card2:active{transform:scale(.985)}
 .pu2-r{position:relative;width:78px;height:78px;flex:none;display:grid;place-items:center}.pu2-r svg{position:absolute;inset:0}.pu2-r b{font-size:28px;font-weight:800}.pu2-r b.ok,.pu2-r b.q{color:#B79CFF}.pu2-r b.zz{font-size:18px;color:var(--muted)}
@@ -847,7 +847,7 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "5.3";
+const APP_VERSION = "5.6";
 // Macro-zone del corpo (davanti, dietro, gambe, core) e, dentro, i gruppi in ordine dall'alto: braccia → spalle → tronco.
 const BODY = [
   ["Davanti", [["Braccia", ["Bicipiti", "Brachiale"]], ["Spalle", ["Deltoide anteriore", "Deltoide laterale"]], ["Petto", ["Petto"]]]],
@@ -1584,7 +1584,7 @@ function puChip(lv) { const m = puMedals(lv).filter(x => x.on).pop(); return `<s
 function pushupCardHtml() {
   const P = puEngine();
   let lv, big, sub = "", go = "";
-  if (P.state === "calib") { lv = `<b class="q">?</b>`; big = "Calibrazione"; sub = "una serie al massimo"; go = `<button class="pu-go2" data-act="puopen" aria-label="Calibra">${ICONS.plus}</button>`; }
+  if (P.state === "calib") { lv = `<b class="q">?</b>`; big = `<span style="font-size:23px">Calibrazione</span>`; sub = "una serie al massimo"; go = `<button class="pu-go2" data-act="puopen" aria-label="Calibra">${ICONS.plus}</button>`; }
   else if (P.state === "calibdone") { lv = `<b class="num">1</b>`; big = puPair(P.T); sub = "da domani"; }
   else if (P.state === "rest") { lv = `<b class="zz">Zz</b>`; big = "Riposo"; sub = P.why === "chest" ? "ieri petto" : P.why === "low" ? "ieri molto sotto" : "scelto da te"; }
   else if (P.state === "done") { const r = P.today; lv = `<b class="num ${r.pass ? "ok" : ""}">${r.pass ? "✓" : r.down ? "↓" : "↺"}</b>`; big = r.s.join("<small>+</small>"); sub = r.pass ? `domani livello ${P.next}` : "domani ritenti"; }
@@ -1730,12 +1730,20 @@ const CAL_EX = [
   { id: "lowers", n: "Leg lowers", u: "rip", inc: 1, bands: [["Ginocchia piegate", null], ["Una gamba tesa", 4], ["Gambe tese", 3]],
     how: "Sdraiato, gambe su. Abbassi piano i piedi verso terra e torni su. Schiena bassa sempre a terra, niente slancio." }
 ];
-// Plank: a tempo libero. Niente obiettivo, livelli o calibrazione: il tempo scorre e si ferma con Stop.
+// Plank: a tempo libero, nessun obiettivo: il tempo scorre e si ferma con Stop.
+// Livelli calcolati dopo: il primo plank è il livello 1, ogni 5 s in più sul record +1. Non si scende mai. Medaglia ogni 10 livelli.
 const PLANK = { id: "plank", n: "Plank", u: "s", free: true, how: "Avambracci e punte dei piedi a terra, corpo dritto. Tocca Stop appena la schiena cede." };
 const CAL_ALL = [...CAL_EX, PLANK];
 const secTxt = v => v < 60 ? `${v} s` : mmss(v);
 const plankLogs = () => S.calis.logs.filter(l => l.ex.plank && l.ex.plank.length).sort((a, b) => a.t - b.t);
-const plankBest = () => Math.max(0, ...plankLogs().flatMap(l => l.ex.plank));
+const PLANK_STEP = 5;
+function plankEngine() {
+  const L = plankLogs(), by = {}; if (!L.length) return { lv: null, rec: 0, by };
+  const base = Math.max(...L[0].ex.plank); let rec = 0, lv = 1;
+  for (const l of L) { const from = lv; rec = Math.max(rec, ...l.ex.plank); lv = 1 + Math.max(0, Math.floor((rec - base) / PLANK_STEP)); by[l.id] = { from, lv }; }
+  return { lv, rec, base, by };
+}
+const plankMedals = lv => PU_MET.map((m, i) => ({ on: (lv || 0) >= (i + 1) * 10 + 1, c: m[1], n: m[0] }));
 const calEx = id => CAL_ALL.find(x => x.id === id);
 const calBand = (x, lv) => Math.min(Math.floor((lv - 1) / 10), x.bands.length - 1);
 function calTarget(x, lv, base) {
@@ -1790,7 +1798,8 @@ function vCal() { return ({ root: vCalRoot, plan: vCalPlan, hist: vCalHist, prog
 function vCalRoot() {
   const P = calEngine(), pct = Math.min(100, P.week / P.goal * 100);
   let h = `<div class="phero cl"><div class="ph-top"><div class="ph-ring">${colRing(pct, 132, 12, CAL)}<div class="c"><b class="num">${P.week}<small>/${P.goal}</small></b><span>settimana</span></div></div>
-    <div class="ph-side"><div class="cl-lv">${CAL_EX.map(x => `<div><b class="num">${P.st[x.id].base === null ? "–" : P.st[x.id].cur}</b><span>${x.n}</span></div>`).join("")}</div></div></div>${P.pause ? `<div class="hero-done" style="color:var(--warn);background:var(--warn-soft)">Pausa lunga: −2 livelli</div>` : ""}</div>`;
+    <div class="ph-side"><div class="cl-wk">${["L", "M", "M", "G", "V", "S", "D"].map((g, k) => { const d = new Date(thisWeek()); d.setDate(d.getDate() + k); const key = dayKey(d.getTime()), on = !!P.byDay[key], zz = !on && S.calis.rests.includes(key);
+      return `<span class="${on ? "on" : zz ? "zz" : ""}${key === dayKey(Date.now()) ? " now" : ""}"><i>${on ? "✓" : zz ? "Zz" : ""}</i>${g}</span>`; }).join("")}</div></div></div>${P.pause ? `<div class="hero-done" style="color:var(--warn);background:var(--warn-soft)">Pausa lunga: −2 livelli</div>` : ""}</div>`;
   const zz = `<button class="cl-zz" data-act="calrest" aria-label="Riposo">Zz</button>`;
   const isle = (k, b, sub, ic) => `<button class="regisle cl" data-act="calsec" data-v="plan"><span class="ri-plus">${ic || ICONS.plus}</span><span class="ri-tx"><span class="ri-k">${k}</span><b>${b}</b>${sub ? `<span class="ri-s">${sub}</span>` : ""}</span></button>`;
   const T = x => P.st[x.id].T;
@@ -1803,15 +1812,15 @@ function vCalRoot() {
   if (P.testDue && P.state !== "live") h += `<button class="cl-test" data-act="caltest"><b>Test del mese</b><span>Una serie al massimo, per vedere i progressi</span>${CHEV_R}</button>`;
   const weeks = Array.from({ length: 8 }, (_, i) => addWeeks(thisWeek(), i - 7));
   h += `<div class="ptiles">${tileHtml("calsec", "hist", "Storico", `<b class="num">${S.calis.logs.length}</b> sedute`, miniBars(weeks.map(calWeekN), CAL))}
-    ${tileHtml("calsec", "prog", "Progressi", "Livelli e test", `<div class="lvdots3">${CAL_EX.map(x => `<span style="--c:${CAL}"><b class="num">${P.st[x.id].base === null ? "–" : P.st[x.id].cur}</b></span>`).join("")}</div>`)}</div>`;
+    ${tileHtml("calsec", "prog", "Progressi", "Livelli e test", `<div class="lvdots3">${CAL_EX.map(x => `<span style="--c:${CAL}"><b class="num">${P.st[x.id].base === null ? "–" : P.st[x.id].cur}</b></span>`).join("")}<span style="--c:${CAL}"><b class="num">${plankEngine().lv || "–"}</b></span></div>`)}</div>`;
   return h;
 }
 // panoramica (si apre dall'isola di registrazione, come i Livelli del Running)
 function vCalPlan() {
   const P = calEngine();
-  let h = `<div class="qa"><div class="qh"><b>Esercizi</b>${infoBtn("calr")}</div>${infoTxt("calr", "Ogni esercizio ha il suo livello. 2 serie al numero del livello, 2:00 di recupero. Chiuse entrambe: livello +1 (+1 ripetizione o +2 s). Nessuna arriva all'obiettivo del livello prima: −1. Altrimenti ritenti. Pausa di 7+ giorni: −2. Ogni 10 livelli gradino più difficile e medaglia. La serie finisce quando la schiena bassa si stacca da terra, se trattieni il fiato o se dai slancio.")}
+  let h = `<div class="qa"><div class="qh"><b>Esercizi</b>${infoBtn("calr")}</div>${infoTxt("calr", "Ogni esercizio ha il suo livello. 2 serie al numero del livello, 2:00 di recupero. Chiuse entrambe: livello +1 (+1 ripetizione o +2 s). Nessuna arriva all'obiettivo del livello prima: −1. Altrimenti ritenti. Pausa di 7+ giorni: −2. Ogni 10 livelli gradino più difficile e medaglia. Plank: nessun obiettivo, il primo è il livello 1 e ogni 5 s in più sul tuo record sono +1; non si scende mai, medaglia ogni 10 livelli. La serie finisce quando la schiena bassa si stacca da terra, se trattieni il fiato o se dai slancio.")}
     ${CAL_EX.map(x => calExRow(x, P.st[x.id], P)).join("")}
-    <div class="cx"><div class="cx-r cx-free"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5"/></svg></div><div class="cx-t"><b>Plank</b><span>Finché tieni</span></div><div class="cx-v">${plankBest() ? `<b class="num">${secTxt(plankBest())}</b><span class="cx-rec">record</span>` : ""}</div></div></div>`;
+    ${(() => { const K = plankEngine(); return `<div class="cx"><div class="cx-r">${calSegRing(K.lv || 1, 52, 5)}<b class="num">${K.lv || "–"}</b></div><div class="cx-t"><b>Plank</b><span>Finché tieni</span></div><div class="cx-v">${K.lv ? `<b class="num">${secTxt(K.rec)}</b>` : ""}<span class="cx-m">${plankMedals(K.lv).map(m => medalSvg(m.c, 14, m.on)).join("")}</span></div></div>`; })()}</div>`;
   if (P.state === "live") h += `<button class="pu-cta cl" data-act="calresume">${ICONS.arrow}<span>Riprendi</span></button><button class="cl-skip" data-act="calcancel">Annulla seduta</button>`;
   else if (P.state === "calib") h += `<button class="pu-cta cl" data-act="calcalib">${ICONS.plus}<span>Inizia la calibrazione</span></button>`;
   else if (P.state === "todo") h += `<button class="pu-cta cl" data-act="calstart">${ICONS.plus}<span>Inizia</span></button>`;
@@ -1826,7 +1835,7 @@ function vCalHist() {
   return `<div class="list">${P.logs.slice().reverse().map(l => { const r = P.byDay[dayKey(l.t)];
     return `<div class="cl-h"><div class="cl-hd"><b>${dfmt(l.t, { weekday: "short", day: "numeric", month: "short" })}</b><button class="ib" data-act="caldel" data-id="${l.id}" aria-label="Elimina">✕</button></div>
       ${CAL_EX.map(x => { const s = l.ex[x.id], rr = r && r.res[x.id]; return s && s.length ? `<div class="cl-hr"><span>${x.n}</span><em>liv. ${rr ? rr.lv : "–"}</em><b class="num">${s.map(v => calUnit(x, v)).join(" + ")}</b><i class="${rr && rr.pass ? "ok" : ""}">${rr ? (rr.pass ? "✓" : rr.down ? "↓" : "↺") : ""}</i></div>` : `<div class="cl-hr dim"><span>${x.n}</span><em></em><b>saltato</b><i></i></div>`; }).join("")}
-      ${l.ex.plank && l.ex.plank.length ? `<div class="cl-hr"><span>Plank</span><em></em><b class="num">${l.ex.plank.map(secTxt).join(" + ")}</b><i></i></div>` : (l.skip || []).includes("plank") ? `<div class="cl-hr dim"><span>Plank</span><em></em><b>saltato</b><i></i></div>` : ""}</div>`; }).join("")}</div>`;
+      ${l.ex.plank && l.ex.plank.length ? `<div class="cl-hr"><span>Plank</span><em>liv. ${plankEngine().by[l.id].lv}</em><b class="num">${l.ex.plank.map(secTxt).join(" + ")}</b><i></i></div>` : (l.skip || []).includes("plank") ? `<div class="cl-hr dim"><span>Plank</span><em></em><b>saltato</b><i></i></div>` : ""}</div>`; }).join("")}</div>`;
 }
 function vCalProg() {
   const P = calEngine(); let h = "";
@@ -1835,7 +1844,7 @@ function vCalProg() {
       <div class="small" style="margin-top:2px">Livello ${E.cur} · ${x.bands[calBand(x, E.cur)][0]} · più alto ${E.best}</div>
       ${lineChart(E.hist.map(p => ({ y: p.lv, l: dshort(p.t) })), "", v => "liv. " + fmt(v, 0))}</div>`; }
   const pl = plankLogs();
-  if (pl.length) h += `<div class="qa" style="--accent:${CAL}"><div class="qh"><b>Plank</b></div><div class="small" style="margin-top:2px">Record ${secTxt(plankBest())}</div>
+  if (pl.length) h += `<div class="qa" style="--accent:${CAL}"><div class="qh"><b>Plank</b><span class="cx-m">${plankMedals(plankEngine().lv).map(m => medalSvg(m.c, 18, m.on)).join("")}</span></div><div class="small" style="margin-top:2px">Livello ${plankEngine().lv} · record ${secTxt(plankEngine().rec)}</div>
       ${lineChart(pl.map(l => ({ y: Math.max(...l.ex.plank), l: dshort(l.t) })), "", v => secTxt(Math.round(v)))}</div>`;
   const T = [...(S.calis.calib ? [{ t: S.calis.calib.t, v: S.calis.calib.max, k: "Calibrazione" }] : []), ...(S.calis.tests || []).map(x => ({ t: x.t, v: x.v, k: "Test" }))];
   h += `<div class="qa"><div class="qh"><b>Test</b>${infoBtn("calt")}</div>${infoTxt("calt", "Ogni 4 settimane una serie al massimo per esercizio, al gradino del momento, più le alzate a gambe tese. Non cambia i livelli: serve a vedere i progressi.")}
@@ -1933,13 +1942,15 @@ function calFinish() {
       <div class="cl-sum">${CAL_EX.map(x => `<div><span>${x.n}</span><em>calibrazione ${calUnit(x, S.calis.calib.max[x.id])}</em><b class="num">${v[x.id] !== undefined ? calUnit(x, v[x.id]) : "–"}</b></div>`).join("")}<div><span>Alzate a gambe tese</span><em></em><b class="num">${v.raise ?? "–"}</b></div></div>
       <button class="pu-cta cl" data-act="close">Chiudi</button>`);
   } else {
-    const pb0 = plankBest(), ex = {}; CAL_ALL.forEach(x => { if (c.res[x.id] && c.res[x.id].length) ex[x.id] = c.res[x.id].filter(v => v !== undefined); });
+    const ex = {}; CAL_ALL.forEach(x => { if (c.res[x.id] && c.res[x.id].length) ex[x.id] = c.res[x.id].filter(v => v !== undefined); });
     S.calis.logs.push({ id: uid(), t: Date.now(), ex, skip: c.skip.slice() }); S.calis.cur = null; save();
     const P = calEngine(), r = P.today;
     openSheet(`<div class="shead"><h2>Fatto!</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
       <div class="cl-sum">${CAL_EX.map(x => { const rr = r && r.res[x.id], E = P.st[x.id], b0 = rr ? rr.band : 0, b1 = calBand(x, E.lv), med = rr && rr.pass && b1 > b0;
         return `<div class="${rr && rr.pass ? "ok" : ""}"><span>${x.n}</span><em>${rr ? (rr.pass ? `liv. ${rr.lv} → ${rr.lv + 1}` : rr.down ? `liv. ${rr.lv} → ${rr.lv - 1}` : `liv. ${rr.lv} · ritenta`) : "saltato"}</em><b class="num">${rr ? (ex[x.id] || []).map(v => calUnit(x, v)).join(" + ") : "–"}</b>${med ? `<i class="cl-med">${medalSvg(calMedals(x, E.best)[b1 - 1].c, 22)} ${x.bands[b1][0]}</i>` : ""}</div>`; }).join("")}
-        <div class="${ex.plank && pb0 && Math.max(...ex.plank) > pb0 ? "ok" : ""}"><span>Plank</span><em>${!ex.plank ? "saltato" : pb0 && Math.max(...ex.plank) > pb0 ? "nuovo record" : pb0 ? `record ${secTxt(pb0)}` : ""}</em><b class="num">${ex.plank ? ex.plank.map(secTxt).join(" + ") : "–"}</b></div></div>
+        ${(() => { const K = plankEngine(), k = K.by[S.calis.logs[S.calis.logs.length - 1].id]; if (!ex.plank) return `<div><span>Plank</span><em>saltato</em><b>–</b></div>`;
+          const up = k.lv > k.from, m = plankMedals(k.lv).filter((q, n) => q.on && k.from < (n + 1) * 10 + 1).pop();
+          return `<div class="${up ? "ok" : ""}"><span>Plank</span><em>${up ? `liv. ${k.from} → ${k.lv}` : `liv. ${k.lv}`}</em><b class="num">${ex.plank.map(secTxt).join(" + ")}</b>${m ? `<i class="cl-med">${medalSvg(m.c, 22)} ${m.n}</i>` : ""}</div>`; })()}</div>
       <button class="pu-cta cl" data-act="close">Chiudi</button>`);
   }
   render();
@@ -1952,7 +1963,7 @@ function calStrengthEx(end, weeks) {
     const L = x.free ? plankLogs().filter(l => l.t < end) : P.logs.filter(l => l.t < end && P.byDay[dayKey(l.t)] && P.byDay[dayKey(l.t)].res[x.id]);
     if (!L.length) continue;
     const e = { id: "__cal_" + x.id, name: x.n, primary: "Addominali", virtual: true, archived: false, kgStep: 1, repMin: 1, repMax: 999 };
-    const ses = L.map(l => { const r = x.free ? { lv: Math.max(...l.ex.plank) / 3 } : P.byDay[dayKey(l.t)].res[x.id]; return { t: l.t, logs: [{ kg: 1, reps: 1, t: l.t }], best: Math.pow(1.025, r.lv + (r.pass ? 1 : 0)), maxKg: 1 }; });
+    const ses = L.map(l => { const r = x.free ? { lv: Math.max(...l.ex.plank) / PLANK_STEP } : P.byDay[dayKey(l.t)].res[x.id]; return { t: l.t, logs: [{ kg: 1, reps: 1, t: l.t }], best: Math.pow(1.025, r.lv + (r.pass ? 1 : 0)), maxKg: 1 }; });
     const v = [], w4 = [], n = [], perW = weeks.map(w => L.filter(l => l.t >= w && l.t < weekEnd(w)).reduce((a, l) => a + (l.ex[x.id] || []).length, 0));
     let j = 0;
     weeks.forEach((w, i) => { while (j < ses.length && ses[j].t < weekEnd(w)) j++; n.push(j); v.push(j >= 3 ? Math.max(...ses.slice(j - 3, j).map(s => s.best)) : null); w4.push(perW.slice(Math.max(0, i - 3), i + 1).reduce((a, b) => a + b, 0)); });
@@ -2009,7 +2020,7 @@ function vHome() {
       <div class="pj-foot">${nr}</div></div>
     <div class="pjc cl" data-act="goproj" data-p="cal"><div class="pj-head"><span class="pj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M8 4v4l4 3 4-3V4"/><circle cx="12" cy="13.5" r="1.8"/><path d="M12 15.5V20M9 21l3-3 3 3"/></svg></span><span class="pj-k">Volume</span></div><div class="pj-t">Calisthenics <span class="tp">Project</span></div>
       ${(() => { const CP = calEngine(), n = calWeekN(ws); return `<div class="pj-big"><b class="num">${n}</b><span>/ ${S.calis.goal} sedute</span></div><div class="bar"><i style="width:${Math.min(100, n / S.calis.goal * 100)}%"></i></div>
-      <div class="pj-foot"><span class="pj-chip"><span>${CP.state === "calib" ? "Calibrazione" : CP.state === "done" ? "Oggi fatta ✓" : CP.state === "rest" ? "Oggi riposo" : CP.state === "live" ? "In corso" : CP.state === "calibdone" ? "Da domani" : "Da fare oggi"}</span></span>${CP.st.hollow.base !== null ? `<span class="pj-chip"><span>Livelli <b class="num">${CAL_EX.map(x => CP.st[x.id].cur).join(" · ")}</b></span></span>` : ""}</div>`; })()}</div>
+      <div class="pj-foot"><span class="pj-chip"><span>${CP.state === "calib" ? "Calibrazione" : CP.state === "done" ? "Oggi fatta ✓" : CP.state === "rest" ? "Oggi riposo" : CP.state === "live" ? "In corso" : CP.state === "calibdone" ? "Da domani" : "Da fare oggi"}</span></span>${CP.st.hollow.base !== null ? `<span class="pj-chip"><span>Livelli <b class="num">${[...CAL_EX.map(x => CP.st[x.id].cur), plankEngine().lv || "–"].join(" · ")}</b></span></span>` : ""}</div>`; })()}</div>
   </div><div class="pj-dots" id="pjDots"><i class="on"></i><i></i><i></i></div></div>`;
   h += pushupCardHtml();
   h += strengthCardHtml();
