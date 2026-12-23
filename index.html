@@ -598,6 +598,8 @@ button.qa{display:flex;width:100%;text-align:left}.ana-lv{align-items:center;gap
 .km-avg{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(245,245,247,.35);pointer-events:none}
 .km-lab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:6px}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pu-res{margin-bottom:14px}
+.cl-meds{display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0 4px}.cl-meds span{display:flex;flex-direction:column;align-items:center;gap:2px}.cl-meds em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
 .cl-wk{display:grid;grid-template-columns:repeat(8,1fr);gap:10px 0;justify-items:center}.cl-wk span:nth-child(5){grid-column:2/span 2}.cl-wk span{grid-column:span 2;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--faint)}
 .cl-wk i{width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.05);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;color:var(--muted)}.cl-wk .zz i{font-size:11px}
 .cl-wk .on i{background:#FF6FAE;color:#0A0A0B}.cl-wk .now{color:var(--text)}.cl-wk .now i{box-shadow:0 0 0 2px #0A0A0B,0 0 0 3.5px #FF6FAE}
@@ -847,7 +849,7 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "5.6";
+const APP_VERSION = "5.8";
 // Macro-zone del corpo (davanti, dietro, gambe, core) e, dentro, i gruppi in ordine dall'alto: braccia → spalle → tronco.
 const BODY = [
   ["Davanti", [["Braccia", ["Bicipiti", "Brachiale"]], ["Spalle", ["Deltoide anteriore", "Deltoide laterale"]], ["Petto", ["Petto"]]]],
@@ -1535,8 +1537,8 @@ const prevDay = d => dayStart(d - 12 * 3600e3);
 const dDiff = (a, b) => Math.round((dayStart(b) - dayStart(a)) / DAY);
 const PU_TIT = ["Principiante", "Mediamente allenato", "Allenato", "Molto allenato", "Élite"];
 const PU_MET = [["Bronzo", "#D9935F"], ["Argento", "#C9CFD8"], ["Oro", "#F4C542"], ["Platino", "#8EE3DA"], ["Diamante", "#8FC8FF"]];
-const puTitle = lv => lv >= 100 ? "PRO" : PU_TIT[Math.floor((lv - 1) / 20)] + (Math.floor((lv - 1) / 10) % 2 ? " II" : " I");
-const puMedals = best => Array.from({ length: 10 }, (_, k) => ({ k, at: k < 9 ? (k + 1) * 10 + 1 : 100, on: best >= (k < 9 ? (k + 1) * 10 + 1 : 100), c: k < 9 ? PU_MET[Math.floor(k / 2)][1] : PU, n: k < 9 ? PU_MET[Math.floor(k / 2)][0] + (k % 2 ? " II" : " I") : "PRO", t: k < 9 ? puTitle((k + 1) * 10 + 1) : "PRO" }));
+const puTitle = lv => lv >= 100 ? "PRO" : PU_TIT[Math.floor(lv / 20)] + (Math.floor(lv / 10) % 2 ? " II" : " I");
+const puMedals = best => Array.from({ length: 10 }, (_, k) => ({ k, at: (k + 1) * 10, on: best >= (k + 1) * 10, c: k < 9 ? PU_MET[Math.floor(k / 2)][1] : PU, n: k < 9 ? PU_MET[Math.floor(k / 2)][0] + (k % 2 ? " II" : " I") : "PRO", t: puTitle((k + 1) * 10) }));
 function puEngine() {
   const P = S.pushup, logs = P.logs.slice().sort((a, b) => a.t - b.t), res = [], byDay = {};
   const base = P.calib ? P.calib.base : null;
@@ -1574,7 +1576,7 @@ function puEngine() {
 }
 // anello a 10 tacche: livelli fatti verso la prossima medaglia
 function puSegRing(lv, size, w, full, col = PU) {
-  const r = (size - w) / 2, C = 2 * Math.PI * r, p = full ? 1 : ((lv - 1) % 10) / 10, len = C * p;
+  const r = (size - w) / 2, C = 2 * Math.PI * r, p = full ? 1 : lv < 10 ? (lv - 1) / 9 : (lv % 10) / 10, len = C * p;
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#26262B" stroke-width="${w}"/>${len > 0 ? `<circle class="ringfg" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" style="--len:${len.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>` : ""}</svg>`;
 }
 const medalSvg = (c, s = 22, on = true) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h3l1 5-3 1zM16 2h-3l-1 5 3 1z" fill="${on ? c : "#2A2A30"}" opacity="${on ? .55 : 1}"/><circle cx="12" cy="15" r="7" fill="${on ? c : "none"}" stroke="${on ? c : "#34343B"}" stroke-width="1.6"/>${on ? `<path d="M12 11.6l1.05 2.13 2.35.34-1.7 1.66.4 2.34L12 17l-2.1 1.1.4-2.34-1.7-1.66 2.35-.34z" fill="#0A0A0B" opacity=".55"/>` : ""}</svg>`;
@@ -1589,7 +1591,7 @@ function pushupCardHtml() {
   else if (P.state === "rest") { lv = `<b class="zz">Zz</b>`; big = "Riposo"; sub = P.why === "chest" ? "ieri petto" : P.why === "low" ? "ieri molto sotto" : "scelto da te"; }
   else if (P.state === "done") { const r = P.today; lv = `<b class="num ${r.pass ? "ok" : ""}">${r.pass ? "✓" : r.down ? "↓" : "↺"}</b>`; big = r.s.join("<small>+</small>"); sub = r.pass ? `domani livello ${P.next}` : "domani ritenti"; }
   else { lv = `<b class="num">${P.lv}</b>`; big = puPair(P.T); sub = "oggi"; go = `<button class="pu-zz2" data-act="purest" aria-label="Oggi riposo">Zz</button><button class="pu-go2" data-act="puopen" aria-label="Registra">${ICONS.plus}</button>`; }
-  const L = P.state === "done" ? P.next : P.lv, full = P.state === "done" && P.today.pass && (P.next - 1) % 10 === 0;
+  const L = P.state === "done" ? P.next : P.lv, full = P.state === "done" && P.today.pass && P.next % 10 === 0;
   return `<div class="pu-card2" data-act="pushup"><div class="pu2-r">${puSegRing(L, 78, 6, full)}${lv}</div>
     <div class="pu2-t"><span class="pu2-k">Sfida push-up</span><b class="pu2-big num">${big}</b><span class="pu2-s">${sub}</span></div>${go}</div>`;
 }
@@ -1675,7 +1677,7 @@ function puRing(p, size, w) {
 function puResultHtml(P, medal) {
   const r = P.today;
   return `<div class="shead"><h2>${r.pass ? "Livello superato!" : r.down ? "Giù di un livello" : "Domani ritenti"}</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
-    <div class="pu-res"><div class="pu-big">${puSegRing(P.next, 170, 11, r.pass && (P.next - 1) % 10 === 0)}<div class="c"><span>livello</span><b class="num">${P.next}</b><em class="num">${P.nextT} + ${P.nextT}</em></div></div>
+    <div class="pu-res"><div class="pu-big">${puSegRing(P.next, 170, 11, r.pass && P.next % 10 === 0)}<div class="c"><span>livello</span><b class="num">${P.next}</b><em class="num">${P.nextT} + ${P.nextT}</em></div></div>
     ${medal ? `<div class="pu-medal">${medalSvg(medal.c, 44)}<div><span>Nuova medaglia</span><b>${medal.t}</b></div></div>` : ""}
     <div class="pu-sets">${r.s.map((v, i) => `<div class="${v >= r.T ? "ok" : "ko"}"><span>Serie ${i + 1}</span><b class="num">${v}<small> / ${r.T}</small></b></div>`).join("")}</div>
     ${r.low ? `<div class="pu-next">Domani riposo</div>` : ""}</div>
@@ -1740,14 +1742,18 @@ const PLANK_STEP = 5;
 function plankEngine() {
   const L = plankLogs(), by = {}; if (!L.length) return { lv: null, rec: 0, by };
   const base = Math.max(...L[0].ex.plank); let rec = 0, lv = 1;
-  for (const l of L) { const from = lv; rec = Math.max(rec, ...l.ex.plank); lv = 1 + Math.max(0, Math.floor((rec - base) / PLANK_STEP)); by[l.id] = { from, lv }; }
+  for (const l of L) { const from = lv; rec = Math.max(rec, ...l.ex.plank); lv = Math.min(100, 1 + Math.max(0, Math.floor((rec - base) / PLANK_STEP))); by[l.id] = { from, lv }; }
   return { lv, rec, base, by };
 }
-const plankMedals = lv => PU_MET.map((m, i) => ({ on: (lv || 0) >= (i + 1) * 10 + 1, c: m[1], n: m[0] }));
+const CROWN = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="${CAL}" stroke="${CAL}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const calMedIcon = (m, s) => m.k === 9 ? CROWN(s) : medalSvg(m.c, s);
+const calMedsWon = lv => puMedals(lv || 0).filter(m => m.on);
+const calMedNew = (from, to) => calMedsWon(to).filter(m => from < m.at).pop();
+const calMedRow = lv => { const w = calMedsWon(lv); return w.length ? `<div class="cl-meds">${w.map(m => `<span>${calMedIcon(m, 34)}<em class="num">${m.at}</em></span>`).join("")}</div>` : ""; };
 const calEx = id => CAL_ALL.find(x => x.id === id);
-const calBand = (x, lv) => Math.min(Math.floor((lv - 1) / 10), x.bands.length - 1);
+const calBand = (x, lv) => Math.min(Math.floor(lv / 10), x.bands.length - 1);
 function calTarget(x, lv, base) {
-  const b = calBand(x, lv), st = b * 10 + 1, v0 = b === 0 ? base : x.bands[b][1];
+  const b = calBand(x, lv), st = b * 10 || 1, v0 = b === 0 ? base : x.bands[b][1];
   return Math.max(1, v0 + x.inc * (lv - st));
 }
 const calUnit = (x, v) => x.u === "s" ? `${v} s` : `${v}`;
@@ -1763,8 +1769,8 @@ function calEngine() {
       const s = l.ex[x.id], E = st[x.id]; if (!s || !s.length || E.base === null) continue;
       const T = calTarget(x, E.lv, E.base), pass = s.length >= 2 && s.every(v => v >= T);
       const down = !pass && E.lv > 1 && s.every(v => v < calTarget(x, E.lv - 1, E.base));
-      r.res[x.id] = { lv: E.lv, T, pass, down, band: calBand(x, E.lv) };
-      if (pass) E.lv++; else if (down) E.lv--;
+      r.res[x.id] = { lv: E.lv, T, pass, down, band: calBand(x, E.lv), best0: E.best };
+      if (pass) E.lv = Math.min(100, E.lv + 1); else if (down) E.lv--;
       E.best = Math.max(E.best, E.lv); E.hist.push({ t: l.t, lv: E.lv });
     }
     byDay[dayKey(l.t)] = r; prev = l.t;
@@ -1783,15 +1789,14 @@ function calEngine() {
 }
 const calWeekPct = ws => Math.min(100, new Set(S.calis.logs.filter(l => l.t >= ws && l.t < weekEnd(ws)).map(l => dayKey(l.t))).size / (S.calis.goal || 5) * 100);
 const calWeekN = ws => new Set(S.calis.logs.filter(l => l.t >= ws && l.t < weekEnd(ws)).map(l => dayKey(l.t))).size;
-function calSegRing(lv, size, w, full) { return puSegRing(lv, size, w, full, CAL); }
+function calSegRing(lv, size, w, full) { return puSegRing(lv, size, w, full || lv >= 100, CAL); }
 const CAL_IC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M8 4v4l4 3 4-3V4"/><circle cx="12" cy="13.5" r="1.8"/><path d="M12 15.5V20M9 21l3-3 3 3"/></svg>`;
-function calMedals(x, best) { return x.bands.slice(1).map((b, i) => ({ on: best >= (i + 1) * 10 + 1, c: PU_MET[Math.min(i, PU_MET.length - 1)][1], n: b[0] })); }
 function calExRow(x, E, P) {
   const r = P.today && P.today.res[x.id], lv = r ? (r.pass ? r.lv + 1 : r.down ? r.lv - 1 : r.lv) : E.cur;
-  const b = calBand(x, lv), meds = calMedals(x, E.best);
+  const b = calBand(x, lv);
   return `<div class="cx"><div class="cx-r">${calSegRing(lv, 52, 5)}<b class="num">${E.base === null ? "?" : lv}</b></div>
     <div class="cx-t"><b>${x.n}</b><span>${x.bands[b][0]}</span></div>
-    <div class="cx-v">${E.base === null ? "" : r ? `<b class="num ${r.pass ? "ok" : ""}">${r.pass ? "✓" : r.down ? "↓" : "↺"}</b>` : `<b class="num">2 × ${calUnit(x, E.T)}</b>`}<span class="cx-m">${meds.map(m => medalSvg(m.c, 14, m.on)).join("")}</span></div></div>`;
+    <div class="cx-v">${E.base === null ? "" : r ? `<b class="num ${r.pass ? "ok" : ""}">${r.pass ? "✓" : r.down ? "↓" : "↺"}</b>` : `<b class="num">2 × ${calUnit(x, E.T)}</b>`}</div></div>`;
 }
 let calTab = "root";
 function vCal() { return ({ root: vCalRoot, plan: vCalPlan, hist: vCalHist, prog: vCalProg })[calTab](); }
@@ -1818,9 +1823,9 @@ function vCalRoot() {
 // panoramica (si apre dall'isola di registrazione, come i Livelli del Running)
 function vCalPlan() {
   const P = calEngine();
-  let h = `<div class="qa"><div class="qh"><b>Esercizi</b>${infoBtn("calr")}</div>${infoTxt("calr", "Ogni esercizio ha il suo livello. 2 serie al numero del livello, 2:00 di recupero. Chiuse entrambe: livello +1 (+1 ripetizione o +2 s). Nessuna arriva all'obiettivo del livello prima: −1. Altrimenti ritenti. Pausa di 7+ giorni: −2. Ogni 10 livelli gradino più difficile e medaglia. Plank: nessun obiettivo, il primo è il livello 1 e ogni 5 s in più sul tuo record sono +1; non si scende mai, medaglia ogni 10 livelli. La serie finisce quando la schiena bassa si stacca da terra, se trattieni il fiato o se dai slancio.")}
+  let h = `<div class="qa"><div class="qh"><b>Esercizi</b>${infoBtn("calr")}</div>${infoTxt("calr", "Ogni esercizio ha il suo livello. 2 serie al numero del livello, 2:00 di recupero. Chiuse entrambe: livello +1 (+1 ripetizione o +2 s). Nessuna arriva all'obiettivo del livello prima: −1. Altrimenti ritenti. Pausa di 7+ giorni: −2. 100 livelli, una medaglia ogni 10: le trovi in Progressi. Ai livelli 10 e 20 (hollow anche 30) l'esercizio diventa più difficile. Plank: nessun obiettivo, il primo è il livello 1 e ogni 5 s in più sul tuo record sono +1; non si scende mai. La serie finisce quando la schiena bassa si stacca da terra, se trattieni il fiato o se dai slancio.")}
     ${CAL_EX.map(x => calExRow(x, P.st[x.id], P)).join("")}
-    ${(() => { const K = plankEngine(); return `<div class="cx"><div class="cx-r">${calSegRing(K.lv || 1, 52, 5)}<b class="num">${K.lv || "–"}</b></div><div class="cx-t"><b>Plank</b><span>Finché tieni</span></div><div class="cx-v">${K.lv ? `<b class="num">${secTxt(K.rec)}</b>` : ""}<span class="cx-m">${plankMedals(K.lv).map(m => medalSvg(m.c, 14, m.on)).join("")}</span></div></div>`; })()}</div>`;
+    ${(() => { const K = plankEngine(); return `<div class="cx"><div class="cx-r">${calSegRing(K.lv || 1, 52, 5)}<b class="num">${K.lv || "–"}</b></div><div class="cx-t"><b>Plank</b><span>Finché tieni</span></div><div class="cx-v">${K.lv ? `<b class="num">${secTxt(K.rec)}</b>` : ""}</div></div>`; })()}</div>`;
   if (P.state === "live") h += `<button class="pu-cta cl" data-act="calresume">${ICONS.arrow}<span>Riprendi</span></button><button class="cl-skip" data-act="calcancel">Annulla seduta</button>`;
   else if (P.state === "calib") h += `<button class="pu-cta cl" data-act="calcalib">${ICONS.plus}<span>Inizia la calibrazione</span></button>`;
   else if (P.state === "todo") h += `<button class="pu-cta cl" data-act="calstart">${ICONS.plus}<span>Inizia</span></button>`;
@@ -1840,11 +1845,11 @@ function vCalHist() {
 function vCalProg() {
   const P = calEngine(); let h = "";
   for (const x of CAL_EX) { const E = P.st[x.id];
-    h += `<div class="qa" style="--accent:${CAL}"><div class="qh"><b>${x.n}</b><span class="cx-m">${calMedals(x, E.best).map(m => medalSvg(m.c, 18, m.on)).join("")}</span></div>
-      <div class="small" style="margin-top:2px">Livello ${E.cur} · ${x.bands[calBand(x, E.cur)][0]} · più alto ${E.best}</div>
+    h += `<div class="qa" style="--accent:${CAL}"><div class="qh"><b>${x.n}</b></div>
+      <div class="small" style="margin-top:2px">Livello ${E.cur} · ${x.bands[calBand(x, E.cur)][0]} · più alto ${E.best}</div>${calMedRow(E.best)}
       ${lineChart(E.hist.map(p => ({ y: p.lv, l: dshort(p.t) })), "", v => "liv. " + fmt(v, 0))}</div>`; }
   const pl = plankLogs();
-  if (pl.length) h += `<div class="qa" style="--accent:${CAL}"><div class="qh"><b>Plank</b><span class="cx-m">${plankMedals(plankEngine().lv).map(m => medalSvg(m.c, 18, m.on)).join("")}</span></div><div class="small" style="margin-top:2px">Livello ${plankEngine().lv} · record ${secTxt(plankEngine().rec)}</div>
+  if (pl.length) h += `<div class="qa" style="--accent:${CAL}"><div class="qh"><b>Plank</b></div><div class="small" style="margin-top:2px">Livello ${plankEngine().lv} · record ${secTxt(plankEngine().rec)}</div>${calMedRow(plankEngine().lv)}
       ${lineChart(pl.map(l => ({ y: Math.max(...l.ex.plank), l: dshort(l.t) })), "", v => secTxt(Math.round(v)))}</div>`;
   const T = [...(S.calis.calib ? [{ t: S.calis.calib.t, v: S.calis.calib.max, k: "Calibrazione" }] : []), ...(S.calis.tests || []).map(x => ({ t: x.t, v: x.v, k: "Test" }))];
   h += `<div class="qa"><div class="qh"><b>Test</b>${infoBtn("calt")}</div>${infoTxt("calt", "Ogni 4 settimane una serie al massimo per esercizio, al gradino del momento, più le alzate a gambe tese. Non cambia i livelli: serve a vedere i progressi.")}
@@ -1946,11 +1951,11 @@ function calFinish() {
     S.calis.logs.push({ id: uid(), t: Date.now(), ex, skip: c.skip.slice() }); S.calis.cur = null; save();
     const P = calEngine(), r = P.today;
     openSheet(`<div class="shead"><h2>Fatto!</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
-      <div class="cl-sum">${CAL_EX.map(x => { const rr = r && r.res[x.id], E = P.st[x.id], b0 = rr ? rr.band : 0, b1 = calBand(x, E.lv), med = rr && rr.pass && b1 > b0;
-        return `<div class="${rr && rr.pass ? "ok" : ""}"><span>${x.n}</span><em>${rr ? (rr.pass ? `liv. ${rr.lv} → ${rr.lv + 1}` : rr.down ? `liv. ${rr.lv} → ${rr.lv - 1}` : `liv. ${rr.lv} · ritenta`) : "saltato"}</em><b class="num">${rr ? (ex[x.id] || []).map(v => calUnit(x, v)).join(" + ") : "–"}</b>${med ? `<i class="cl-med">${medalSvg(calMedals(x, E.best)[b1 - 1].c, 22)} ${x.bands[b1][0]}</i>` : ""}</div>`; }).join("")}
+      <div class="cl-sum">${CAL_EX.map(x => { const rr = r && r.res[x.id], E = P.st[x.id], b0 = rr ? rr.band : 0, b1 = calBand(x, E.lv), med = rr && rr.pass ? calMedNew(rr.best0, E.lv) : null;
+        return `<div class="${rr && rr.pass ? "ok" : ""}"><span>${x.n}</span><em>${rr ? (rr.pass ? `liv. ${rr.lv} → ${rr.lv + 1}` : rr.down ? `liv. ${rr.lv} → ${rr.lv - 1}` : `liv. ${rr.lv} · ritenta`) : "saltato"}</em><b class="num">${rr ? (ex[x.id] || []).map(v => calUnit(x, v)).join(" + ") : "–"}</b>${med ? `<i class="cl-med">${calMedIcon(med, 22)} ${med.n}${b1 > b0 ? ` · ora ${x.bands[b1][0].toLowerCase()}` : ""}</i>` : ""}</div>`; }).join("")}
         ${(() => { const K = plankEngine(), k = K.by[S.calis.logs[S.calis.logs.length - 1].id]; if (!ex.plank) return `<div><span>Plank</span><em>saltato</em><b>–</b></div>`;
-          const up = k.lv > k.from, m = plankMedals(k.lv).filter((q, n) => q.on && k.from < (n + 1) * 10 + 1).pop();
-          return `<div class="${up ? "ok" : ""}"><span>Plank</span><em>${up ? `liv. ${k.from} → ${k.lv}` : `liv. ${k.lv}`}</em><b class="num">${ex.plank.map(secTxt).join(" + ")}</b>${m ? `<i class="cl-med">${medalSvg(m.c, 22)} ${m.n}</i>` : ""}</div>`; })()}</div>
+          const up = k.lv > k.from, m = calMedNew(k.from, k.lv);
+          return `<div class="${up ? "ok" : ""}"><span>Plank</span><em>${up ? `liv. ${k.from} → ${k.lv}` : `liv. ${k.lv}`}</em><b class="num">${ex.plank.map(secTxt).join(" + ")}</b>${m ? `<i class="cl-med">${calMedIcon(m, 22)} ${m.n}</i>` : ""}</div>`; })()}</div>
       <button class="pu-cta cl" data-act="close">Chiudi</button>`);
   }
   render();
