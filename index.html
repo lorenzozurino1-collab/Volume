@@ -558,6 +558,8 @@ button.runcard{display:block;width:100%;text-align:left}button.runcard:active{tr
 .cl-test{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;background:var(--card);border:1px solid rgba(255,111,174,.35);border-radius:20px;padding:12px 16px;margin-bottom:12px}.cl-test b{font-size:15.5px}.cl-test span{font-size:12.5px;color:var(--muted)}.cl-test svg{grid-column:2;grid-row:1/3;align-self:center;color:var(--faint)}
 .cx{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}.qa .cx:first-of-type{border-top:0}
 .cx-r{position:relative;width:52px;height:52px;flex:none;display:grid;place-items:center}.cx-r svg{position:absolute;inset:0}.cx-r b{font-size:19px;font-weight:800}
+.cx-r.cx-free svg{position:static}
+.cx-free{border-radius:26px;background:rgba(255,111,174,.1);color:#FF6FAE}.cx-rec{font-size:11px;color:var(--muted)}
 .cx-t{flex:1;display:flex;flex-direction:column;min-width:0}.cx-t b{font-size:16px}.cx-t span{font-size:12.5px;color:var(--muted)}
 .cx-v{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.cx-v b{font-size:17px;font-weight:800}.cx-v b.ok{color:#FF6FAE}.cx-m{display:flex;gap:2px}
 .cl-h{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin-bottom:8px}.cl-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}.cl-hd b{font-size:14.5px;text-transform:capitalize}
@@ -845,7 +847,7 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "5.2";
+const APP_VERSION = "5.3";
 // Macro-zone del corpo (davanti, dietro, gambe, core) e, dentro, i gruppi in ordine dall'alto: braccia → spalle → tronco.
 const BODY = [
   ["Davanti", [["Braccia", ["Bicipiti", "Brachiale"]], ["Spalle", ["Deltoide anteriore", "Deltoide laterale"]], ["Petto", ["Petto"]]]],
@@ -1728,7 +1730,13 @@ const CAL_EX = [
   { id: "lowers", n: "Leg lowers", u: "rip", inc: 1, bands: [["Ginocchia piegate", null], ["Una gamba tesa", 4], ["Gambe tese", 3]],
     how: "Sdraiato, gambe su. Abbassi piano i piedi verso terra e torni su. Schiena bassa sempre a terra, niente slancio." }
 ];
-const calEx = id => CAL_EX.find(x => x.id === id);
+// Plank: a tempo libero. Niente obiettivo, livelli o calibrazione: il tempo scorre e si ferma con Stop.
+const PLANK = { id: "plank", n: "Plank", u: "s", free: true, how: "Avambracci e punte dei piedi a terra, corpo dritto. Tocca Stop appena la schiena cede." };
+const CAL_ALL = [...CAL_EX, PLANK];
+const secTxt = v => v < 60 ? `${v} s` : mmss(v);
+const plankLogs = () => S.calis.logs.filter(l => l.ex.plank && l.ex.plank.length).sort((a, b) => a.t - b.t);
+const plankBest = () => Math.max(0, ...plankLogs().flatMap(l => l.ex.plank));
+const calEx = id => CAL_ALL.find(x => x.id === id);
 const calBand = (x, lv) => Math.min(Math.floor((lv - 1) / 10), x.bands.length - 1);
 function calTarget(x, lv, base) {
   const b = calBand(x, lv), st = b * 10 + 1, v0 = b === 0 ? base : x.bands[b][1];
@@ -1788,7 +1796,7 @@ function vCalRoot() {
   const T = x => P.st[x.id].T;
   if (P.state === "live") h += isle("In corso", "Riprendi", "", ICONS.arrow);
   else if (P.state === "calib") h += isle("Primo giorno", "Calibrazione", "Una serie al massimo per esercizio");
-  else if (P.state === "todo") h += `<div class="cl-row">${isle("Registra", "Inizia", CAL_EX.map(x => `${x.n} ${calUnit(x, T(x))}`).join(" · "))}${zz}</div>`;
+  else if (P.state === "todo") h += `<div class="cl-row">${isle("Registra", "Inizia", `${CAL_ALL.length} esercizi`)}${zz}</div>`;
   else if (P.state === "rest") h += `<div class="pu-info cl"><b>Riposo</b><span>Scelto da te</span><button data-act="calrest">Annulla</button></div>`;
   else if (P.state === "calibdone") h += `<div class="pu-info cl"><b>Calibrato</b><span>Si parte domani</span>${S.calis.logs.length ? "" : `<button data-act="calrecal">Rifai</button>`}</div>`;
   else h += `<div class="pu-info cl"><b>Fatta ✓</b><span>Ci vediamo domani</span><button data-act="caldeltoday">Elimina</button></div>`;
@@ -1802,7 +1810,8 @@ function vCalRoot() {
 function vCalPlan() {
   const P = calEngine();
   let h = `<div class="qa"><div class="qh"><b>Esercizi</b>${infoBtn("calr")}</div>${infoTxt("calr", "Ogni esercizio ha il suo livello. 2 serie al numero del livello, 2:00 di recupero. Chiuse entrambe: livello +1 (+1 ripetizione o +2 s). Nessuna arriva all'obiettivo del livello prima: −1. Altrimenti ritenti. Pausa di 7+ giorni: −2. Ogni 10 livelli gradino più difficile e medaglia. La serie finisce quando la schiena bassa si stacca da terra, se trattieni il fiato o se dai slancio.")}
-    ${CAL_EX.map(x => calExRow(x, P.st[x.id], P)).join("")}</div>`;
+    ${CAL_EX.map(x => calExRow(x, P.st[x.id], P)).join("")}
+    <div class="cx"><div class="cx-r cx-free"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5"/></svg></div><div class="cx-t"><b>Plank</b><span>Finché tieni</span></div><div class="cx-v">${plankBest() ? `<b class="num">${secTxt(plankBest())}</b><span class="cx-rec">record</span>` : ""}</div></div></div>`;
   if (P.state === "live") h += `<button class="pu-cta cl" data-act="calresume">${ICONS.arrow}<span>Riprendi</span></button><button class="cl-skip" data-act="calcancel">Annulla seduta</button>`;
   else if (P.state === "calib") h += `<button class="pu-cta cl" data-act="calcalib">${ICONS.plus}<span>Inizia la calibrazione</span></button>`;
   else if (P.state === "todo") h += `<button class="pu-cta cl" data-act="calstart">${ICONS.plus}<span>Inizia</span></button>`;
@@ -1816,7 +1825,8 @@ function vCalHist() {
   const P = calEngine(); if (!P.logs.length) return `<div class="empty">Qui vedrai tutte le sedute.</div>`;
   return `<div class="list">${P.logs.slice().reverse().map(l => { const r = P.byDay[dayKey(l.t)];
     return `<div class="cl-h"><div class="cl-hd"><b>${dfmt(l.t, { weekday: "short", day: "numeric", month: "short" })}</b><button class="ib" data-act="caldel" data-id="${l.id}" aria-label="Elimina">✕</button></div>
-      ${CAL_EX.map(x => { const s = l.ex[x.id], rr = r && r.res[x.id]; return s && s.length ? `<div class="cl-hr"><span>${x.n}</span><em>liv. ${rr ? rr.lv : "–"}</em><b class="num">${s.map(v => calUnit(x, v)).join(" + ")}</b><i class="${rr && rr.pass ? "ok" : ""}">${rr ? (rr.pass ? "✓" : rr.down ? "↓" : "↺") : ""}</i></div>` : `<div class="cl-hr dim"><span>${x.n}</span><em></em><b>saltato</b><i></i></div>`; }).join("")}</div>`; }).join("")}</div>`;
+      ${CAL_EX.map(x => { const s = l.ex[x.id], rr = r && r.res[x.id]; return s && s.length ? `<div class="cl-hr"><span>${x.n}</span><em>liv. ${rr ? rr.lv : "–"}</em><b class="num">${s.map(v => calUnit(x, v)).join(" + ")}</b><i class="${rr && rr.pass ? "ok" : ""}">${rr ? (rr.pass ? "✓" : rr.down ? "↓" : "↺") : ""}</i></div>` : `<div class="cl-hr dim"><span>${x.n}</span><em></em><b>saltato</b><i></i></div>`; }).join("")}
+      ${l.ex.plank && l.ex.plank.length ? `<div class="cl-hr"><span>Plank</span><em></em><b class="num">${l.ex.plank.map(secTxt).join(" + ")}</b><i></i></div>` : (l.skip || []).includes("plank") ? `<div class="cl-hr dim"><span>Plank</span><em></em><b>saltato</b><i></i></div>` : ""}</div>`; }).join("")}</div>`;
 }
 function vCalProg() {
   const P = calEngine(); let h = "";
@@ -1824,6 +1834,9 @@ function vCalProg() {
     h += `<div class="qa" style="--accent:${CAL}"><div class="qh"><b>${x.n}</b><span class="cx-m">${calMedals(x, E.best).map(m => medalSvg(m.c, 18, m.on)).join("")}</span></div>
       <div class="small" style="margin-top:2px">Livello ${E.cur} · ${x.bands[calBand(x, E.cur)][0]} · più alto ${E.best}</div>
       ${lineChart(E.hist.map(p => ({ y: p.lv, l: dshort(p.t) })), "", v => "liv. " + fmt(v, 0))}</div>`; }
+  const pl = plankLogs();
+  if (pl.length) h += `<div class="qa" style="--accent:${CAL}"><div class="qh"><b>Plank</b></div><div class="small" style="margin-top:2px">Record ${secTxt(plankBest())}</div>
+      ${lineChart(pl.map(l => ({ y: Math.max(...l.ex.plank), l: dshort(l.t) })), "", v => secTxt(Math.round(v)))}</div>`;
   const T = [...(S.calis.calib ? [{ t: S.calis.calib.t, v: S.calis.calib.max, k: "Calibrazione" }] : []), ...(S.calis.tests || []).map(x => ({ t: x.t, v: x.v, k: "Test" }))];
   h += `<div class="qa"><div class="qh"><b>Test</b>${infoBtn("calt")}</div>${infoTxt("calt", "Ogni 4 settimane una serie al massimo per esercizio, al gradino del momento, più le alzate a gambe tese. Non cambia i livelli: serve a vedere i progressi.")}
     ${T.length ? `<div class="pu-list">${T.slice().reverse().map(r => `<div><span>${dshort(r.t)} · ${r.k}</span><em></em><b class="num" style="grid-column:3/5;text-align:right">${CAL_EX.map(x => r.v[x.id] !== undefined ? calUnit(x, r.v[x.id]) : "–").join(" · ")}${r.v.raise !== undefined ? ` · ${r.v.raise} alz.` : ""}</b></div>`).join("")}</div>` : `<div class="small">Ancora nessun test.</div>`}</div>`;
@@ -1832,7 +1845,7 @@ function vCalProg() {
 /* ---------- seduta guidata (calibrazione, seduta, test) ---------- */
 let calTimer = null, calWake = null;
 function calSteps(mode) {
-  const ex = CAL_EX.map(x => x.id); if (mode === "test") ex.push("raise");
+  const ex = (mode === "session" ? CAL_ALL : CAL_EX).map(x => x.id); if (mode === "test") ex.push("raise");
   const steps = []; ex.forEach((id, i) => { const n = mode === "session" ? 2 : 1; for (let s = 0; s < n; s++) { steps.push({ id, s }); if (!(i === ex.length - 1 && s === n - 1)) steps.push({ rest: true }); } });
   return steps;
 }
@@ -1841,6 +1854,8 @@ function calBegin(mode) {
   S.calis.cur = { mode, i: 0, t0: Date.now(), res: {}, skip: [], tg: Object.fromEntries(CAL_EX.map(x => [x.id, P.st[x.id].T])), ph: "ready", v: 5 };
   save(); calWakeOn(); calOpen();
 }
+// se esci durante il plank, quella serie riparte da zero (altrimenti il tempo continuerebbe a contare)
+function calFreeReset() { const c = S.calis.cur; if (!c) return; const { x } = calStepInfo(c); if (x && x.free && c.ph !== "ready") { c.ph = "ready"; save(); } }
 function calWakeOn() { try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(w => calWake = w).catch(() => {}); } catch (e) {} try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {} }
 function calWakeOff() { try { calWake && calWake.release(); } catch (e) {} calWake = null; }
 function calStepInfo(c) {
@@ -1857,11 +1872,13 @@ function calSheetHtml() {
   if (stp.rest) { const left = Math.max(0, Math.ceil((c.end - Date.now()) / 1000)), nx = calStepInfo({ ...c, i: c.i + 1 });
     return head + `<div class="pu-timer">${calRingProg(left / CAL_REST, 210, 12)}<div class="c"><span>recupero</span><b class="num" id="calT">${mmss(left)}</b><em>poi ${nx.x ? nx.x.n : ""}</em></div></div>
       <div class="pu-tb"><button data-act="calplus">+15″</button><button data-act="calnext">Salta</button></div>`; }
-  const isMax = c.mode !== "session", T = isMax ? null : c.tg[x.id], band = x.bands ? x.bands[calBand(x, calEngine().st[x.id].cur)][0] : "";
-  const sub = c.mode === "calib" ? (x.bands ? x.bands[0][0] + " · al massimo" : "al massimo") : c.mode === "test" ? (band ? band + " · al massimo" : "al massimo") : `${band} · serie ${stp.s + 1} di 2`;
+  const isMax = c.mode !== "session" || x.free, T = isMax ? null : c.tg[x.id], band = x.bands ? x.bands[calBand(x, calEngine().st[x.id].cur)][0] : "";
+  const sub = c.mode === "calib" ? (x.bands ? x.bands[0][0] + " · al massimo" : "al massimo") : c.mode === "test" ? (band ? band + " · al massimo" : "al massimo") : `${x.free ? "" : band + " · "}serie ${stp.s + 1} di 2`;
   let body;
   if (x.u === "s") {
-    if (c.ph === "ready") body = `<div class="cl-big"><b class="num">${T ? T + " s" : "max"}</b><span>${T ? "obiettivo" : "finché la schiena resta a terra"}</span></div><button class="pu-cta cl" data-act="calgo">Via</button>`;
+    if (x.free && c.ph === "ready") body = `<div class="cl-big"><b class="num">0</b><span>Stop quando la schiena cede</span></div><button class="pu-cta cl" data-act="calgo">Via</button>`;
+    else if (x.free && c.ph === "hold") body = `<div class="pu-timer">${calRingProg(0, 210, 12)}<div class="c"><b class="num" id="calH">0</b></div></div><button class="pu-cta cl" data-act="calstop">Stop</button>`;
+    else if (c.ph === "ready") body = `<div class="cl-big"><b class="num">${T ? T + " s" : "max"}</b><span>${T ? "obiettivo" : "finché la schiena resta a terra"}</span></div><button class="pu-cta cl" data-act="calgo">Via</button>`;
     else if (c.ph === "count") body = `<div class="cl-big"><b class="num" id="calC">${Math.max(1, Math.ceil((c.go - Date.now()) / 1000))}</b><span>pronto</span></div>`;
     else body = `<div class="pu-timer">${calRingProg(T ? 0 : 1, 210, 12)}<div class="c"><span>${T ? "obiettivo " + T + " s" : "tieni"}</span><b class="num" id="calH">0</b></div></div><button class="pu-cta cl" data-act="calstop">Stop</button>`;
   } else body = `<div class="pu-inp"><span class="pu-k">${T ? "obiettivo " + T + (x.u === "per lato" ? " per lato" : "") : "quante ne fai bene"}</span><div class="pu-num"><button data-act="caldv" data-d="-1" aria-label="Meno">−</button><b class="num" id="calV">${c.v}</b><button data-act="caldv" data-d="1" aria-label="Più">+</button></div></div><button class="pu-cta cl" data-act="calsave">Salva</button>`;
@@ -1878,7 +1895,8 @@ function calTick() {
     const { stp, x } = calStepInfo(c); if (!stp) return;
     if (stp.rest) { const left = Math.ceil((c.end - Date.now()) / 1000); if (left <= 0) { beep(); calAdvance(); return; } const el = $("#calT"); if (el) el.textContent = mmss(left); calSetRing(left / CAL_REST); return; }
     if (c.ph === "count") { const l = Math.ceil((c.go - Date.now()) / 1000); if (l <= 0) { c.ph = "hold"; c.h0 = Date.now(); save(); openSheet(calSheetHtml(), true); return; } const el = $("#calC"); if (el) el.textContent = l; }
-    if (c.ph === "hold") { const sec = Math.floor((Date.now() - c.h0) / 1000), T = c.mode === "session" ? c.tg[x.id] : null; const el = $("#calH"); if (el) el.textContent = sec;
+    if (c.ph === "hold") { const sec = Math.floor((Date.now() - c.h0) / 1000), T = c.mode === "session" && !x.free ? c.tg[x.id] : null; const el = $("#calH"); if (el) el.textContent = x.free && sec >= 60 ? mmss(sec) : sec;
+      if (x.free) calSetRing((Date.now() - c.h0) / 60000 % 1);
       if (T) { calSetRing(sec / T); if (sec >= T) { beep(); calRecord(T); } } }
   }, 200);
 }
@@ -1915,12 +1933,13 @@ function calFinish() {
       <div class="cl-sum">${CAL_EX.map(x => `<div><span>${x.n}</span><em>calibrazione ${calUnit(x, S.calis.calib.max[x.id])}</em><b class="num">${v[x.id] !== undefined ? calUnit(x, v[x.id]) : "–"}</b></div>`).join("")}<div><span>Alzate a gambe tese</span><em></em><b class="num">${v.raise ?? "–"}</b></div></div>
       <button class="pu-cta cl" data-act="close">Chiudi</button>`);
   } else {
-    const ex = {}; CAL_EX.forEach(x => { if (c.res[x.id] && c.res[x.id].length) ex[x.id] = c.res[x.id].filter(v => v !== undefined); });
+    const pb0 = plankBest(), ex = {}; CAL_ALL.forEach(x => { if (c.res[x.id] && c.res[x.id].length) ex[x.id] = c.res[x.id].filter(v => v !== undefined); });
     S.calis.logs.push({ id: uid(), t: Date.now(), ex, skip: c.skip.slice() }); S.calis.cur = null; save();
     const P = calEngine(), r = P.today;
     openSheet(`<div class="shead"><h2>Fatto!</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
       <div class="cl-sum">${CAL_EX.map(x => { const rr = r && r.res[x.id], E = P.st[x.id], b0 = rr ? rr.band : 0, b1 = calBand(x, E.lv), med = rr && rr.pass && b1 > b0;
-        return `<div class="${rr && rr.pass ? "ok" : ""}"><span>${x.n}</span><em>${rr ? (rr.pass ? `liv. ${rr.lv} → ${rr.lv + 1}` : rr.down ? `liv. ${rr.lv} → ${rr.lv - 1}` : `liv. ${rr.lv} · ritenta`) : "saltato"}</em><b class="num">${rr ? (ex[x.id] || []).map(v => calUnit(x, v)).join(" + ") : "–"}</b>${med ? `<i class="cl-med">${medalSvg(calMedals(x, E.best)[b1 - 1].c, 22)} ${x.bands[b1][0]}</i>` : ""}</div>`; }).join("")}</div>
+        return `<div class="${rr && rr.pass ? "ok" : ""}"><span>${x.n}</span><em>${rr ? (rr.pass ? `liv. ${rr.lv} → ${rr.lv + 1}` : rr.down ? `liv. ${rr.lv} → ${rr.lv - 1}` : `liv. ${rr.lv} · ritenta`) : "saltato"}</em><b class="num">${rr ? (ex[x.id] || []).map(v => calUnit(x, v)).join(" + ") : "–"}</b>${med ? `<i class="cl-med">${medalSvg(calMedals(x, E.best)[b1 - 1].c, 22)} ${x.bands[b1][0]}</i>` : ""}</div>`; }).join("")}
+        <div class="${ex.plank && pb0 && Math.max(...ex.plank) > pb0 ? "ok" : ""}"><span>Plank</span><em>${!ex.plank ? "saltato" : pb0 && Math.max(...ex.plank) > pb0 ? "nuovo record" : pb0 ? `record ${secTxt(pb0)}` : ""}</em><b class="num">${ex.plank ? ex.plank.map(secTxt).join(" + ") : "–"}</b></div></div>
       <button class="pu-cta cl" data-act="close">Chiudi</button>`);
   }
   render();
@@ -1929,11 +1948,11 @@ function calFinish() {
 function calStrengthEx(end, weeks) {
   if (!S.calis.calib) return [];
   const P = calEngine(), out = [];
-  for (const x of CAL_EX) {
-    const L = P.logs.filter(l => l.t < end && P.byDay[dayKey(l.t)] && P.byDay[dayKey(l.t)].res[x.id]);
+  for (const x of CAL_ALL) {
+    const L = x.free ? plankLogs().filter(l => l.t < end) : P.logs.filter(l => l.t < end && P.byDay[dayKey(l.t)] && P.byDay[dayKey(l.t)].res[x.id]);
     if (!L.length) continue;
     const e = { id: "__cal_" + x.id, name: x.n, primary: "Addominali", virtual: true, archived: false, kgStep: 1, repMin: 1, repMax: 999 };
-    const ses = L.map(l => { const r = P.byDay[dayKey(l.t)].res[x.id]; return { t: l.t, logs: [{ kg: 1, reps: 1, t: l.t }], best: Math.pow(1.025, r.lv + (r.pass ? 1 : 0)), maxKg: 1 }; });
+    const ses = L.map(l => { const r = x.free ? { lv: Math.max(...l.ex.plank) / 3 } : P.byDay[dayKey(l.t)].res[x.id]; return { t: l.t, logs: [{ kg: 1, reps: 1, t: l.t }], best: Math.pow(1.025, r.lv + (r.pass ? 1 : 0)), maxKg: 1 }; });
     const v = [], w4 = [], n = [], perW = weeks.map(w => L.filter(l => l.t >= w && l.t < weekEnd(w)).reduce((a, l) => a + (l.ex[x.id] || []).length, 0));
     let j = 0;
     weeks.forEach((w, i) => { while (j < ses.length && ses[j].t < weekEnd(w)) j++; n.push(j); v.push(j >= 3 ? Math.max(...ses.slice(j - 3, j).map(s => s.best)) : null); w4.push(perW.slice(Math.max(0, i - 3), i + 1).reduce((a, b) => a + b, 0)); });
@@ -3179,8 +3198,8 @@ document.addEventListener("click", ev => {
     case "calcalib": calBegin("calib"); break;
     case "calstart": calBegin("session"); break;
     case "caltest": calBegin("test"); break;
-    case "calresume": calWakeOn(); calOpen(); break;
-    case "calquit": closeSheet(); render(); break;
+    case "calresume": calFreeReset(); calWakeOn(); calOpen(); break;
+    case "calquit": calFreeReset(); closeSheet(); render(); break;
     case "calgo": { const c = S.calis.cur; if (!c) break; c.ph = "count"; c.go = Date.now() + 5000; save(); openSheet(calSheetHtml(), true); calTick(); break; }
     case "calstop": { const c = S.calis.cur; if (!c || c.ph !== "hold") break; calRecord(Math.floor((Date.now() - c.h0) / 1000)); break; }
     case "caldv": { const c = S.calis.cur; if (!c) break; c.v = Math.max(0, Math.min(300, (c.v || 0) + +b.dataset.d)); const el = $("#calV"); if (el) el.textContent = c.v; break; }
