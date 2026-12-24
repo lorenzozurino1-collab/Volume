@@ -599,6 +599,11 @@ button.qa{display:flex;width:100%;text-align:left}.ana-lv{align-items:center;gap
 .km-lab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:6px}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .pu-res{margin-bottom:14px}
+.wx-day{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 16px 4px;margin-bottom:10px}
+.wx-h{display:flex;align-items:center;justify-content:space-between;min-height:32px;margin-bottom:4px}.wx-h b{font-size:14.5px}.wx-h b::first-letter{text-transform:uppercase}.wx-h button{font-size:13px;font-weight:600;color:var(--danger);background:var(--danger-soft);padding:7px 12px;border-radius:12px}
+.wx-day .setrow button{width:44px;height:40px;margin:-6px -8px -6px 0;display:grid;place-items:center;font-size:16px}
+.wx-undo{display:flex;align-items:center;justify-content:space-between;background:var(--card2);border-radius:18px;padding:8px 8px 8px 16px;margin-bottom:10px;font-size:14px}.wx-undo button{font-weight:700;color:var(--accent);padding:9px 14px}
+.wx-open{display:block;width:100%;padding:14px;font-size:14.5px;font-weight:600;color:var(--muted)}
 .cl-meds{display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0 4px}.cl-meds span{display:flex;flex-direction:column;align-items:center;gap:2px}.cl-meds em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
 .cl-wk{display:grid;grid-template-columns:repeat(8,1fr);gap:10px 0;justify-items:center}.cl-wk span:nth-child(5){grid-column:2/span 2}.cl-wk span{grid-column:span 2;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--faint)}
 .cl-wk i{width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.05);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;color:var(--muted)}.cl-wk .zz i{font-size:11px}
@@ -849,7 +854,7 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "5.8";
+const APP_VERSION = "5.9";
 // Macro-zone del corpo (davanti, dietro, gambe, core) e, dentro, i gruppi in ordine dall'alto: braccia → spalle → tronco.
 const BODY = [
   ["Davanti", [["Braccia", ["Bicipiti", "Brachiale"]], ["Spalle", ["Deltoide anteriore", "Deltoide laterale"]], ["Petto", ["Petto"]]]],
@@ -2498,6 +2503,17 @@ function maybeWeekReport() {
    BODYBUILDER – SETTIMANA
    ========================================================= */
 let weekView = "mu", showInd = true, planMode = false;
+// Storico settimanale → tocca un esercizio: le serie di quella settimana, da eliminare se inserite per sbaglio
+let wkUndo = null;
+function wkExHtml(id) {
+  const e = exById(id), ws = addWeeks(thisWeek(), weekOffset), L = logsIn(ws).filter(l => l.ex === id).sort((a, b) => a.t - b.t), days = {};
+  L.forEach(l => (days[dayStart(l.t)] = days[dayStart(l.t)] || []).push(l));
+  return `<div class="shead"><h2>${esc(e.name)}</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
+    ${wkUndo ? `<div class="wx-undo"><span>${wkUndo.n === 1 ? "Serie eliminata" : `${wkUndo.n} serie eliminate`}</span><button data-act="wkundo" data-id="${id}">Annulla</button></div>` : ""}
+    ${Object.keys(days).map(Number).sort((a, b) => b - a).map(d => `<div class="wx-day"><div class="wx-h"><b>${dfmt(d, { weekday: "long", day: "numeric", month: "long" })}</b>${days[d].length > 1 ? `<button data-act="wkdel" data-id="${id}" data-day="${d}">Elimina tutte</button>` : ""}</div>
+      ${days[d].map((l, i) => `<div class="setrow"><span class="n num">${i + 1}</span><span class="d num">${setDesc(l)}${l.note ? `<small>${esc(l.note)}</small>` : ""}</span><button data-act="wkdel" data-id="${id}" data-lid="${l.id}" aria-label="Elimina serie ${i + 1}">✕</button></div>`).join("")}</div>`).join("") || `<div class="empty">Nessuna serie in questa settimana.</div>`}
+    <button class="wx-open" data-act="openex" data-id="${id}">Apri esercizio</button>`;
+}
 function vWeek() {
   const ws = addWeeks(thisWeek(), weekOffset), st = weekStats(ws), hp = historyPct();
   const cur = weekOffset === 0, col = cur && st.pct < S.targetPct ? "#D4FF3A" : st.pct >= S.targetPct ? "#D4FF3A" : st.pct >= S.targetPct - 20 ? "#FFB340" : "#FF5A52";
@@ -2510,7 +2526,7 @@ function vWeek() {
   if (weekView === "ex") {
     for (const [, ms] of ZONES) {
       const gs = ms.map(m => ({ m, ex: S.exercises.filter(e => e.primary === m && (targetFor(e, ws) > 0 || st.cnt[e.id])).sort((a, b) => a.order - b.order) })).filter(g => g.ex.length); if (!gs.length) continue;
-      h += `<div class="list blk">` + gs.map((g, i) => `<div class="glab${i ? "" : " first"}">${g.m}</div>` + g.ex.map(e => exRow({ ...e, sets: targetFor(e, ws) || e.sets }, st.cnt[e.id] || 0, false)).join("")).join("") + `</div>`;
+      h += `<div class="list blk">` + gs.map((g, i) => `<div class="glab${i ? "" : " first"}">${g.m}</div>` + g.ex.map(e => exRow({ ...e, sets: targetFor(e, ws) || e.sets }, st.cnt[e.id] || 0, false).replace('data-act="openex"', st.cnt[e.id] ? 'data-act="wkex"' : 'data-act="openex"')).join("")).join("") + `</div>`;
     }
   } else h += muscleChart(ws, st);
   return h;
@@ -3170,6 +3186,17 @@ document.addEventListener("click", ev => {
   const v = b.dataset.v;
   switch (b.dataset.act) {
     case "openex": openEx(b.dataset.id); break;
+    case "wkex": wkUndo = null; openSheet(wkExHtml(b.dataset.id)); break;
+    case "wkdel": {
+      const id = b.dataset.id, ws = addWeeks(thisWeek(), weekOffset), day = b.dataset.day ? +b.dataset.day : null;
+      const del = b.dataset.lid ? S.logs.filter(l => l.id === b.dataset.lid) : logsIn(ws).filter(l => l.ex === id && dayStart(l.t) === day);
+      if (!del.length) break;
+      const out = new Set(del), wo = S.workouts.filter(w => w.end && !S.logs.some(l => l.w === w.id && !out.has(l)) && del.some(l => l.w === w.id));
+      wkUndo = { n: del.length, logs: S.logs, wo };
+      S.logs = S.logs.filter(l => !out.has(l)); S.workouts = S.workouts.filter(w => !wo.includes(w));
+      save(); render(); openSheet(wkExHtml(id), true); break;
+    }
+    case "wkundo": { if (!wkUndo) break; S.logs = wkUndo.logs; S.workouts.push(...wkUndo.wo); S.workouts.sort((a, b) => a.start - b.start); wkUndo = null; save(); render(); openSheet(wkExHtml(b.dataset.id), true); break; }
     case "levels": openSheet(levelsHtml()); break;
     case "goproj": if (b.dataset.p === "bb") bbTab = "root"; if (b.dataset.p === "run") runTab = "root"; if (b.dataset.p === "cal") calTab = "root"; go(b.dataset.p); break;
     case "bbsec": bbTab = v; if (v === "week") { stMode = "tot"; weekView = "mu"; } if (v === "hist") { histView = "ex"; histEx = null; } navDir = "push"; render(true); window.scrollTo(0, 0); break;
