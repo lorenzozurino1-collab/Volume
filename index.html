@@ -627,13 +627,16 @@ button.qa{display:flex;width:100%;text-align:left}.ana-lv{align-items:center;gap
 .cl-wk{display:grid;grid-template-columns:repeat(8,1fr);gap:10px 0;justify-items:center}.cl-wk span:nth-child(5){grid-column:2/span 2}.cl-wk span{grid-column:span 2;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--faint)}
 .cl-wk i{width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.05);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;color:var(--muted)}.cl-wk .zz i{font-size:11px}
 .cl-wk .on i{background:#FF6FAE;color:#0A0A0B}.cl-wk .now{color:var(--text)}.cl-wk .now i{box-shadow:0 0 0 2px #0A0A0B,0 0 0 3.5px #FF6FAE}
-.pu-card2{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px;border-radius:28px;margin-bottom:12px;cursor:pointer;border:1px solid rgba(183,156,255,.3);background:radial-gradient(120% 140% at 0% 0%,rgba(183,156,255,.22),rgba(183,156,255,.04) 55%,transparent) #121018}
-.pu-card2:active{transform:scale(.985)}
-.pu2-r{position:relative;width:78px;height:78px;flex:none;display:grid;place-items:center}.pu2-r svg{position:absolute;inset:0}.pu2-r b{font-size:28px;font-weight:800}.pu2-r b.ok,.pu2-r b.q{color:#B79CFF}.pu2-r b.zz{font-size:18px;color:var(--muted)}
-.pu2-t{flex:1;display:flex;flex-direction:column;min-width:0}.pu2-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#B79CFF;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pu2-big{font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.15;white-space:nowrap}.pu2-big small{font-size:18px;color:var(--faint);font-weight:600;margin:0 5px}.pu2-s{font-size:12.5px;color:var(--muted)}
-.pu-go2{width:54px;height:54px;border-radius:18px;background:#B79CFF;color:#0A0A0B;display:grid;place-items:center;flex:none;position:relative}.pu-go2::after{content:"";position:absolute;inset:-5px;border-radius:22px;border:2px solid #B79CFF;opacity:0;animation:ripl 2.6s 1s ease-out infinite}
-.pu-zz2{width:40px;height:54px;border-radius:15px;background:rgba(255,255,255,.06);color:var(--muted);font-weight:800;font-size:13px;flex:none;margin-right:-6px}
+.ps{position:relative;overflow:hidden;margin:10px 0 12px;border-radius:28px;cursor:pointer;border:1px solid rgba(183,156,255,.24);background:radial-gradient(90% 120% at 100% 0%,rgba(183,156,255,.2),transparent 65%),#121018;transition:transform .2s var(--ease)}.ps:active{transform:scale(.985)}
+.ps-a{position:relative;height:170px}.ps-t{position:absolute;left:18px;top:16px;z-index:1}.ps-t>span{display:block;font-size:14px;font-weight:650;color:#B79CFF;letter-spacing:-.1px}.ps-t>b{display:block;font-size:34px;font-weight:800;letter-spacing:-1.3px;line-height:1.1;margin-top:5px;white-space:nowrap}
+.ps-w{display:flex;align-items:center;gap:9px}.ps-w svg{flex:none}.ps-n{font-size:46px;letter-spacing:-2px}.ps-n small{font-size:.72em;color:var(--faint);font-weight:500;margin:0 .18em}
+.ps-s{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:flex-end;gap:5px}
+.ps-s span{position:relative;flex:1;border-radius:8px;background:rgba(255,255,255,.07);transform-origin:bottom;animation:psup .5s calc(var(--i)*35ms) var(--ease) both}@keyframes psup{from{transform:scaleY(0)}to{transform:none}}
+.ps-s .ok{background:linear-gradient(#8E77CC,#4B3F70)}.ps-s .now{background:linear-gradient(#CDB9FF,#8E6FE6);box-shadow:0 0 22px rgba(183,156,255,.5)}
+.ps-s em{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);font-style:normal;font-size:16px;font-weight:800;color:#fff}
+.ps-s u{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:1px;text-decoration:none}.ps-s u small{font-size:12px;font-weight:700;color:var(--muted)}.ps-s u.got{filter:drop-shadow(0 0 8px rgba(255,255,255,.35))}
+.ps-b{position:relative;display:flex;gap:8px;padding:0 14px 14px}.ps-b button{height:50px;border-radius:17px;font-size:16px;font-weight:700}.ps-b .go{flex:1;background:#B79CFF;color:#0A0A0B}.ps-b .mo{width:62px;background:rgba(255,255,255,.07);display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){.ps-s span{animation:none}}
 .ladder.cal .arr em{color:var(--warn)}.ladder.cal .st.on{border-color:rgba(255,179,64,.5)}.cal-note{font-size:12px;color:var(--warn);margin-top:8px}
 .xp-top{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;margin-bottom:4px}
 .xp-pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.xp-pod button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:18px;background:var(--card2);text-align:left;min-width:0}
@@ -872,7 +875,7 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "6.1";
+const APP_VERSION = "6.3";
 // Macro-zone del corpo (davanti, dietro, gambe, core) e, dentro, i gruppi in ordine dall'alto: braccia → spalle → tronco.
 const BODY = [
   ["Davanti", [["Braccia", ["Bicipiti", "Brachiale"]], ["Spalle", ["Deltoide anteriore", "Deltoide laterale"]], ["Petto", ["Petto"]]]],
@@ -1605,17 +1608,20 @@ function puSegRing(lv, size, w, full, col = PU) {
 const medalSvg = (c, s = 22, on = true) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h3l1 5-3 1zM16 2h-3l-1 5 3 1z" fill="${on ? c : "#2A2A30"}" opacity="${on ? .55 : 1}"/><circle cx="12" cy="15" r="7" fill="${on ? c : "none"}" stroke="${on ? c : "#34343B"}" stroke-width="1.6"/>${on ? `<path d="M12 11.6l1.05 2.13 2.35.34-1.7 1.66.4 2.34L12 17l-2.1 1.1.4-2.34-1.7-1.66 2.35-.34z" fill="#0A0A0B" opacity=".55"/>` : ""}</svg>`;
 const PU_IC = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="7" r="2"/><path d="M3 17l5-2 9-4"/><path d="M8 15v4M3 17h18"/></svg>`;
 const puPair = T => `${T}<small>+</small>${T}`;
+// scalinata verso la prossima medaglia: 10 gradini, uno per livello
+function puStepsHtml(L, calib) {
+  const st = calib ? 0 : Math.min(90, Math.floor((L - 1) / 10) * 10), top = st + 10, m = puMedals(0)[top / 10 - 1], got = !calib && L >= top;
+  return `<div class="ps-s" aria-hidden="true">${Array.from({ length: 10 }, (_, k) => { const n = st + k + 1, c = calib ? "" : n < L ? "ok" : n === L ? "now" : "";
+    return `<span class="${c}" style="height:${12 + k * 9}px;--i:${k}">${c === "now" && k < 9 ? `<em class="num">${n}</em>` : ""}${k === 9 ? `<u class="${got ? "got" : ""}">${medalSvg(m.c, 24)}<small class="num">${top}</small></u>` : ""}</span>`; }).join("")}</div>`;
+}
 function pushupCardHtml() {
-  const P = puEngine();
-  let lv, big, sub = "", go = "";
-  if (P.state === "calib") { lv = `<b class="q">?</b>`; big = `<span style="font-size:23px">Calibrazione</span>`; sub = "Una serie al massimo"; go = `<button class="pu-go2" data-act="puopen" aria-label="Calibra">${ICONS.plus}</button>`; }
-  else if (P.state === "calibdone") { lv = `<b class="num">1</b>`; big = puPair(P.T); sub = "Da domani"; }
-  else if (P.state === "rest") { lv = `<b class="zz">Zz</b>`; big = "Riposo"; sub = P.why === "chest" ? "Ieri petto" : P.why === "low" ? "Ieri molto sotto" : "Scelto da te"; }
-  else if (P.state === "done") { const r = P.today; lv = `<b class="num ${r.pass ? "ok" : ""}">${r.pass ? "✓" : r.down ? "↓" : "↺"}</b>`; big = r.s.join("<small>+</small>"); sub = r.pass ? `Domani livello ${P.next}` : "Domani ritenti"; }
-  else { lv = `<b class="num">${P.lv}</b>`; big = puPair(P.T); sub = "Oggi"; go = `<button class="pu-zz2" data-act="purest" aria-label="Oggi riposo">Zz</button><button class="pu-go2" data-act="puopen" aria-label="Registra">${ICONS.plus}</button>`; }
-  const L = P.state === "done" ? P.next : P.lv, full = P.state === "done" && P.today.pass && P.next % 10 === 0;
-  return `<div class="pu-card2" data-act="pushup"><div class="pu2-r">${puSegRing(L, 78, 6, full)}${lv}</div>
-    <div class="pu2-t"><span class="pu2-k">Sfida push-up</span><b class="pu2-big num">${big}</b><span class="pu2-s">${sub}</span></div>${go}</div>`;
+  const P = puEngine(), ic = (svg, t) => `<span class="ps-w">${svg.replace('width="46" height="46"', 'width="32" height="32"')}${t}</span>`, sm = PU_MOON.replace('width="46" height="46"', 'width="22" height="22"');
+  let big, bt = "";
+  if (P.state === "calib") { big = "Calibrazione"; bt = `<button class="go" data-act="puopen">Inizia</button>`; }
+  else if (P.state === "rest") big = ic(PU_MOON, "Riposo");
+  else if (P.state === "done") big = P.today.pass ? ic(PU_OK, "Superata") : P.today.down ? ic(PU_DOWN, "Livello −1") : ic(PU_AGAIN, "Da ripetere");
+  else { big = `<span class="ps-n">${puPair(P.T)}</span>`; if (P.state === "todo") bt = `<button class="go" data-act="puopen">Registra</button><button class="mo" data-act="purest" aria-label="Riposo">${sm}</button>`; }
+  return `<div class="ps" data-act="pushup"><div class="ps-a"><div class="ps-t"><span>Sfida push-up${P.state === "calibdone" ? " · Da domani" : ""}</span><b class="num">${big}</b></div>${puStepsHtml(P.state === "done" ? P.next : P.lv, P.state === "calib")}</div>${bt ? `<div class="ps-b">${bt}</div>` : ""}</div>`;
 }
 const PU_RULES = "Calibrazione: una serie al massimo; livello 1 = 80% del massimo. Ogni giorno 2 serie al numero del livello con 2:00 di recupero. Chiudi entrambe: livello successivo (+1 piegamento). Nessuna delle due arriva all'obiettivo del livello precedente: scendi di 1. Altrimenti ritenti. Riposo il giorno dopo il petto in palestra o dopo una serie con il 20% in meno di ieri, mai due giorni di fila. Dopo 7 o più giorni di pausa riparti 2 livelli sotto. Ogni 10 livelli una medaglia e un titolo nuovo.";
 let puView = "main", puSeason = 2;
@@ -1626,6 +1632,7 @@ const puDate = (t, o) => capW(dfmt(t, o)), puDMY = t => dfmt(t, { day: "2-digit"
 const nextDay = d => dayStart(d + 36 * 3600e3);
 const PU_MOON = `<svg width="46" height="46" viewBox="0 0 24 24" fill="#B79CFF" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 9.6 9.6 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8z"/></svg>`;
 const puBigIc = (d, c) => `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const PU_OK = puBigIc("M4 12.5l5.5 5.5L20 6.5", PU), PU_DOWN = puBigIc("M12 4v16M5 13l7 7 7-7", "#FFB340"), PU_AGAIN = puBigIc("M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5", "#FFB340");
 // giorni della stagione, dal primo all'ultimo: {t, r: sfida, k: "rest" | "calib" | ""}
 function puDaysS1() {
   let lv = 1, d = dayStart(new Date(2026, 0, 12, 12).getTime());
@@ -1694,7 +1701,7 @@ function pushupScreenHtml() {
       <button class="pu-cta" data-act="puopen">${ICONS.plus}<span>Inizia</span></button>` + seas;
   const meds = puMedals(P.best), nextM = meds.find(m => !m.on), won = meds.filter(m => m.on), L = P.state === "done" ? P.next : P.lv, r = P.today;
   const word = (ic, t) => `${ic}<b class="rp">${t}</b>`, link = (act, t) => `<button class="pq-lk" data-act="${act}">${t}</button>`;
-  const right = P.state === "rest" ? word(PU_MOON, "Riposo") : P.state === "done" ? (r.pass ? word(puBigIc("M4 12.5l5.5 5.5L20 6.5", PU), "Superata") : r.down ? word(puBigIc("M12 4v16M5 13l7 7 7-7", "#FFB340"), "Livello −1") : word(puBigIc("M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5", "#FFB340"), "Da ripetere"))
+  const right = P.state === "rest" ? word(PU_MOON, "Riposo") : P.state === "done" ? (r.pass ? word(PU_OK, "Superata") : r.down ? word(PU_DOWN, "Livello −1") : word(PU_AGAIN, "Da ripetere"))
     : `<span class="a">${P.state === "calibdone" ? "Domani" : "Oggi"}</span><b class="num">${P.T}<i>+</i>${P.T}</b>`;
   h += `<div class="pq-k he"><div class="ht"><div class="rg">${puSegRing(L, 112, 9, P.state === "done" && r.pass && P.next % 10 === 0)}<div class="c"><span>Livello</span><b class="num">${L}</b></div>${nextM ? `<em class="num">${medalSvg(nextM.c, 13)}${nextM.at}</em>` : ""}</div><div class="tx">${right}</div></div>
     ${P.state === "todo" ? `<div class="bt"><button class="go" data-act="puopen">Registra</button><button data-act="purest">Riposo</button></div>` : P.state === "done" ? link("pudel", "Elimina") : P.state === "calibdone" ? link("pudelcal", "Rifai") : P.why === "manual" ? link("purest", "Annulla") : ""}</div>`;
