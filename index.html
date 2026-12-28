@@ -876,7 +876,7 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "6.9";
+const APP_VERSION = "7.0";
 // Macro-zone del corpo (davanti, dietro, gambe, core) e, dentro, i gruppi in ordine dall'alto: braccia → spalle → tronco.
 const BODY = [
   ["Davanti", [["Braccia", ["Bicipiti", "Brachiale"]], ["Spalle", ["Deltoide anteriore", "Deltoide laterale"]], ["Petto", ["Petto"]]]],
@@ -2800,7 +2800,7 @@ function vAna() {
    Regole (vedi specifica): 3 corse (veloce, intermedia, lunga) con ritmo soglia.
    Calibrazione → Livello 0. Ogni corsa valida = +5,5% (livello +1).
    Superata = distanza ≥ obiettivo, passo ≤ soglia,
-   lunga: battito medio ≤ 90% della frequenza massima. Ogni 4ª settimana dalla calibrazione: scarico (−20%, niente salita).
+   lunga: battito medio ≤ 90% della frequenza massima. Scarico (−20%, niente salita) dopo 3 settimane di fila con almeno 2 corse.
    Arrivato all'obiettivo finale: 3 corse valide → soglia −5 s/km.
    La lunga resta la corsa più lunga: le altre non la superano.
    ========================================================= */
@@ -2825,7 +2825,14 @@ function parsePace(str) { const m = String(str).trim().match(/^(\d{1,2})[:.,'](\
 const runPace = r => r.time / r.dist;
 function hrMaxVal() { return S.run.hrMax || (S.run.age ? Math.round(208 - 0.7 * S.run.age) : null); }
 function hrCap() { const m = hrMaxVal(); return m ? Math.round(m * 0.9) : null; }
-function deloadWeek(t, calib) { if (calib === null) return false; const i = Math.round((weekStart(t) - calib) / (7 * DAY)); return i > 0 && i % 4 === 0; }
+// scarico solo se guadagnato: dopo 3 settimane di fila con almeno 2 corse; una settimana con meno corse azzera il conto
+function deloadWeek(t, calib) {
+  if (calib === null) return false;
+  const n = {}, end = weekStart(t); S.runs.forEach(r => { const w = weekStart(r.t); n[w] = (n[w] || 0) + 1; });
+  let c = 0;
+  for (let w = calib; w < end; w = addWeeks(w, 1)) c = c === 3 ? 0 : (n[w] || 0) >= 2 ? c + 1 : 0;
+  return c === 3;
+}
 function weekIndex(t, calib) { return calib === null ? null : Math.round((weekStart(t) - calib) / (7 * DAY)); }
 
 function runEngine() {
@@ -2915,7 +2922,7 @@ function runRulesHtml() {
     <div class="rl"><i>1</i><div><b>Supera la corsa</b><span>Distanza almeno quella del livello, passo medio sotto la soglia${cap ? `, e sulla lunga battito medio ≤ ${cap}` : ""}.</span></div></div>
     <div class="rl"><i>2</i><div><b>Sali di un livello</b><span>La prossima volta la distanza cresce del 5,5%. Esempio: 10 km → 10,55 km → 11,13 km.</span></div></div>
     <div class="rl"><i>3</i><div><b>Se non la superi</b><span>La corsa resta salvata e conta per i km; rifai la stessa distanza la volta dopo. Non si scende mai.</span></div></div>
-    <div class="rl"><i>4</i><div><b>Ogni 4ª settimana: scarico</b><span>Distanze all'80% e nessuna salita, per assorbire il lavoro.</span></div></div>
+    <div class="rl"><i>4</i><div><b>Scarico dopo 3 settimane piene</b><span>3 settimane di fila con almeno 2 corse: nella quarta distanze all'80% e nessuna salita. Se ne salti una, il conto riparte.</span></div></div>
     <div class="rl"><i>5</i><div><b>All'obiettivo finale</b><span>Tre corse superate alla distanza finale → la soglia scende di 5 secondi al km.</span></div></div>
     <div class="rl"><i>6</i><div><b>La lunga resta la più lunga</b><span>Veloce e intermedia aspettano se la raggiungerebbero.</span></div></div>
     <div class="small" style="margin-top:6px">La <b style="color:var(--text)">probabilità</b> è una stima dalla tua storia: corse superate sulle ultime 6, margine di passo delle ultime 3, distanza rispetto alle ultime settimane e, sulla lunga, il battito.</div></div></div></div></div>`;
