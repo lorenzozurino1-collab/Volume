@@ -876,7 +876,7 @@ nav.tabs.dragging button.on:not(.hov){color:var(--muted)}
    DATI DI BASE
    ========================================================= */
 const KEY = "volume_v1";
-const APP_VERSION = "6.8";
+const APP_VERSION = "6.9";
 // Macro-zone del corpo (davanti, dietro, gambe, core) e, dentro, i gruppi in ordine dall'alto: braccia → spalle → tronco.
 const BODY = [
   ["Davanti", [["Braccia", ["Bicipiti", "Brachiale"]], ["Spalle", ["Deltoide anteriore", "Deltoide laterale"]], ["Petto", ["Petto"]]]],
@@ -941,6 +941,14 @@ function migrate(d) {
   if (!Array.isArray(d.pushup.rests)) d.pushup.rests = [];
   if (!d.calis || !Array.isArray(d.calis.logs)) d.calis = { goal: 5, calib: null, logs: [], rests: [], tests: [], cur: null };
   if (!d.calis.goal) d.calis.goal = 5; if (!Array.isArray(d.calis.rests)) d.calis.rests = []; if (!Array.isArray(d.calis.tests)) d.calis.tests = []; if (d.calis.cur === undefined) d.calis.cur = null;
+  // sedute finite dopo mezzanotte (salvate prima della 6.9 con l'ora di fine): tornano al giorno in cui erano iniziate
+  const dk = t => new Date(t).toDateString();
+  d.calis.logs.forEach(l => {
+    const x = new Date(l.t); if (l.e || x.getHours() >= 4) return;
+    const y = new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime() - 60000;
+    if (d.calis.logs.some(o => o !== l && dk(o.t) === dk(y)) || (d.calis.calib && (dk(d.calis.calib.t) === dk(y) || d.calis.calib.t > y))) return;
+    l.e = l.t; l.t = y; d.calis.rests = d.calis.rests.filter(r => r !== new Date(y).getFullYear() * 10000 + (new Date(y).getMonth() + 1) * 100 + new Date(y).getDate());
+  });
   d.exercises.forEach(e => {
     if (e.createdAt === undefined) e.createdAt = 0;
     if (e.kgStep !== undefined && e.kgStep !== 0.5 && e.kgStep !== 1) e.kgStep = e.kgStep < 1 ? 0.5 : 1;
@@ -1025,6 +1033,8 @@ function endWorkout() {
   w.end = Date.now(); save(); return w;
 }
 const woLogs = w => S.logs.filter(l => l.w === w.id);
+// una seduta appartiene al giorno in cui è iniziata, anche se finisce dopo mezzanotte (se ripresa molte ore dopo vale adesso)
+const startT = t0 => t0 && Date.now() - t0 < 6 * 3600e3 ? t0 : Date.now();
 const sesKey = l => l.w ? "w" + l.w : "d" + dayKey(l.t);
 function sessions(exId) {           // allenamenti in cui hai fatto quell'esercizio
   const m = new Map();
@@ -1734,10 +1744,10 @@ function puRing(p, size, w) {
   const r = (size - w) / 2, C = 2 * Math.PI * r, len = C * Math.max(0, Math.min(1, p));
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#1F1F23" stroke-width="${w}"/>${len > 0 ? `<circle class="ringfg" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${PU}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>` : ""}</svg>`;
 }
-function puResultHtml(P, medal) {
-  const r = P.today;
+function puResultHtml(P, medal, r) {
+  const L = P.today ? P.next : P.lv, LT = P.today ? P.nextT : P.T;
   return `<div class="shead"><h2>${r.pass ? "Livello superato!" : r.down ? "Giù di un livello" : "Domani ritenti"}</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
-    <div class="pu-res"><div class="pu-big">${puSegRing(P.next, 170, 11, r.pass && P.next % 10 === 0)}<div class="c"><span>Livello</span><b class="num">${P.next}</b><em class="num">${P.nextT} + ${P.nextT}</em></div></div>
+    <div class="pu-res"><div class="pu-big">${puSegRing(L, 170, 11, r.pass && L % 10 === 0)}<div class="c"><span>Livello</span><b class="num">${L}</b><em class="num">${LT} + ${LT}</em></div></div>
     ${medal ? `<div class="pu-medal">${medalSvg(medal.c, 44)}<div><span>Nuova medaglia</span><b>${medal.t}</b></div></div>` : ""}
     <div class="pu-sets">${r.s.map((v, i) => `<div class="${v >= r.T ? "ok" : "ko"}"><span>Serie ${i + 1}</span><b class="num">${v}<small> / ${r.T}</small></b></div>`).join("")}</div>
     ${r.low ? `<div class="pu-next">Domani riposo</div>` : ""}</div>
@@ -1755,9 +1765,9 @@ function puTick() {
 }
 function puSave(s) {
   const before = puEngine().best;
-  S.pushup.logs.push({ id: uid(), t: Date.now(), s }); save();
+  const lt = startT(PUF && PUF.t0); S.pushup.logs.push({ id: uid(), t: lt, s }); save();
   const P = puEngine(), medal = puMedals(P.best).find(m => m.on && before < m.at);
-  openSheet(puResultHtml(P, medal)); PUF = null; if (tab === "home" || tab === "bb") render();
+  openSheet(puResultHtml(P, medal, P.byDay[dayKey(lt)])); PUF = null; if (tab === "home" || tab === "bb") render();
 }
 function pushupGymRow() {
   const P = puEngine(); if (P.state !== "todo") return "";
@@ -1998,7 +2008,7 @@ function calFinish() {
   const before = calEngine();
   if (c.mode === "calib") {
     const max = {}, base = {}; CAL_EX.forEach(x => { const v = (c.res[x.id] || [])[0] || 1; max[x.id] = v; base[x.id] = Math.max(1, Math.floor(v * .8)); }); max.plank = Math.max(1, (c.res.plank || [])[0] || 1);
-    S.calis.calib = { t: Date.now(), max, base }; S.calis.cur = null; save();
+    S.calis.calib = { t: startT(c.t0), max, base }; S.calis.cur = null; save();
     openSheet(`<div class="shead"><h2>Calibrato</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
       <div class="cl-sum">${CAL_EX.map(x => `<div><span>${x.n}</span><em>Max ${calTg(x, max[x.id])}</em><b class="num">2 × ${calTg(x, base[x.id])}</b></div>`).join("")}<div><span>Plank</span><em>Max ${calTg(PLANK, max.plank)}</em><b class="num">2 × ${calTg(PLANK, max.plank + PLANK_STEP)}</b></div></div>
       <div class="pu-next">Si parte domani.</div><button class="pu-cta cl" data-act="close">Chiudi</button>`);
@@ -2008,14 +2018,14 @@ function calFinish() {
       <div class="cl-sum"><div><span>Plank</span><em>Max ${calTg(PLANK, v)}</em><b class="num">2 × ${calTg(PLANK, v + PLANK_STEP)}</b></div></div><button class="pu-cta cl" data-act="close">Chiudi</button>`);
   } else if (c.mode === "test") {
     const v = {}; [...CAL_EX.map(x => x.id), "raise"].forEach(id => { if (c.res[id]) v[id] = c.res[id][0]; });
-    (S.calis.tests = S.calis.tests || []).push({ t: Date.now(), v }); S.calis.cur = null; save();
+    (S.calis.tests = S.calis.tests || []).push({ t: startT(c.t0), v }); S.calis.cur = null; save();
     openSheet(`<div class="shead"><h2>Test salvato</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
       <div class="cl-sum">${CAL_EX.map(x => `<div><span>${x.n}</span><em>calibrazione ${calUnit(x, S.calis.calib.max[x.id])}</em><b class="num">${v[x.id] !== undefined ? calUnit(x, v[x.id]) : "–"}</b></div>`).join("")}<div><span>Alzate a gambe tese</span><em></em><b class="num">${v.raise ?? "–"}</b></div></div>
       <button class="pu-cta cl" data-act="close">Chiudi</button>`);
   } else {
     const ex = {}; CAL_ALL.forEach(x => { if (c.res[x.id] && c.res[x.id].length) ex[x.id] = c.res[x.id].filter(v => v !== undefined); });
-    S.calis.logs.push({ id: uid(), t: Date.now(), ex, skip: c.skip.slice() }); S.calis.cur = null; save();
-    const P = calEngine(), r = P.today;
+    const lt = startT(c.t0); S.calis.logs.push({ id: uid(), t: lt, e: Date.now(), ex, skip: c.skip.slice() }); S.calis.cur = null; save();
+    const P = calEngine(), r = P.byDay[dayKey(lt)];
     openSheet(`<div class="shead"><h2>Fatto!</h2><button class="x" data-act="close" aria-label="Chiudi">✕</button></div>
       <div class="cl-sum">${CAL_EX.map(x => { const rr = r && r.res[x.id], E = P.st[x.id], b0 = rr ? rr.band : 0, b1 = calBand(x, E.lv), med = rr && rr.pass ? calMedNew(rr.best0, E.lv) : null;
         return `<div class="${rr && rr.pass ? "ok" : ""}"><span>${x.n}</span><em>${rr ? (rr.pass ? `liv. ${rr.lv} → ${rr.lv + 1}` : rr.down ? `liv. ${rr.lv} → ${rr.lv - 1}` : `liv. ${rr.lv} · ritenta`) : "saltato"}</em><b class="num">${rr ? (ex[x.id] || []).map(v => calUnit(x, v)).join(" + ") : "–"}</b>${med ? `<i class="cl-med">${calMedIcon(med, 22)} ${med.n}${b1 > b0 ? ` · ora ${x.bands[b1][0].toLowerCase()}` : ""}</i>` : ""}</div>`; }).join("")}
@@ -3287,7 +3297,7 @@ document.addEventListener("click", ev => {
     case "puopen": { puView = "main"; puSeason = 2; const P = puEngine(); try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (er) {}
       if (P.state === "calib") { PUF = { calib: true, v: 10 }; openSheet(puFormHtml()); break; }
       if (P.state !== "todo") { openSheet(pushupScreenHtml()); break; }
-      PUF = { lv: P.lv, T: P.T, step: "s1", s: [], v: P.T }; openSheet(puFormHtml()); break; }
+      PUF = { t0: Date.now(), lv: P.lv, T: P.T, step: "s1", s: [], v: P.T }; openSheet(puFormHtml()); break; }
     case "pudv": { if (!PUF) break; PUF.v = Math.max(0, Math.min(300, PUF.v + +b.dataset.d)); const el = $("#puV"); if (el) el.textContent = PUF.v; const hn = $("#puCalHint"); if (hn) { const q = Math.max(1, Math.floor(PUF.v * .8)); hn.textContent = `Livello 1 = ${q} + ${q}`; } break; }
     case "puset": { if (!PUF) break;
       if (PUF.calib) { if (PUF.v < 1) break; S.pushup.calib = { t: Date.now(), max: PUF.v, base: Math.max(1, Math.floor(PUF.v * .8)) }; save(); PUF = null; openSheet(pushupScreenHtml()); render(); break; }
