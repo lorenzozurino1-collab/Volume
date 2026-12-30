@@ -1,0 +1,19 @@
+{
+ "name": "Radici",
+ "short_name": "Radici",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#21102b",
+ "theme_color": "#21102b",
+ "lang": "it",
+ "icons": [
+  {
+   "src": "icona.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
